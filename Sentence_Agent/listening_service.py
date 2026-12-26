@@ -409,7 +409,7 @@ def build_quiz(focus="all", count=QUIZ_SIZE, rng=None):
             fallback = True
             message = "暂无待复习的听力错题，已为你安排新题。"
         elif len(chosen) < count:
-            message = "待复习错题不足 5 句，已用新题补齐。"
+            message = f"待复习错题不足 {count} 句，已用新题补齐。"
         for q in _ordered(items):
             if len(chosen) >= count:
                 break

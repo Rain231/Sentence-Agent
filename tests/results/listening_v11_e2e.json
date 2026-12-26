@@ -1,6 +1,6 @@
 {
   "suite": "listening_v11_e2e",
-  "time": "2026-12-25 22:24:00",
+  "time": "2026-12-26 10:48:13",
   "passed": 37,
   "total": 37,
   "cases": [
@@ -152,7 +152,7 @@
       "id": "E2E-25",
       "name": "历史记录：倒序、条数与统计（total/avg_score/perfect_count）与数据库一致",
       "ok": true,
-      "detail": "{'stats': {'total': 7, 'avg_score': 89.9, 'perfect_count': 2, 'perfect_rate': 28.6}, 'db': {'c': 7, 'avg': 89.9, 'p': 2}, 'first': {'id': 7, 'date': '2026-12-25T22:23:48', 'question_id': 'L001', 'focus': 'weak_form', 'ref_text': 'I want to go to the store.', 'user_text': 'I want to go to the store.', 'score': 100, 'is_perfect': 1, 'missing_count': 0, 'wrong_count': 0, 'spelling_count': 0, 'extra_count': 0, 'rate': 'normal', 'plays': 1}}"
+      "detail": "{'stats': {'total': 7, 'avg_score': 89.9, 'perfect_count': 2, 'perfect_rate': 28.6}, 'db': {'c': 7, 'avg': 89.9, 'p': 2}, 'first': {'id': 7, 'date': '2026-12-26T10:48:12', 'question_id': 'L001', 'focus': 'weak_form', 'ref_text': 'I want to go to the store.', 'user_text': 'I want to go to the store.', 'score': 100, 'is_perfect': 1, 'missing_count': 0, 'wrong_count': 0, 'spelling_count': 0, 'extra_count': 0, 'rate': 'normal', 'plays': 1}}"
     },
     {
       "id": "E2E-26",

@@ -157,7 +157,7 @@ _KEY_ACTION = {
     "vocabulary": "打开造句训练 → 单词造句，用抽到的单词造一个句子",
     "sentence": "打开造句训练 → 今日训练，完成中文提示造句",
     "speaking": "打开口语陪练 → 选一个场景开始对话",
-    "listening": "打开听力训练（待开发，当前建议听 AI 口语回答做跟读）",
+    "listening": "打开听力训练，听音频并输入你听到的句子",
 }
 
 
@@ -176,7 +176,7 @@ def _focus_for(key, abilities, reasons):
     if key == "speaking":
         return "尝试连续说 2-3 句，减少中文依赖"
     if key == "listening":
-        return "听 AI 回答后复述，注意弱读和连读"
+        return "先听常速，再按需慢速重听；重点留意弱读、连读和重音"
     return ""
 
 

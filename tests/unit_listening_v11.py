@@ -217,6 +217,17 @@ def main():
               quiz_r["count"] == 5 and quiz_r["fallback"] is True
               and "暂无" in quiz_r["message"], quiz_r.get("message"))
 
+        original_get_mistakes = db.get_listening_mistakes
+        try:
+            db.get_listening_mistakes = lambda limit=50, only_pending=True: [{"question_id": "L001"}]
+            partial_review = ls.build_quiz("review", count=4)
+        finally:
+            db.get_listening_mistakes = original_get_mistakes
+        check("LU-16b", "错题复习补齐提示使用实际请求题量",
+              partial_review["count"] == 4
+              and partial_review["message"] == "待复习错题不足 4 句，已用新题补齐。",
+              {"count": partial_review["count"], "message": partial_review["message"]})
+
         # ---------- 音频缓存（真实 say/afconvert，临时 audio 目录） ----------
         q = ls.get_question("L001")
         path_n, err_n = vs.ensure_listening_audio(q["text"], 170)
@@ -404,6 +415,14 @@ def main():
         # 此时 L001 已答对移出，L002 回滚未写入；应无待复习听力错题
         check("LU-30", "Coach 复习队列：无待复习听力错题时不出现听力条目",
               listen_items == [], listen_items)
+
+        plan = cs.build_daily_plan()
+        listening_task = next(t for t in plan["tasks"] if t["key"] == "listening")
+        check("LU-31", "Coach 每日计划使用现行听力训练文案",
+              "待开发" not in listening_task["action"]
+              and "听音频" in listening_task["action"]
+              and "弱读、连读和重音" in listening_task["focus"],
+              {"action": listening_task["action"], "focus": listening_task["focus"]})
 
     except Exception as e:
         import traceback
