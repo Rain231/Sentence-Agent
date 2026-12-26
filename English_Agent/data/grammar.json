@@ -1,0 +1,174 @@
+{
+  "meta": {
+    "category": "Grammar",
+    "source_document": "口语.docx",
+    "total": 15
+  },
+  "items": [
+    {
+      "id": "G001",
+      "title": "want to do sth.",
+      "chinese": "想要做某事",
+      "chapter": "语法结构",
+      "detail": "want 是及物动词，意思是“想要”，后面接 to do 不定式，用 to 标记，后面接动词原形。",
+      "example": "I want to reserve a room.",
+      "note": "want sth. 表示想要某物",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "G002",
+      "title": "like to do sth.",
+      "chinese": "喜欢做某事",
+      "chapter": "语法结构",
+      "detail": "like 后接 to do，表示喜欢做某事（主语为第三人称单数时 like 加 s）。",
+      "example": "She likes to dance with her grandma.",
+      "note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "G003",
+      "title": "let sb. do sth.",
+      "chinese": "让某人做某事",
+      "chapter": "语法结构",
+      "detail": "let 是使役动词，意思是“让、使动”，后面跟动词原形（do），不加 to。",
+      "example": "They don't let me change my room.",
+      "note": "与 want 对比：want 后要 to 搭桥，let 后直接跟原形",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "G004",
+      "title": "一般过去时",
+      "chinese": "描述过去发生的动作或状态",
+      "chapter": "过去式",
+      "detail": "be 动词过去式 was/were；规则动词加 -ed。询问过去用 Was/Were/Did 开头。",
+      "example": "We were young. / Was your job boring?",
+      "note": "原文“过去式”章节包含 were/was 的大量例句",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "G005",
+      "title": "日期表达",
+      "chinese": "表达日期和时间的介词用法",
+      "chapter": "日期表达",
+      "detail": "具体到某一天前用 on（on January fifth）；具体到哪一年、哪一月用 in（in 1958, in November）；星期前面用 on（on Wednesday）；地点前用 in（in Miami）。",
+      "example": "Ben was born on January fifth. / Were both of your parents born in 1958?",
+      "note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "G006",
+      "title": "特殊疑问句",
+      "chinese": "用疑问词提问",
+      "chapter": "疑问句",
+      "detail": "How much / How / What time / Who / When / Do / Did / Is / Are 等引导的疑问句。",
+      "example": "How much does this book cost? / What time do you usually go home?",
+      "note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "G007",
+      "title": "名词性物主代词",
+      "chinese": "表示“某人的东西”",
+      "chapter": "名词性物主代词",
+      "detail": "mine / yours / his / hers / ours / theirs 可单独使用，后不接名词。",
+      "example": "The sweater on the left is mine.",
+      "note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "G008",
+      "title": "定语从句",
+      "chinese": "用 who/which/that/when/why 修饰名词",
+      "chapter": "定语从句",
+      "detail": "who 指人，which 指物，when 指时间，why 指原因。",
+      "example": "I know his fiancée, who is a famous singer.",
+      "note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "G009",
+      "title": "现在完成时",
+      "chinese": "表示过去发生持续到现在的动作",
+      "chapter": "现在完成时",
+      "detail": "have/has + 过去分词。",
+      "example": "They've been together for five years.",
+      "note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "G010",
+      "title": "反义疑问句",
+      "chinese": "陈述句后加简短反问",
+      "chapter": "反义疑问句",
+      "detail": "陈述部分肯定则反问否定，陈述否定则反问肯定。",
+      "example": "We weren't in a good mood, were we? / Her cake is amazing, isn't it?",
+      "note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "G011",
+      "title": "a little / a few / little / few",
+      "chinese": "数量限定词",
+      "chapter": "表达对食物的看法",
+      "detail": "a little + 不可数名词（有一点，肯定）；a few + 可数名词（有几个，肯定）；little/few 不带 a，表示几乎没有（否定）。",
+      "example": "We have a little tuna. / There are a few tomatoes.",
+      "note": "记法：带 a 是“还有点货”，不带 a 是“快没货了”",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "G012",
+      "title": "smell / taste 后接形容词",
+      "chinese": "感官系动词用法",
+      "chapter": "点外卖口味过敏",
+      "detail": "smell、taste 是系动词，后面跟形容词（结论），不跟副词。",
+      "example": "This salad smells terrible. / Their chocolate ice cream tastes great.",
+      "note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "G013",
+      "title": "Doing A is more expensive than doing B",
+      "chinese": "动名词作主语的比较级",
+      "chapter": "表达对食物的看法",
+      "detail": "动名词短语作主语，用比较级结构 more ... than ...。",
+      "example": "Ordering delivery is more expensive than cooking.",
+      "note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "G014",
+      "title": "形容词与副词的区别",
+      "chinese": "well 与 good 的用法",
+      "chapter": "点外卖口味过敏",
+      "detail": "well 是副词，修饰动作（bakes well）；good 是形容词，放在系动词后描述主语（tastes good）。",
+      "example": "My mom bakes well. / The pies she makes taste good.",
+      "note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "G015",
+      "title": "宾语从句",
+      "chinese": "动词后接从句",
+      "chapter": "宾语从句",
+      "detail": "tell/show/know 等动词后可接 wh- 引导的宾语从句。",
+      "example": "Tell us why you are there.",
+      "note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    }
+  ]
+}

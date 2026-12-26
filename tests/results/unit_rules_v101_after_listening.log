@@ -1,0 +1,75 @@
+======================================================================
+English Agent V1.0.1 单元回归（K-05 / K-06 / K-07）
+时间: 2026-12-25 22:21:13
+======================================================================
+
+--- K-07 规则评分 ---
+[PASS] K07-P01 正确句应判对：She drinks milk every morning.
+[PASS] K07-P02 正确句应判对：I have a few apples.
+[PASS] K07-P03 正确句应判对：I want something to drink.
+[PASS] K07-P04 正确句应判对：Let us go to school.
+[PASS] K07-P05 正确句应判对：She can drink milk.
+[PASS] K07-P06 正确句应判对：He is like his father.
+[PASS] K07-P07 正确句应判对：I like apples.
+[PASS] K07-P08 正确句应判对：She likes milk.
+[PASS] K07-P09 正确句应判对：They have a little water.
+[PASS] K07-P10 正确句应判对：He drinks milk every morning.
+[PASS] K07-P11 正确句应判对：She is drinking milk now.
+[PASS] K07-P12 正确句应判对：I go to school every day.
+[PASS] K07-P13 正确句应判对：He doesn't like apples.
+[PASS] K07-N01 错句应判错：She drinking milk every morning.
+[PASS] K07-N02 错句应判错：I likes apples.
+[PASS] K07-N03 错句应判错：She drinks milks every morning.
+[PASS] K07-N04 错句应判错：He don't like apples.
+[PASS] K07-N05 错句应判错：He go to school every day.
+[PASS] K07-N06 错句应判错：I am agree.
+[PASS] K07-N07 错句应判错：I very like apples.
+[PASS] K07-N08 错句应判错：She is drink milk.
+[PASS] K07-N09 错句应判错：I want eating apples.
+[PASS] K07-N10 错句应判错：I goes to school yesterday.
+[PASS] K07-N11 错句应判错：She is drinking milk every morning.
+[PASS] K07-N12 语序错句应判错且不产生假词形
+[PASS] K07-E01 完全一致判对
+  正向通过 13/13；反向通过 11/11；合计 25/25
+
+--- K-06 本地纠错 ---
+[PASS] K06-C01 纠错：I goes to school yesterday
+[PASS] K06-C01-idem 二次纠错应无改动：I went to school yesterday.
+[PASS] K06-C02 纠错：She drinking milk
+[PASS] K06-C02-idem 二次纠错应无改动：She is drinking milk.
+[PASS] K06-C03 纠错：I go to home now
+[PASS] K06-C03-idem 二次纠错应无改动：I go home now.
+[PASS] K06-C04 纠错：He don't like apples
+[PASS] K06-C04-idem 二次纠错应无改动：He doesn't like apples.
+[PASS] K06-C05 纠错：She drinks milks every morning
+[PASS] K06-C05-idem 二次纠错应无改动：She drinks milk every morning.
+[PASS] K06-C06 纠错：I am agree
+[PASS] K06-C06-idem 二次纠错应无改动：I agree.
+[PASS] K06-C07 纠错：I very like apples
+[PASS] K06-C07-idem 二次纠错应无改动：I like apples very much.
+[PASS] K06-C08 纠错：She is drink milk.
+[PASS] K06-C08-idem 二次纠错应无改动：She is drinking milk.
+[PASS] K06-C09 纠错：I want eating apples.
+[PASS] K06-C09-idem 二次纠错应无改动：I want to eat apples.
+[PASS] K06-N01 无把握不纠错：She every morning drinks milk
+[PASS] K06-N02 无把握不纠错：I like apples.
+[PASS] K06-N03 无把握不纠错：She drinks milk every morning.
+  K-06 通过 12/12
+
+--- K-05 口语模板 ---
+[PASS] K05-00 模板场景数为 8（期望 8）
+[PASS] K05-Greeting 场景 Greeting 模板结构+轮换
+[PASS] K05-Airport 场景 Airport 模板结构+轮换
+[PASS] K05-Hotel 场景 Hotel 模板结构+轮换
+[PASS] K05-Restaurant 场景 Restaurant 模板结构+轮换
+[PASS] K05-Shopping 场景 Shopping 模板结构+轮换
+[PASS] K05-Daily Life 场景 Daily Life 模板结构+轮换
+[PASS] K05-Work 场景 Work 模板结构+轮换
+[PASS] K05-Travel 场景 Travel 模板结构+轮换
+[PASS] K05-OPEN 开场白后的第一句不与开场白重复
+[PASS] K05-K06-REPLY _local_reply 复用本地纠错且结构不变
+  K-05 场景全部通过=True
+
+======================================================================
+合计：58/58 通过，0 失败
+结果已写入: /Users/admin/Documents/_rain/1-Projects/英语口语学习/tests/results/unit_rules_v101.json

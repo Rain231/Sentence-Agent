@@ -1,0 +1,39 @@
+[PASS] E2E-01 未登录访问 /listening → 302 登录页（带 next），听力 API → 401
+[PASS] E2E-02 全部听力私人 API 未登录均 401（含音频/历史/错题/提交/复习）
+[PASS] E2E-03 登录成功并拿到 session + csrf
+[PASS] E2E-04 登录后 /listening 返回 200 HTML，无内联脚本/内联事件（CSP 合规）
+[PASS] E2E-05 登录后 /api/auth/status authenticated=true
+[PASS] E2E-06 静态资源 listening.js / listening.css 200 且类型正确
+[PASS] E2E-07 造句/口语/教练三个页面导航均新增「听力训练」入口且保留退出登录
+[PASS] E2E-08 默认组卷：5 句综合题，不返回原文/翻译/训练点
+[PASS] E2E-09 分方向组卷：弱读/连读/重音各 5 句且方向正确；count=3 生效
+[PASS] E2E-10 组卷非法参数：全部 400 且中文错误提示
+[PASS] E2E-11 错题复习（暂无错题）：回退 5 句新题并明确提示
+[PASS] E2E-12 常速音频 L001：200 audio/wav，RIFF 头，安全响应头齐全
+[PASS] E2E-13 慢速音频 120 可播放且比常速长；缓存 2 个文件，重复请求命中缓存
+[PASS] E2E-14 音频参数校验：未知题 404 / 非法 rate 400 / 缺 qid 400 / 路径穿越 404，均中文提示且无垃圾文件
+[PASS] E2E-15 全对提交 L001：100 分、is_perfect、五类标签文案精确、不加入错题
+[PASS] E2E-16 漏写 to 提交：86 分、missing=1、标签「漏写」、自动加入复习队列
+[PASS] E2E-17 疑似听错（启发式判断）：can→ken 归入 wrong，83 分，不冒充分数识别
+[PASS] E2E-18 拼写错误（规则判断）：six→sixx 归入 spelling，86 分
+[PASS] E2E-19 多写 now：extra=1、88 分（7/8，多写扣分）、标签「多写」
+[PASS] E2E-20 提交非法字段/非法输入全部明确中文错误（400/404），数据库无新增记录
+[PASS] E2E-21 CSRF 拦截：无令牌 / 伪造令牌提交听力答案均 403，不写库
+[PASS] E2E-22 同题再答错累加复习次数；答对后自动移出待复习；错题表仍只 1 行
+[PASS] E2E-23 标记已掌握：L002 移出待复习；非法 mistake_id 400/404；无 CSRF 403
+[PASS] E2E-24 错题复习接口校验：非法 body 400/404 中文提示，无 CSRF 403
+[PASS] E2E-25 历史记录：倒序、条数与统计（total/avg_score/perfect_count）与数据库一致
+[PASS] E2E-26 错题本：只列待复习、JSON 字段已解析，错因含五类精确标签
+[PASS] E2E-27 历史/错题 limit 非法 → 400 中文提示
+[PASS] E2E-28 Coach 听力能力：读取真实 listening_records（样本 7、平均分、全对次数）
+[PASS] E2E-29 Coach 复习队列接入听力错题：包含 L003/L005 原文与精确错因标签
+[PASS] E2E-30 Coach summary/weekly/export 正常 200，导出报告包含听力评估（真实数据）
+[PASS] E2E-31 并发 6 次提交全部 200 且无锁死；并发 4 次合成同一音频只生成 1 个缓存文件
+[PASS] E2E-32 数据库故障注入：约束错误/事务中途异常均回滚+连接关闭，随后可立即写入且无残留
+[PASS] E2E-33 故障注入后通过 API 继续正常写入（L006 全对 100 分）
+[PASS] E2E-34 服务重启后重新登录：听力历史统计与记录持久化，/listening 仍可访问
+[PASS] E2E-35 退出登录后 /listening → 302、API → 401；重新登录后组卷恢复 200
+[PASS] E2E-36 临时库最终：听力记录 15 条 / 错题表 4 行 / integrity ok，旧表保持 0 条
+[PASS] E2E-37 真实数据隔离：测试前后真实 study.db 与 6 个知识库 JSON 哈希完全一致，audio 文件未变
+
+端到端测试结果：37/37 通过

@@ -1,0 +1,92 @@
+{
+  "time": "2026-12-25T22:23:27",
+  "chrome": "Google Chrome 159 (headless=new, --dump-dom)",
+  "passed": 14,
+  "total": 14,
+  "cases": [
+    {
+      "id": "CSP-B00",
+      "name": "临时副本全部真实 HTML 已追加 CSP 探针（真实文件未改）",
+      "ok": true,
+      "detail": "['coach.html', 'dialogue.html', 'index.html', 'listening.html', 'login.html', 'public_features.html', 'public_home.html', 'public_progress.html']"
+    },
+    {
+      "id": "CSP-B01",
+      "name": "未登录首页在 CSP 下加载无违规（public_home.js 正常运行）",
+      "ok": true,
+      "detail": "([], 0)"
+    },
+    {
+      "id": "CSP-B02",
+      "name": "登录页在 CSP 下加载无违规，仍显示「登录已过期」提示",
+      "ok": true,
+      "detail": "([], True)"
+    },
+    {
+      "id": "CSP-B03",
+      "name": "CSP 拦截内联 <script>（未执行且产生 script-src 违规事件）",
+      "ok": true,
+      "detail": "{'connect_ok': True, 'external_ran': True, 'inline_script_ran': False, 'inline_handler_ran': False, 'inline_style_ok': True, 'csp_violations': ['script-src-elem|inline', 'script-src-attr|inline'], 'directives': ['script-src-elem', 'script-src-attr']}"
+    },
+    {
+      "id": "CSP-B04",
+      "name": "CSP 拦截内联 onclick 事件处理器（未执行且有违规事件）",
+      "ok": true,
+      "detail": "{'connect_ok': True, 'external_ran': True, 'inline_script_ran': False, 'inline_handler_ran': False, 'inline_style_ok': True, 'csp_violations': ['script-src-elem|inline', 'script-src-attr|inline'], 'directives': ['script-src-elem', 'script-src-attr']}"
+    },
+    {
+      "id": "CSP-B05",
+      "name": "CSP 下同源外部脚本、内联 style 属性、同源 fetch 均正常工作",
+      "ok": true,
+      "detail": "{'connect_ok': True, 'external_ran': True, 'inline_script_ran': False, 'inline_handler_ran': False, 'inline_style_ok': True, 'csp_violations': ['script-src-elem|inline', 'script-src-attr|inline'], 'directives': ['script-src-elem', 'script-src-attr']}"
+    },
+    {
+      "id": "CSP-B06",
+      "name": "违规全部来自脚本策略，未误伤 style/media/font（无 style-src 等违规）",
+      "ok": true,
+      "detail": "['script-src-elem', 'script-src-attr']"
+    },
+    {
+      "id": "CSP-B07",
+      "name": "同源外部脚本页面登录成功且无 CSP 违规",
+      "ok": true,
+      "detail": "{'login_status': 200, 'login_ok': True, 'csp_violations': []}"
+    },
+    {
+      "id": "CSP-B08",
+      "name": "造句训练页（/app）在 CSP 下脚本正常且无违规",
+      "ok": true,
+      "detail": "([], True, 'len=2579')"
+    },
+    {
+      "id": "CSP-B09",
+      "name": "口语陪练页（/dialogue）在 CSP 下脚本正常且无违规",
+      "ok": true,
+      "detail": "([], True, 'len=4072')"
+    },
+    {
+      "id": "CSP-B10",
+      "name": "学习教练页（/coach）在 CSP 下脚本正常且无违规",
+      "ok": true,
+      "detail": "([], True, 'len=5789')"
+    },
+    {
+      "id": "CSP-B11",
+      "name": "已登录首页（按钮变进入学习区）（/）在 CSP 下脚本正常且无违规",
+      "ok": true,
+      "detail": "([], True, 'len=2423')"
+    },
+    {
+      "id": "CSP-B12",
+      "name": "浏览器重启后访问 /app：仍保持登录、页面脚本正常、无 CSP 违规",
+      "ok": true,
+      "detail": "([], 'len=2575')"
+    },
+    {
+      "id": "CSP-B13",
+      "name": "浏览器重启后访问 /coach：无 CSP 违规且进入学习教练页",
+      "ok": true,
+      "detail": "([], 'len=5789')"
+    }
+  ]
+}

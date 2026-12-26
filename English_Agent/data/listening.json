@@ -1,0 +1,641 @@
+{
+  "meta": {
+    "version": "1.0",
+    "size": 30,
+    "focus_values": [
+      "weak_form",
+      "linking",
+      "stress"
+    ],
+    "focus_zh": {
+      "weak_form": "弱读",
+      "linking": "连读",
+      "stress": "重音"
+    },
+    "note": "V1.0 先上线 30 句（弱读/连读/重音各 10 句），实际使用后再扩展至 60 句。",
+    "source": "自编（按常见英语听说训练点整理）"
+  },
+  "items": [
+    {
+      "id": "L001",
+      "focus": "weak_form",
+      "text": "I want to go to the store.",
+      "weak_points": [
+        "to 弱读为 /tə/，容易一带而过",
+        "want to 在口语里常连读成 wanna"
+      ],
+      "linking_points": [
+        "want to 可连读"
+      ],
+      "stress_words": [
+        "store"
+      ],
+      "zh": "我想去商店。",
+      "difficulty": 1,
+      "scene": "Daily Life",
+      "source": "自编"
+    },
+    {
+      "id": "L002",
+      "focus": "weak_form",
+      "text": "What can I do for you?",
+      "weak_points": [
+        "can 弱读为 /kən/",
+        "for 弱读为 /fər/"
+      ],
+      "linking_points": [
+        "what can I 可连读"
+      ],
+      "stress_words": [
+        "do",
+        "you"
+      ],
+      "zh": "我能为你做什么？",
+      "difficulty": 1,
+      "scene": "Shopping",
+      "source": "自编"
+    },
+    {
+      "id": "L003",
+      "focus": "weak_form",
+      "text": "I have to get up at six.",
+      "weak_points": [
+        "have to 常读成 /hæftə/",
+        "at 弱读为 /ət/"
+      ],
+      "linking_points": [
+        "get up 辅元连读 /ɡetʌp/"
+      ],
+      "stress_words": [
+        "get",
+        "up",
+        "six"
+      ],
+      "zh": "我六点必须起床。",
+      "difficulty": 1,
+      "scene": "Daily Life",
+      "source": "自编"
+    },
+    {
+      "id": "L004",
+      "focus": "weak_form",
+      "text": "She was at the station yesterday.",
+      "weak_points": [
+        "was 弱读为 /wəz/",
+        "at the 轻轻带过"
+      ],
+      "linking_points": [
+        "was at 可连读"
+      ],
+      "stress_words": [
+        "station",
+        "yesterday"
+      ],
+      "zh": "她昨天在车站。",
+      "difficulty": 1,
+      "scene": "Travel",
+      "source": "自编"
+    },
+    {
+      "id": "L005",
+      "focus": "weak_form",
+      "text": "Do you want a cup of tea?",
+      "weak_points": [
+        "of 弱读为 /əv/",
+        "a 弱读为 /ə/"
+      ],
+      "linking_points": [
+        "cup of 辅元连读 /kʌpəv/"
+      ],
+      "stress_words": [
+        "want",
+        "cup",
+        "tea"
+      ],
+      "zh": "你想喝杯茶吗？",
+      "difficulty": 1,
+      "scene": "Daily Life",
+      "source": "自编"
+    },
+    {
+      "id": "L006",
+      "focus": "weak_form",
+      "text": "There are a lot of books on the desk.",
+      "weak_points": [
+        "are 弱读为 /ər/",
+        "of 弱读为 /əv/",
+        "the 在辅音前读 /ðə/"
+      ],
+      "linking_points": [
+        "there are 可连读"
+      ],
+      "stress_words": [
+        "lot",
+        "books",
+        "desk"
+      ],
+      "zh": "桌上有很多书。",
+      "difficulty": 2,
+      "scene": "Daily Life",
+      "source": "自编"
+    },
+    {
+      "id": "L007",
+      "focus": "weak_form",
+      "text": "I can take it from here.",
+      "weak_points": [
+        "can 弱读为 /kən/",
+        "from 弱读为 /frəm/"
+      ],
+      "linking_points": [
+        "take it 辅元连读 /teɪkɪt/"
+      ],
+      "stress_words": [
+        "take",
+        "here"
+      ],
+      "zh": "从这里开始我可以接手。",
+      "difficulty": 2,
+      "scene": "Work",
+      "source": "自编"
+    },
+    {
+      "id": "L008",
+      "focus": "weak_form",
+      "text": "We should wait for the next bus.",
+      "weak_points": [
+        "for 弱读为 /fər/",
+        "the 轻读",
+        "next 中的 /t/ 常失去爆破"
+      ],
+      "linking_points": [
+        "wait for 可连读"
+      ],
+      "stress_words": [
+        "wait",
+        "next",
+        "bus"
+      ],
+      "zh": "我们应该等下一班公交车。",
+      "difficulty": 2,
+      "scene": "Travel",
+      "source": "自编"
+    },
+    {
+      "id": "L009",
+      "focus": "weak_form",
+      "text": "Some of them are coming with us.",
+      "weak_points": [
+        "of 弱读为 /əv/",
+        "are 弱读为 /ər/",
+        "with 轻轻带过"
+      ],
+      "linking_points": [
+        "some of 辅元连读 /sʌməv/"
+      ],
+      "stress_words": [
+        "some",
+        "coming",
+        "us"
+      ],
+      "zh": "他们中有些人要和我们一起来。",
+      "difficulty": 2,
+      "scene": "Greeting",
+      "source": "自编"
+    },
+    {
+      "id": "L010",
+      "focus": "weak_form",
+      "text": "He has been working as a teacher for years.",
+      "weak_points": [
+        "has been 轻读",
+        "as a 弱读连在一起 /əzə/",
+        "for 弱读为 /fər/"
+      ],
+      "linking_points": [
+        "as a 可连读"
+      ],
+      "stress_words": [
+        "working",
+        "teacher",
+        "years"
+      ],
+      "zh": "他当老师很多年了。",
+      "difficulty": 3,
+      "scene": "Work",
+      "source": "自编"
+    },
+    {
+      "id": "L011",
+      "focus": "linking",
+      "text": "Turn it off and take it away.",
+      "weak_points": [
+        "and 弱读为 /ən/"
+      ],
+      "linking_points": [
+        "turn it off 连续辅元连读",
+        "take it away 连续辅元连读"
+      ],
+      "stress_words": [
+        "turn",
+        "off",
+        "take",
+        "away"
+      ],
+      "zh": "把它关掉并拿走。",
+      "difficulty": 1,
+      "scene": "Daily Life",
+      "source": "自编"
+    },
+    {
+      "id": "L012",
+      "focus": "linking",
+      "text": "Can I get a cup of coffee?",
+      "weak_points": [
+        "of 弱读为 /əv/",
+        "a 弱读为 /ə/"
+      ],
+      "linking_points": [
+        "get a 辅元连读 /ɡetə/",
+        "cup of 辅元连读 /kʌpəv/"
+      ],
+      "stress_words": [
+        "get",
+        "cup",
+        "coffee"
+      ],
+      "zh": "我能要一杯咖啡吗？",
+      "difficulty": 1,
+      "scene": "Restaurant",
+      "source": "自编"
+    },
+    {
+      "id": "L013",
+      "focus": "linking",
+      "text": "It's an old book on the desk.",
+      "weak_points": [
+        "an 轻读为 /ən/"
+      ],
+      "linking_points": [
+        "an old 辅元连读 /ənəʊld/",
+        "book on 辅元连读 /bʊkɒn/"
+      ],
+      "stress_words": [
+        "old",
+        "book",
+        "desk"
+      ],
+      "zh": "桌上有一本旧书。",
+      "difficulty": 1,
+      "scene": "Daily Life",
+      "source": "自编"
+    },
+    {
+      "id": "L014",
+      "focus": "linking",
+      "text": "Look at it and tell me.",
+      "weak_points": [
+        "and 弱读为 /ən/"
+      ],
+      "linking_points": [
+        "look at it 三词连续连读 /lʊkætɪt/"
+      ],
+      "stress_words": [
+        "look",
+        "tell"
+      ],
+      "zh": "看着它告诉我。",
+      "difficulty": 1,
+      "scene": "Daily Life",
+      "source": "自编"
+    },
+    {
+      "id": "L015",
+      "focus": "linking",
+      "text": "I'll be back in an hour.",
+      "weak_points": [
+        "in 轻读",
+        "an 弱读为 /ən/"
+      ],
+      "linking_points": [
+        "back in 辅元连读 /bækɪn/",
+        "an hour 连读 /ənaʊər/（hour 的 h 不发音）"
+      ],
+      "stress_words": [
+        "back",
+        "hour"
+      ],
+      "zh": "我一小时后回来。",
+      "difficulty": 2,
+      "scene": "Travel",
+      "source": "自编"
+    },
+    {
+      "id": "L016",
+      "focus": "linking",
+      "text": "Take a look at this picture.",
+      "weak_points": [
+        "a 弱读为 /ə/"
+      ],
+      "linking_points": [
+        "take a 辅元连读 /teɪkə/",
+        "look at 辅元连读 /lʊkæt/"
+      ],
+      "stress_words": [
+        "take",
+        "look",
+        "picture"
+      ],
+      "zh": "看看这张照片。",
+      "difficulty": 1,
+      "scene": "Daily Life",
+      "source": "自编"
+    },
+    {
+      "id": "L017",
+      "focus": "linking",
+      "text": "She lives in an apartment near the airport.",
+      "weak_points": [
+        "in 轻读",
+        "an 弱读为 /ən/"
+      ],
+      "linking_points": [
+        "lives in 连读 /lɪvzɪn/",
+        "an apartment 连读 /ənəˈpɑːrtmənt/",
+        "near the airport 连读"
+      ],
+      "stress_words": [
+        "lives",
+        "apartment",
+        "airport"
+      ],
+      "zh": "她住在机场附近的一间公寓里。",
+      "difficulty": 2,
+      "scene": "Travel",
+      "source": "自编"
+    },
+    {
+      "id": "L018",
+      "focus": "linking",
+      "text": "Put it on and check it out.",
+      "weak_points": [
+        "and 弱读为 /ən/"
+      ],
+      "linking_points": [
+        "put it on 连续连读 /pʊtɪtɒn/",
+        "check it out 连续连读 /tʃekɪtaʊt/"
+      ],
+      "stress_words": [
+        "put",
+        "check",
+        "out"
+      ],
+      "zh": "穿上试试看。",
+      "difficulty": 1,
+      "scene": "Shopping",
+      "source": "自编"
+    },
+    {
+      "id": "L019",
+      "focus": "linking",
+      "text": "I need to fill out this form right away.",
+      "weak_points": [
+        "to 弱读为 /tə/"
+      ],
+      "linking_points": [
+        "fill out 辅元连读 /fɪlaʊt/",
+        "right away 连读 /raɪtəˈweɪ/"
+      ],
+      "stress_words": [
+        "need",
+        "fill",
+        "form",
+        "right"
+      ],
+      "zh": "我需要马上填好这张表格。",
+      "difficulty": 2,
+      "scene": "Work",
+      "source": "自编"
+    },
+    {
+      "id": "L020",
+      "focus": "linking",
+      "text": "We had a great time at the party last night.",
+      "weak_points": [
+        "at 弱读为 /ət/"
+      ],
+      "linking_points": [
+        "had a 辅元连读 /hædə/",
+        "time at 辅元连读 /taɪmət/"
+      ],
+      "stress_words": [
+        "great",
+        "time",
+        "party",
+        "night"
+      ],
+      "zh": "昨晚我们在聚会上玩得很开心。",
+      "difficulty": 2,
+      "scene": "Greeting",
+      "source": "自编"
+    },
+    {
+      "id": "L021",
+      "focus": "stress",
+      "text": "I want a red pen, not a blue one.",
+      "weak_points": [
+        "a 弱读为 /ə/"
+      ],
+      "linking_points": [],
+      "stress_words": [
+        "red",
+        "blue"
+      ],
+      "zh": "我想要红笔，不是蓝笔。",
+      "difficulty": 2,
+      "scene": "Shopping",
+      "source": "自编"
+    },
+    {
+      "id": "L022",
+      "focus": "stress",
+      "text": "I didn't say he stole the money.",
+      "weak_points": [
+        "didn't 常弱读为 /ˈdɪdənt/",
+        "the 轻读"
+      ],
+      "linking_points": [],
+      "stress_words": [
+        "say",
+        "stole",
+        "money"
+      ],
+      "zh": "我没说钱是他偷的。",
+      "difficulty": 3,
+      "scene": "Work",
+      "source": "自编"
+    },
+    {
+      "id": "L023",
+      "focus": "stress",
+      "text": "Please call me at eight thirty.",
+      "weak_points": [
+        "at 弱读为 /ət/",
+        "me 轻读"
+      ],
+      "linking_points": [
+        "call me at 可连读"
+      ],
+      "stress_words": [
+        "call",
+        "eight",
+        "thirty"
+      ],
+      "zh": "请在八点半给我打电话。",
+      "difficulty": 1,
+      "scene": "Work",
+      "source": "自编"
+    },
+    {
+      "id": "L024",
+      "focus": "stress",
+      "text": "She works in a hospital, not a school.",
+      "weak_points": [
+        "in a 弱读连在一起",
+        "a 弱读为 /ə/"
+      ],
+      "linking_points": [],
+      "stress_words": [
+        "hospital",
+        "school"
+      ],
+      "zh": "她在医院工作，不是学校。",
+      "difficulty": 2,
+      "scene": "Work",
+      "source": "自编"
+    },
+    {
+      "id": "L025",
+      "focus": "stress",
+      "text": "I said the blue one, not the black one.",
+      "weak_points": [
+        "the 轻读",
+        "one 轻读"
+      ],
+      "linking_points": [],
+      "stress_words": [
+        "blue",
+        "black"
+      ],
+      "zh": "我说的是蓝色那个，不是黑色那个。",
+      "difficulty": 2,
+      "scene": "Shopping",
+      "source": "自编"
+    },
+    {
+      "id": "L026",
+      "focus": "stress",
+      "text": "He can swim, and he can also drive.",
+      "weak_points": [
+        "can 弱读为 /kən/",
+        "and 弱读为 /ən/"
+      ],
+      "linking_points": [],
+      "stress_words": [
+        "swim",
+        "drive",
+        "also"
+      ],
+      "zh": "他会游泳，也会开车。",
+      "difficulty": 2,
+      "scene": "Daily Life",
+      "source": "自编"
+    },
+    {
+      "id": "L027",
+      "focus": "stress",
+      "text": "The meeting starts at nine, not at ten.",
+      "weak_points": [
+        "at 弱读为 /ət/"
+      ],
+      "linking_points": [],
+      "stress_words": [
+        "meeting",
+        "starts",
+        "nine",
+        "ten"
+      ],
+      "zh": "会议九点开始，不是十点。",
+      "difficulty": 1,
+      "scene": "Work",
+      "source": "自编"
+    },
+    {
+      "id": "L028",
+      "focus": "stress",
+      "text": "Please bring the documents to my office, not the meeting room.",
+      "weak_points": [
+        "to 弱读为 /tə/",
+        "the 轻读"
+      ],
+      "linking_points": [
+        "bring the 可连读"
+      ],
+      "stress_words": [
+        "bring",
+        "documents",
+        "office",
+        "meeting",
+        "room"
+      ],
+      "zh": "请把文件拿到我的办公室，不是会议室。",
+      "difficulty": 3,
+      "scene": "Work",
+      "source": "自编"
+    },
+    {
+      "id": "L029",
+      "focus": "stress",
+      "text": "What matters most is your health.",
+      "weak_points": [
+        "is 轻读",
+        "your 轻读"
+      ],
+      "linking_points": [
+        "what matters 可连读"
+      ],
+      "stress_words": [
+        "matters",
+        "most",
+        "health"
+      ],
+      "zh": "最重要的是你的健康。",
+      "difficulty": 3,
+      "scene": "Daily Life",
+      "source": "自编"
+    },
+    {
+      "id": "L030",
+      "focus": "stress",
+      "text": "I thought you wanted coffee, but you ordered tea.",
+      "weak_points": [
+        "you 轻读",
+        "but 弱读为 /bət/"
+      ],
+      "linking_points": [
+        "wanted coffee 可连读"
+      ],
+      "stress_words": [
+        "thought",
+        "wanted",
+        "coffee",
+        "ordered",
+        "tea"
+      ],
+      "zh": "我以为你想喝咖啡，但你点了茶。",
+      "difficulty": 2,
+      "scene": "Restaurant",
+      "source": "自编"
+    }
+  ]
+}

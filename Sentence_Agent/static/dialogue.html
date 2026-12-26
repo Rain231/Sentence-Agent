@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英语口语陪练 Agent</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/dialogue.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>🎤 英语口语陪练 Agent</h1>
+  <span class="subtitle">和耐心的英语老师，每天聊几句</span>
+  <div class="nav-links">
+    <a href="/app">📝 造句训练</a>
+    <span class="active-link">🎤 口语陪练</span>
+    <a href="/coach">🎓 学习教练</a>
+    <a href="/listening">🎧 听力训练</a>
+    <a href="/" title="返回公开首页">🏠</a>
+    <a href="#" id="logout-link" title="退出登录">退出</a>
+  </div>
+</header>
+
+<main class="dialogue-main">
+  <!-- 全局错误提示（API 失败时明确展示） -->
+  <div id="global-error" class="global-error" style="display:none"></div>
+
+  <!-- 场景选择区 -->
+  <section id="setup-panel" class="card setup-panel">
+    <h2>选择对话场景</h2>
+    <div id="scene-grid" class="scene-grid"></div>
+    <div class="level-row">
+      <label>起始难度：</label>
+      <select id="level-select">
+        <option value="1" selected>Level 1 - 简单单词和短句</option>
+        <option value="2">Level 2 - 日常简单问答</option>
+        <option value="3">Level 3 - 连续表达两三句</option>
+        <option value="4">Level 4 - 简单场景交流</option>
+        <option value="5">Level 5 - 日常对话（少中文提示）</option>
+      </select>
+      <button id="start-btn" class="btn primary">开始对话</button>
+    </div>
+    <div class="tip" id="setup-tip">选择一个场景，然后点击「开始对话」，AI 老师会先和你打招呼。</div>
+  </section>
+
+  <!-- 对话区 -->
+  <section id="chat-panel" class="chat-panel" style="display:none">
+    <div class="chat-header">
+      <span id="chat-scene-label">场景</span>
+      <span class="level-badge" id="level-badge">Level 1</span>
+      <button id="end-btn" class="btn small">结束对话</button>
+    </div>
+
+    <!-- 本地模板模式提示（纠错能力有限） -->
+    <div id="mode-note" class="mode-note" style="display:none"></div>
+
+    <div id="chat-log" class="chat-log"></div>
+
+    <!-- 语音合成状态提示 -->
+    <div id="tts-status" class="tts-status" style="display:none"></div>
+
+    <!-- 输入区 -->
+    <div class="input-area">
+      <div class="quick-btns">
+        <button class="btn small ghost" id="repeat-btn">🔊 重复播放</button>
+        <button class="btn small ghost" id="slow-btn">🐢 放慢语速</button>
+        <button class="btn small ghost" id="rec-btn">🎙️ 录音</button>
+      </div>
+      <textarea id="user-input" rows="2" placeholder="在这里用英语输入你的回答（也可点🎙️录音）"></textarea>
+      <div class="btn-row">
+        <button id="send-btn" class="btn primary">发送</button>
+        <span class="input-tip">Ctrl+Enter 快速发送 · 听不懂就输入「听不懂」或「repeat」</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 学习报告 -->
+  <section id="report-panel" class="report-panel" style="display:none"></section>
+</main>
+
+<footer class="foot">AI 对话（DeepSeek，可选）+ 语音合成（macOS say）· 语音识别暂未接入，可用文字输入</footer>
+
+<script src="/static/auth_helper.js"></script>
+<script src="/static/dialogue.js"></script>
+</body>
+</html>

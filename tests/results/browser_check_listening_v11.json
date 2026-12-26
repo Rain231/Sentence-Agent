@@ -1,0 +1,69 @@
+{
+  "suite": "browser_check_listening_v11",
+  "time": "2026-12-25 22:24:13",
+  "chrome": "Google Chrome 159 (headless=new, --dump-dom, autoplay allowed)",
+  "passed": 10,
+  "total": 10,
+  "cases": [
+    {
+      "id": "LBR-01",
+      "name": "Chrome 通过同源外部脚本页面登录成功（拿到会话 Cookie）",
+      "ok": true,
+      "detail": "{'login_status': 200, 'login_ok': True}"
+    },
+    {
+      "id": "LBR-02",
+      "name": "真实 Chrome 打开 /listening：5 句组卷加载完成，无 CSP 违规 / JS 错误 / 内联脚本",
+      "ok": true,
+      "detail": "{'mode': 'full', 'quiz_progress': '第 1 / 5 句', 'quiz_tag': '弱读 · 难度 ★', 'empty_error': '请先输入你听到的内容再提交（只支持打字听写）', 'empty_error_visible': True, 'play_click_status': '正在播放（常速 170）…', 'play_error_hidden': True, 'play_status': '播放结束（常速 170）· 本句已播放 1 次，可重复或切慢速', 'play_error': '', 'slow_status': '正在播放（慢速 120）· 本句已播放 2 次', 'slow_error': '', 'result_title': '📋 对照结果（文本规则比对，不是语音识别评分）', 'result_score': '得分 0 分（原文 7 词，你写了 2 词） · 还有需要改进的地方', 'chips': ['正确0', '拼写错误（规则判断）0', '疑似听错（启发式判断）2', '漏写5', '多写0'], 'diff_word_count': 7, 'ref_text': 'I have to get up at six.', 'ref_zh': '中文：我六点必须起床。', 'tips_count': 4, 'review_status': '已加入复习队列：这道题会出现在「错题复习」和 Coach 复习页里，答对后可移出。', 'round_summary': '本轮已完成 1 句，平均分 0 分。', 'round_hidden': False, 'history_stats': '累计练习 1 次 · 平均分 0 · 全对率 0% · 全对 0 次', 'history_count': 1, 'mistakes_count': 1, 'coach_listen_count': 1, 'after_next_progress': '第 2 / 5 句', 'result_hidden_after"
+    },
+    {
+      "id": "LBR-03",
+      "name": "空输入提交：页面明确显示中文错误提示（不是静默失败）",
+      "ok": true,
+      "detail": "请先输入你听到的内容再提交（只支持打字听写）"
+    },
+    {
+      "id": "LBR-04",
+      "name": "常速（170）与慢速（120）音频按钮在真实 Chrome 均触发加载与播放，播放计数递增（≥2）",
+      "ok": true,
+      "detail": "{'play_click': '正在播放（常速 170）…', 'play': '播放结束（常速 170）· 本句已播放 1 次，可重复或切慢速', 'slow': '正在播放（慢速 120）· 本句已播放 2 次', 'err': ''}"
+    },
+    {
+      "id": "LBR-05",
+      "name": "提交后对照结果：分数、五类中文标签计数、逐词着色、原文/中文/训练点齐全",
+      "ok": true,
+      "detail": "{'chips': ['正确0', '拼写错误（规则判断）0', '疑似听错（启发式判断）2', '漏写5', '多写0'], 'title': '📋 对照结果（文本规则比对，不是语音识别评分）', 'score': '得分 0 分（原文 7 词，你写了 2 词） · 还有需要改进的地方', 'ref': 'I have to get up at six.', 'tips': 4}"
+    },
+    {
+      "id": "LBR-06",
+      "name": "答错后明确提示已加入复习队列，并出现在本轮成绩单、历史统计与错题本",
+      "ok": true,
+      "detail": "{'review': '已加入复习队列：这道题会出现在「错题复习」和 Coach 复习页里，答对后可移出。', 'round': '本轮已完成 1 句，平均分 0 分。', 'history': '累计练习 1 次 · 平均分 0 · 全对率 0% · 全对 0 次', 'mistakes': 1}"
+    },
+    {
+      "id": "LBR-07",
+      "name": "浏览器会话内 /api/coach/review 已出现 1 条「听力」错题（与页面提交联动）",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "id": "LBR-08",
+      "name": "下一句 → 第 2/5 句且结果区收起；切「连读」→ 连读题；切「错题复习」→ 优先复习并提示",
+      "ok": true,
+      "detail": "{'next': '第 2 / 5 句', 'link': '连读 · 难度 ★★', 'review_note': '待复习错题不足 5 句，已用新题补齐。'}"
+    },
+    {
+      "id": "LBR-09",
+      "name": "浏览器重启后（新 Chrome 进程）访问 /listening：登录态保持、组卷与历史正常、无 CSP 违规",
+      "ok": true,
+      "detail": "{'mode': 'basic', 'quiz_progress': '第 1 / 5 句', 'quiz_tag': '重音 · 难度 ★★', 'history_stats': '累计练习 1 次 · 平均分 0 · 全对率 0% · 全对 0 次', 'page_title': '英语听力听写 Agent', 'has_nav_listening': True, 'csp_violations': [], 'js_errors': [], 'inline_script_count': 0}"
+    },
+    {
+      "id": "LBR-10",
+      "name": "浏览器内非法音频请求：返回 404 JSON 中文错误（不静默失败）",
+      "ok": true,
+      "detail": "{'status': 404, 'error': '听力题目不存在'}"
+    }
+  ]
+}

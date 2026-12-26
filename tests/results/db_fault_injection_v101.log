@@ -1,0 +1,14 @@
+临时库路径: /var/folders/gl/sy344m196890ygpbblg4kk3r0000gn/T/ea_v101_test_21mwdnfd/fault_only/Sentence_Agent/study.db
+数据库文件大小: 不存在
+初始记录数: 0
+[PASS] F1 异常写入(mode=None)抛错后立即正常写入成功
+[PASS] F2 25 轮异常+正常交替写入全部成功
+[PASS] F3 with connection(): 写入后抛异常自动回滚
+[PASS] F4 同一事务两条 INSERT 第二条失败 → 第一条一起回滚
+[PASS] F5 并发写入 8 线程×10 条 + 并发异常注入
+[PASS] F6 无残留 study.db 打开句柄
+[PASS] F7 PRAGMA integrity_check = ok
+============================================================
+K-02 故障注入：7/7 通过
+结果已写入: /Users/admin/Documents/_rain/1-Projects/英语口语学习/tests/results/db_fault_injection_v101.json
+

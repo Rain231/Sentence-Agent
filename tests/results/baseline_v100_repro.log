@@ -1,0 +1,33 @@
+== V1.0 修复前源码基线复现（快照 /tmp/ea_v100_src）==
+时间: 2026-12-25 21:23:42
+
+[K-07 修复前] RuleBasedScorer.evaluate：
+  'She drinking milk every morning.'
+    -> correct=True error_types=[] explanation='很好，基本正确！可以再注意一下表达的自然度。'
+  'I likes apples.'
+    -> correct=True error_types=[] explanation='很好，基本正确！可以再注意一下表达的自然度。'
+  'She drinks milks every morning.'
+    -> correct=True error_types=[] explanation='很好，基本正确！可以再注意一下表达的自然度。'
+  'She every morning drinks milk.'
+    -> correct=False error_types=['主谓一致'] explanation='「she every」：第三人称单数主语（he/she/it）后面的动词要加 s 或 es，如 everies。'
+  "He don't like apples."
+    -> correct=False error_types=['主谓一致'] explanation='「he don」：第三人称单数主语（he/she/it）后面的动词要加 s 或 es，如 dons。'
+
+[K-06 修复前] 本地模板 _local_reply 纠错：
+  user='I goes to school yesterday' -> correction='' zh=''
+  user='She drinking milk' -> correction='' zh=''
+  user='I go to home now' -> correction='go home' zh='home 是副词，前面不加 to。'
+
+[K-05 修复前] 本地模板 Greeting Level 1 连续 6 轮：
+  第1句: 'Hello! How are you today?'
+  第2句: "What's your name?"
+  第3句: 'What did you do this morning?'
+  第4句: 'Nice to meet you! Do you like this weather?'
+  第5句: 'What is your favorite season?'
+  第6句: 'What is your favorite season?'
+  去重后数量: 5 / 6
+
+[K-02 修复前] 旧 database.add_record 故障注入（独立探针目录 /tmp/ea_v100_k02_probe）：
+  探针库: /tmp/ea_v100_k02_probe/study.db
+  ① 非法写入抛出: IntegrityError: NOT NULL constraint failed: practice_records.mode
+  ② 紧随其后的正常写入失败: OperationalError: database is locked，耗时 5.21s

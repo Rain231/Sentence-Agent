@@ -1,0 +1,71 @@
+[PASS] K11-U00 纯函数单测子进程正常返回
+[PASS] K11-U01 默认关闭信任：带任意 CF-Connecting-IP 仍返回直连对端 IP
+[PASS] K11-U02 TRUST 开启但直连对端不在可信列表：忽略 CF-Connecting-IP
+[PASS] K11-U03 TRUST 开启且对端为可信回环：采用合法 CF-Connecting-IP
+[PASS] K11-U04 对端 ::ffff:127.0.0.1 映射后仍识别为可信回环
+[PASS] K11-U05 代理头为 ::ffff:198.51.100.9 规范化为 IPv4
+[PASS] K11-U06 代理头非 IP 文本 → 回落直连对端
+[PASS] K11-U07 代理头多值（逗号）→ 回落直连对端
+[PASS] K11-U08 代理头超长 → 回落直连对端
+[PASS] K11-U09 代理头为空 → 回落直连对端
+[PASS] K11-U10 模块默认 TRUST_PROXY=False（默认不信任任何代理头）
+[PASS] K11-U11 对端不可信且头非法 → 仍返回对端 IP
+[PASS] K11-U12 auth：同 IP+用户名 5 次失败后锁定
+[PASS] K11-U13 auth：同 IP 其他用户名不受该用户名锁定影响
+[PASS] K11-U14 auth：其他 IP 不受影响
+[PASS] K11-U15 auth：登录成功 clear_failures 后解除锁定
+[PASS] K11-U16 auth：同 IP 换用户名累计 20 次失败 → 该 IP 全局限流
+[PASS] K11-U17 auth：IP 全局限流不影响其他 IP
+[PASS] K11-U18 auth：成功登录清空该 IP 全局计数
+[PASS] K11-U19 auth：IP 全局 19 次不锁、第 20 次锁
+[PASS] K12-S01 真实 HTML 无内联 <script>（全部为同源外部脚本）
+[PASS] K12-S02 真实 HTML 无内联 on* 事件属性
+[PASS] K12-S03 真实 JS 无 eval / new Function
+[PASS] K12-S04 真实 JS 无内联 onclick= 字符串（已改为事件监听）
+[PASS] K12-H01 200 JSON health 响应带全套安全头且本地无 HSTS（status=200）
+[PASS] K12-H02 200 首页 HTML 响应带全套安全头且本地无 HSTS（status=200）
+[PASS] K12-H03 200 登录页 HTML 响应带全套安全头且本地无 HSTS（status=200）
+[PASS] K12-H04 200 静态 CSS 响应带全套安全头且本地无 HSTS（status=200）
+[PASS] K12-H05 200 静态 JS 响应带全套安全头且本地无 HSTS（status=200）
+[PASS] K12-H06 401 未登录 JSON 响应带全套安全头且本地无 HSTS（status=401）
+[PASS] K12-H07 302 未登录跳转 响应带全套安全头且本地无 HSTS（status=302）
+[PASS] K12-H08 404 响应带全套安全头且本地无 HSTS（status=404）
+[PASS] K12-H09 405 响应带全套安全头且本地无 HSTS（status=405）
+[PASS] K12-H10 CSP 明确禁止内联脚本（script-src 'self' 且无 unsafe-inline）
+[PASS] K11-H01 默认模式：5 次错误密码（每次伪造不同 CF/XFF 头）均 401
+[PASS] K11-H02 默认模式：第 6 次换新伪造头+正确密码仍被限流（401「尝试次数过多」，伪造头无效）
+[PASS] K11-H03 默认模式：不带代理头的正确密码同样被限流（同一真实 IP 桶）
+[PASS] K11-H04 同 IP 其他用户名不受 admin 桶影响（走正常校验，非限流提示）
+[PASS] K11-H05 同 IP 轮换 20 个用户名 + 每次换伪造头：前 20 次均 401
+[PASS] K11-H06 轮换用户名失败 20 次后，正确密码也被限流（IP 全局限流生效）
+[PASS] K11-H07 可信代理模式：同一 CF-Connecting-IP 5 次失败后同头正确密码 → 被限流
+[PASS] K11-H08 可信代理模式：换一个合法 CF-Connecting-IP + 正确密码 → 200（按代理头分桶）
+[PASS] K11-H09 可信代理模式：非法代理头回落直连对端 IP（5 次后无头正确密码被限流）
+[PASS] K11-H10 可信代理模式：回落桶被限流时，换合法代理头仍可正常登录
+[PASS] K11-H11 TRUST 开启但直连对端不在可信列表：仍忽略代理头，按对端 IP 限流
+[PASS] K12-H11 FORCE_SECURE_COOKIE=1 时额外下发 HSTS 且其余安全头齐全
+[PASS] K12-H12 HTTPS 模式登录 Cookie 带 Secure + HttpOnly + SameSite=Lax
+[PASS] K14-U01 超过 24h 的旧 tts_*.aiff / tts_*.wav 被删除并统计释放字节
+[PASS] K14-U02 保留期内（新）的 tts_*.wav 不被删除
+[PASS] K14-U03 正在使用（active）的旧文件不被删除，计入 skipped
+[PASS] K14-U04 非 tts 文件 / 非 aiff+wav / 前缀不符的文件不被碰
+[PASS] K14-U05 符号链接不跟随也不删除（链接与目标都在）
+[PASS] K14-U06 同名形式的目录不被当成文件删除
+[PASS] K14-U07 再次清理幂等（没有可删文件，不再变化）
+[PASS] K14-U08 解除 active 标记且超期后可正常清理
+[PASS] K14-U09 空文本合成返回明确错误且不产生文件
+[PASS] K14-U10 文本以 '-' 开头不会被 say 当成选项；合成成功且无残留
+[PASS] K14-U11 真实 say 合成返回 data:audio 且读完立即删除 aiff/wav（无本次残留）
+[PASS] K14-U12 synthesize() 生成文件；cleanup(0) 可清理该文件
+[PASS] K14-U13 并发：合成/读取进行中 cleanup(-1) 不删除在用文件，合成读到的字节完整
+[PASS] K14-U14 CLI `--cleanup 24` 输出 JSON 统计并清理旧文件、保留新文件
+[PASS] K14-H00 临时实例登录成功（TTS 测试前置）
+[PASS] K14-H01 POST /api/dialogue/tts 空文本 → 400 明确中文提示
+[PASS] K14-H02 POST /api/dialogue/tts 正常合成 → 200 返回 data:audio 且临时目录无残留
+[PASS] K14-H03 慢速（rate=120）合成成功且无残留
+[PASS] K14-H04 rate 越界（1000）→ 400（不触发合成）
+[PASS] DATA-01 测试全程未改动真实 study.db 与知识库 JSON（SHA256 前后一致）
+
+==================================================================
+V1.1 安全收尾验证：67/67 通过
+结果已写入: /Users/admin/Documents/_rain/1-Projects/英语口语学习/tests/results/security_hardening_v11.json

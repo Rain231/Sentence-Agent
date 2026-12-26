@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英语听力听写 Agent</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/listening.css">
+</head>
+<body class="listening-page">
+<header class="topbar">
+  <h1>🎧 英语听力听写 Agent</h1>
+  <span class="subtitle">听一句、写一句，专练弱读 · 连读 · 重音（打字听写，不接入语音识别）</span>
+  <div class="nav-links">
+    <a href="/app">📝 造句训练</a>
+    <a href="/dialogue">🎤 口语陪练</a>
+    <a href="/coach">🎓 学习教练</a>
+    <span class="active-link">🎧 听力训练</span>
+    <a href="/" title="返回公开首页">🏠</a>
+    <a href="#" id="logout-link" title="退出登录">退出</a>
+  </div>
+</header>
+
+<nav class="tabs" id="focus-tabs" aria-label="听力题型">
+  <button class="tab active" type="button" data-focus="all">综合（5 句）</button>
+  <button class="tab" type="button" data-focus="weak_form">弱读</button>
+  <button class="tab" type="button" data-focus="linking">连读</button>
+  <button class="tab" type="button" data-focus="stress">重音</button>
+  <button class="tab" type="button" data-focus="review">错题复习</button>
+</nav>
+
+<main>
+  <div id="global-error" class="global-error" role="alert" hidden></div>
+
+  <section class="card quiz-head" id="quiz-card">
+    <div class="quiz-meta-row">
+      <span id="quiz-progress" class="quiz-progress">正在准备题目…</span>
+      <span id="quiz-tag" class="tag"></span>
+    </div>
+    <div id="quiz-note" class="mode-note" hidden></div>
+    <div id="quiz-empty" class="empty" hidden>
+      暂无可用题目。
+      <div class="btn-row"><button id="reload-quiz-btn" class="btn primary" type="button">重新组卷</button></div>
+    </div>
+  </section>
+
+  <section class="card player-card" id="player-card">
+    <div class="player-buttons">
+      <button id="play-btn" class="btn primary big-btn" type="button">▶ 播放常速（170）</button>
+      <button id="slow-btn" class="btn big-btn" type="button">🐢 慢速播放（120）</button>
+      <button id="repeat-btn" class="btn ghost big-btn" type="button">🔁 重复播放</button>
+    </div>
+    <div id="play-status" class="play-status">尚未播放：点击「播放常速」开始听</div>
+    <div id="play-error" class="global-error" role="alert" hidden></div>
+    <div class="mode-note">先盲听 1–2 遍，再在下面把听到的英文写出来；可以切慢速、重复播放。</div>
+    <audio id="audio-player" preload="none"></audio>
+  </section>
+
+  <section class="card answer-card" id="answer-card">
+    <label for="answer">听到什么，就写什么（只支持打字听写）：</label>
+    <textarea id="answer" rows="3" maxlength="1000" placeholder="在这里输入你听到的英文句子…" autocomplete="off" spellcheck="false"></textarea>
+    <div id="answer-error" class="global-error" role="alert" hidden></div>
+    <div class="btn-row">
+      <button id="submit-btn" class="btn primary" type="button">提交对照</button>
+      <button id="next-btn" class="btn" type="button" disabled>下一句</button>
+    </div>
+    <div class="hint">提示：大小写、标点、缩写（如 I'll 与 I will）、数字（eight 与 8）不影响判对；有错会明确标注类型。</div>
+  </section>
+
+  <section id="result-card" class="card feedback" hidden>
+    <h3 id="result-title">对照结果</h3>
+    <div id="result-score" class="fb-line"></div>
+    <div id="result-counts" class="counts-row"></div>
+    <div class="section-title">逐词对照</div>
+    <div id="diff-words" class="diff-words"></div>
+    <div class="section-title">原文</div>
+    <div id="ref-text" class="correct-answer"></div>
+    <div id="ref-zh" class="fb-line ref-zh"></div>
+    <div class="section-title">本句训练点</div>
+    <ul id="tips-list" class="tips-list"></ul>
+    <div id="review-status" class="mode-note"></div>
+    <div class="btn-row">
+      <button id="next-btn-bottom" class="btn primary" type="button">下一句</button>
+    </div>
+  </section>
+
+  <section id="round-card" class="card" hidden>
+    <div class="section-title">本轮成绩单</div>
+    <div id="round-summary" class="fb-line"></div>
+    <ul id="round-list" class="round-list"></ul>
+  </section>
+
+  <details class="card" id="history-card">
+    <summary class="history-summary">📚 历史记录与听力错题本</summary>
+    <div id="history-stats" class="fb-line history-stats">正在加载历史记录…</div>
+    <div id="history-error" class="global-error" role="alert" hidden></div>
+    <div class="btn-row">
+      <button id="refresh-history-btn" class="btn" type="button">刷新历史</button>
+    </div>
+    <div class="section-title">最近听写记录</div>
+    <ul id="history-list" class="history-list"></ul>
+    <div class="section-title">待复习听力错题（已接入 Coach 复习队列）</div>
+    <ul id="mistakes-list" class="mistakes-list"></ul>
+  </details>
+</main>
+
+<footer class="foot">听力音频由本机 macOS say 生成并缓存到 audio/listening/ · 比对为文本规则与启发式提示，不是语音识别 · 数据保存在本地 study.db</footer>
+
+<script src="/static/auth_helper.js"></script>
+<script src="/static/listening.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英语造句训练 Agent</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>📝 英语造句训练 Agent</h1>
+  <span class="subtitle">把认识的词，变成会用的话</span>
+  <div class="nav-links">
+    <span class="active-link">📝 造句训练</span>
+    <a href="/dialogue">🎤 口语陪练</a>
+    <a href="/coach">🎓 学习教练</a>
+    <a href="/listening">🎧 听力训练</a>
+    <a href="/" title="返回公开首页">🏠</a>
+    <a href="#" id="logout-link" title="退出登录">退出</a>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="train">今日训练</button>
+  <button class="tab" data-tab="word">单词造句</button>
+  <button class="tab" data-tab="translation">中文翻译</button>
+  <button class="tab" data-tab="grammar">语法专项</button>
+  <button class="tab" data-tab="review">错题复习</button>
+  <button class="tab" data-tab="stats">学习统计</button>
+</nav>
+
+<main>
+  <!-- 通用训练面板 -->
+  <section id="panel-train" class="panel active">
+    <div class="card question-card">
+      <div class="tag" id="tag"></div>
+      <h2 class="question" id="question">点击下方按钮开始训练</h2>
+      <div class="hint" id="hint"></div>
+    </div>
+
+    <div class="card answer-card">
+      <label for="answer">你的英文回答：</label>
+      <textarea id="answer" rows="3" placeholder="在这里输入你的英文句子…"></textarea>
+      <div class="btn-row">
+        <button id="submit-btn" class="btn primary">提交答案</button>
+        <button id="next-btn" class="btn">下一题</button>
+        <button id="show-btn" class="btn ghost" style="display:none">查看解析</button>
+      </div>
+      <label class="independent"><input type="checkbox" id="independent" checked> 独立完成</label>
+    </div>
+
+    <div id="feedback" class="card feedback" style="display:none"></div>
+  </section>
+
+  <!-- 其余面板复用同一训练结构，仅切换模式 -->
+  <section id="panel-word" class="panel"></section>
+  <section id="panel-translation" class="panel"></section>
+  <section id="panel-grammar" class="panel"></section>
+  <section id="panel-review" class="panel"></section>
+  <section id="panel-stats" class="panel"></section>
+</main>
+
+<footer class="foot">数据长期保存在本地 SQLite · 复用第一阶段知识库</footer>
+
+<script src="/static/auth_helper.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

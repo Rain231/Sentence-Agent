@@ -1,0 +1,19 @@
+[PASS] CSP-B00 临时副本全部真实 HTML 已追加 CSP 探针（真实文件未改）
+[PASS] CSP-B01 未登录首页在 CSP 下加载无违规（public_home.js 正常运行）
+[PASS] CSP-B02 登录页在 CSP 下加载无违规，仍显示「登录已过期」提示
+  CSP 生效性页面结果: {"connect_ok": true, "external_ran": true, "inline_script_ran": false, "inline_handler_ran": false, "inline_style_ok": true, "csp_violations": ["script-src-elem|inline", "script-src-attr|inline"], "directives": ["script-src-elem", "script-src-attr"]}
+[PASS] CSP-B03 CSP 拦截内联 <script>（未执行且产生 script-src 违规事件）
+[PASS] CSP-B04 CSP 拦截内联 onclick 事件处理器（未执行且有违规事件）
+[PASS] CSP-B05 CSP 下同源外部脚本、内联 style 属性、同源 fetch 均正常工作
+[PASS] CSP-B06 违规全部来自脚本策略，未误伤 style/media/font（无 style-src 等违规）
+[PASS] CSP-B07 同源外部脚本页面登录成功且无 CSP 违规
+[PASS] CSP-B08 造句训练页（/app）在 CSP 下脚本正常且无违规
+[PASS] CSP-B09 口语陪练页（/dialogue）在 CSP 下脚本正常且无违规
+[PASS] CSP-B10 学习教练页（/coach）在 CSP 下脚本正常且无违规
+[PASS] CSP-B11 已登录首页（按钮变进入学习区）（/）在 CSP 下脚本正常且无违规
+[PASS] CSP-B12 浏览器重启后访问 /app：仍保持登录、页面脚本正常、无 CSP 违规
+[PASS] CSP-B13 浏览器重启后访问 /coach：无 CSP 违规且进入学习教练页
+
+==================================================================
+CSP 浏览器检查：14/14 通过
+结果已写入: /Users/admin/Documents/_rain/1-Projects/英语口语学习/tests/results/browser_check_v11.json

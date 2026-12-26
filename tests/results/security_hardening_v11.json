@@ -1,0 +1,409 @@
+{
+  "time": "2026-12-25T22:22:55",
+  "passed": 67,
+  "total": 67,
+  "cases": [
+    {
+      "id": "K11-U00",
+      "name": "纯函数单测子进程正常返回",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "K11-U01",
+      "name": "默认关闭信任：带任意 CF-Connecting-IP 仍返回直连对端 IP",
+      "ok": true,
+      "detail": "203.0.113.9"
+    },
+    {
+      "id": "K11-U02",
+      "name": "TRUST 开启但直连对端不在可信列表：忽略 CF-Connecting-IP",
+      "ok": true,
+      "detail": "203.0.113.9"
+    },
+    {
+      "id": "K11-U03",
+      "name": "TRUST 开启且对端为可信回环：采用合法 CF-Connecting-IP",
+      "ok": true,
+      "detail": "198.51.100.7"
+    },
+    {
+      "id": "K11-U04",
+      "name": "对端 ::ffff:127.0.0.1 映射后仍识别为可信回环",
+      "ok": true,
+      "detail": "198.51.100.8"
+    },
+    {
+      "id": "K11-U05",
+      "name": "代理头为 ::ffff:198.51.100.9 规范化为 IPv4",
+      "ok": true,
+      "detail": "198.51.100.9"
+    },
+    {
+      "id": "K11-U06",
+      "name": "代理头非 IP 文本 → 回落直连对端",
+      "ok": true,
+      "detail": "127.0.0.1"
+    },
+    {
+      "id": "K11-U07",
+      "name": "代理头多值（逗号）→ 回落直连对端",
+      "ok": true,
+      "detail": "127.0.0.1"
+    },
+    {
+      "id": "K11-U08",
+      "name": "代理头超长 → 回落直连对端",
+      "ok": true,
+      "detail": "127.0.0.1"
+    },
+    {
+      "id": "K11-U09",
+      "name": "代理头为空 → 回落直连对端",
+      "ok": true,
+      "detail": "127.0.0.1"
+    },
+    {
+      "id": "K11-U10",
+      "name": "模块默认 TRUST_PROXY=False（默认不信任任何代理头）",
+      "ok": true,
+      "detail": "False"
+    },
+    {
+      "id": "K11-U11",
+      "name": "对端不可信且头非法 → 仍返回对端 IP",
+      "ok": true,
+      "detail": "203.0.113.9"
+    },
+    {
+      "id": "K11-U12",
+      "name": "auth：同 IP+用户名 5 次失败后锁定",
+      "ok": true,
+      "detail": "{'u01_default_ignores_header': '203.0.113.9', 'u02_trust_on_peer_untrusted': '203.0.113.9', 'u03_trust_on_loopback_uses_header': '198.51.100.7', 'u04_ipv4_mapped_peer': '198.51.100.8', 'u05_ipv4_mapped_header': '198.51.100.9', 'u06_bad_header_text': '127.0.0.1', 'u07_bad_header_multi': '127.0.0.1', 'u08_bad_header_long': '127.0.0.1', 'u09_empty_header': '127.0.0.1', 'u10_module_default_trust_off': False, 'u11_untrusted_peer_bad_header': '203.0.113.9', 'a01_pair_limited_after_5': True, 'a02_pair_other_user_not_limited': True, 'a03_other_ip_not_limited': True, 'a04_clear_resets': True, 'a05_ip_global_limited_after_20': True, 'a06_ip_global_flag': True, 'a07_other_ip_unaffected': True, 'a08_clear_resets_ip_counter': True, 'a09_ip_19_not_limited': True, 'a10_ip_20_limited': True}"
+    },
+    {
+      "id": "K11-U13",
+      "name": "auth：同 IP 其他用户名不受该用户名锁定影响",
+      "ok": true,
+      "detail": "{'u01_default_ignores_header': '203.0.113.9', 'u02_trust_on_peer_untrusted': '203.0.113.9', 'u03_trust_on_loopback_uses_header': '198.51.100.7', 'u04_ipv4_mapped_peer': '198.51.100.8', 'u05_ipv4_mapped_header': '198.51.100.9', 'u06_bad_header_text': '127.0.0.1', 'u07_bad_header_multi': '127.0.0.1', 'u08_bad_header_long': '127.0.0.1', 'u09_empty_header': '127.0.0.1', 'u10_module_default_trust_off': False, 'u11_untrusted_peer_bad_header': '203.0.113.9', 'a01_pair_limited_after_5': True, 'a02_pair_other_user_not_limited': True, 'a03_other_ip_not_limited': True, 'a04_clear_resets': True, 'a05_ip_global_limited_after_20': True, 'a06_ip_global_flag': True, 'a07_other_ip_unaffected': True, 'a08_clear_resets_ip_counter': True, 'a09_ip_19_not_limited': True, 'a10_ip_20_limited': True}"
+    },
+    {
+      "id": "K11-U14",
+      "name": "auth：其他 IP 不受影响",
+      "ok": true,
+      "detail": "{'u01_default_ignores_header': '203.0.113.9', 'u02_trust_on_peer_untrusted': '203.0.113.9', 'u03_trust_on_loopback_uses_header': '198.51.100.7', 'u04_ipv4_mapped_peer': '198.51.100.8', 'u05_ipv4_mapped_header': '198.51.100.9', 'u06_bad_header_text': '127.0.0.1', 'u07_bad_header_multi': '127.0.0.1', 'u08_bad_header_long': '127.0.0.1', 'u09_empty_header': '127.0.0.1', 'u10_module_default_trust_off': False, 'u11_untrusted_peer_bad_header': '203.0.113.9', 'a01_pair_limited_after_5': True, 'a02_pair_other_user_not_limited': True, 'a03_other_ip_not_limited': True, 'a04_clear_resets': True, 'a05_ip_global_limited_after_20': True, 'a06_ip_global_flag': True, 'a07_other_ip_unaffected': True, 'a08_clear_resets_ip_counter': True, 'a09_ip_19_not_limited': True, 'a10_ip_20_limited': True}"
+    },
+    {
+      "id": "K11-U15",
+      "name": "auth：登录成功 clear_failures 后解除锁定",
+      "ok": true,
+      "detail": "{'u01_default_ignores_header': '203.0.113.9', 'u02_trust_on_peer_untrusted': '203.0.113.9', 'u03_trust_on_loopback_uses_header': '198.51.100.7', 'u04_ipv4_mapped_peer': '198.51.100.8', 'u05_ipv4_mapped_header': '198.51.100.9', 'u06_bad_header_text': '127.0.0.1', 'u07_bad_header_multi': '127.0.0.1', 'u08_bad_header_long': '127.0.0.1', 'u09_empty_header': '127.0.0.1', 'u10_module_default_trust_off': False, 'u11_untrusted_peer_bad_header': '203.0.113.9', 'a01_pair_limited_after_5': True, 'a02_pair_other_user_not_limited': True, 'a03_other_ip_not_limited': True, 'a04_clear_resets': True, 'a05_ip_global_limited_after_20': True, 'a06_ip_global_flag': True, 'a07_other_ip_unaffected': True, 'a08_clear_resets_ip_counter': True, 'a09_ip_19_not_limited': True, 'a10_ip_20_limited': True}"
+    },
+    {
+      "id": "K11-U16",
+      "name": "auth：同 IP 换用户名累计 20 次失败 → 该 IP 全局限流",
+      "ok": true,
+      "detail": "{'u01_default_ignores_header': '203.0.113.9', 'u02_trust_on_peer_untrusted': '203.0.113.9', 'u03_trust_on_loopback_uses_header': '198.51.100.7', 'u04_ipv4_mapped_peer': '198.51.100.8', 'u05_ipv4_mapped_header': '198.51.100.9', 'u06_bad_header_text': '127.0.0.1', 'u07_bad_header_multi': '127.0.0.1', 'u08_bad_header_long': '127.0.0.1', 'u09_empty_header': '127.0.0.1', 'u10_module_default_trust_off': False, 'u11_untrusted_peer_bad_header': '203.0.113.9', 'a01_pair_limited_after_5': True, 'a02_pair_other_user_not_limited': True, 'a03_other_ip_not_limited': True, 'a04_clear_resets': True, 'a05_ip_global_limited_after_20': True, 'a06_ip_global_flag': True, 'a07_other_ip_unaffected': True, 'a08_clear_resets_ip_counter': True, 'a09_ip_19_not_limited': True, 'a10_ip_20_limited': True}"
+    },
+    {
+      "id": "K11-U17",
+      "name": "auth：IP 全局限流不影响其他 IP",
+      "ok": true,
+      "detail": "{'u01_default_ignores_header': '203.0.113.9', 'u02_trust_on_peer_untrusted': '203.0.113.9', 'u03_trust_on_loopback_uses_header': '198.51.100.7', 'u04_ipv4_mapped_peer': '198.51.100.8', 'u05_ipv4_mapped_header': '198.51.100.9', 'u06_bad_header_text': '127.0.0.1', 'u07_bad_header_multi': '127.0.0.1', 'u08_bad_header_long': '127.0.0.1', 'u09_empty_header': '127.0.0.1', 'u10_module_default_trust_off': False, 'u11_untrusted_peer_bad_header': '203.0.113.9', 'a01_pair_limited_after_5': True, 'a02_pair_other_user_not_limited': True, 'a03_other_ip_not_limited': True, 'a04_clear_resets': True, 'a05_ip_global_limited_after_20': True, 'a06_ip_global_flag': True, 'a07_other_ip_unaffected': True, 'a08_clear_resets_ip_counter': True, 'a09_ip_19_not_limited': True, 'a10_ip_20_limited': True}"
+    },
+    {
+      "id": "K11-U18",
+      "name": "auth：成功登录清空该 IP 全局计数",
+      "ok": true,
+      "detail": "{'u01_default_ignores_header': '203.0.113.9', 'u02_trust_on_peer_untrusted': '203.0.113.9', 'u03_trust_on_loopback_uses_header': '198.51.100.7', 'u04_ipv4_mapped_peer': '198.51.100.8', 'u05_ipv4_mapped_header': '198.51.100.9', 'u06_bad_header_text': '127.0.0.1', 'u07_bad_header_multi': '127.0.0.1', 'u08_bad_header_long': '127.0.0.1', 'u09_empty_header': '127.0.0.1', 'u10_module_default_trust_off': False, 'u11_untrusted_peer_bad_header': '203.0.113.9', 'a01_pair_limited_after_5': True, 'a02_pair_other_user_not_limited': True, 'a03_other_ip_not_limited': True, 'a04_clear_resets': True, 'a05_ip_global_limited_after_20': True, 'a06_ip_global_flag': True, 'a07_other_ip_unaffected': True, 'a08_clear_resets_ip_counter': True, 'a09_ip_19_not_limited': True, 'a10_ip_20_limited': True}"
+    },
+    {
+      "id": "K11-U19",
+      "name": "auth：IP 全局 19 次不锁、第 20 次锁",
+      "ok": true,
+      "detail": "{'u01_default_ignores_header': '203.0.113.9', 'u02_trust_on_peer_untrusted': '203.0.113.9', 'u03_trust_on_loopback_uses_header': '198.51.100.7', 'u04_ipv4_mapped_peer': '198.51.100.8', 'u05_ipv4_mapped_header': '198.51.100.9', 'u06_bad_header_text': '127.0.0.1', 'u07_bad_header_multi': '127.0.0.1', 'u08_bad_header_long': '127.0.0.1', 'u09_empty_header': '127.0.0.1', 'u10_module_default_trust_off': False, 'u11_untrusted_peer_bad_header': '203.0.113.9', 'a01_pair_limited_after_5': True, 'a02_pair_other_user_not_limited': True, 'a03_other_ip_not_limited': True, 'a04_clear_resets': True, 'a05_ip_global_limited_after_20': True, 'a06_ip_global_flag': True, 'a07_other_ip_unaffected': True, 'a08_clear_resets_ip_counter': True, 'a09_ip_19_not_limited': True, 'a10_ip_20_limited': True}"
+    },
+    {
+      "id": "K12-S01",
+      "name": "真实 HTML 无内联 <script>（全部为同源外部脚本）",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "K12-S02",
+      "name": "真实 HTML 无内联 on* 事件属性",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "K12-S03",
+      "name": "真实 JS 无 eval / new Function",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "K12-S04",
+      "name": "真实 JS 无内联 onclick= 字符串（已改为事件监听）",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "K12-H01",
+      "name": "200 JSON health 响应带全套安全头且本地无 HSTS（status=200）",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "K12-H02",
+      "name": "200 首页 HTML 响应带全套安全头且本地无 HSTS（status=200）",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "K12-H03",
+      "name": "200 登录页 HTML 响应带全套安全头且本地无 HSTS（status=200）",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "K12-H04",
+      "name": "200 静态 CSS 响应带全套安全头且本地无 HSTS（status=200）",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "K12-H05",
+      "name": "200 静态 JS 响应带全套安全头且本地无 HSTS（status=200）",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "K12-H06",
+      "name": "401 未登录 JSON 响应带全套安全头且本地无 HSTS（status=401）",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "K12-H07",
+      "name": "302 未登录跳转 响应带全套安全头且本地无 HSTS（status=302）",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "K12-H08",
+      "name": "404 响应带全套安全头且本地无 HSTS（status=404）",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "K12-H09",
+      "name": "405 响应带全套安全头且本地无 HSTS（status=405）",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "K12-H10",
+      "name": "CSP 明确禁止内联脚本（script-src 'self' 且无 unsafe-inline）",
+      "ok": true,
+      "detail": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    },
+    {
+      "id": "K11-H01",
+      "name": "默认模式：5 次错误密码（每次伪造不同 CF/XFF 头）均 401",
+      "ok": true,
+      "detail": "[401, 401, 401, 401, 401]"
+    },
+    {
+      "id": "K11-H02",
+      "name": "默认模式：第 6 次换新伪造头+正确密码仍被限流（401「尝试次数过多」，伪造头无效）",
+      "ok": true,
+      "detail": "(401, {'ok': False, 'error': '尝试次数过多，请 5 分钟后再试'})"
+    },
+    {
+      "id": "K11-H03",
+      "name": "默认模式：不带代理头的正确密码同样被限流（同一真实 IP 桶）",
+      "ok": true,
+      "detail": "(401, {'ok': False, 'error': '尝试次数过多，请 5 分钟后再试'})"
+    },
+    {
+      "id": "K11-H04",
+      "name": "同 IP 其他用户名不受 admin 桶影响（走正常校验，非限流提示）",
+      "ok": true,
+      "detail": "(401, {'ok': False, 'error': '用户名或密码错误'})"
+    },
+    {
+      "id": "K11-H05",
+      "name": "同 IP 轮换 20 个用户名 + 每次换伪造头：前 20 次均 401",
+      "ok": true,
+      "detail": "第 20 次 status=401"
+    },
+    {
+      "id": "K11-H06",
+      "name": "轮换用户名失败 20 次后，正确密码也被限流（IP 全局限流生效）",
+      "ok": true,
+      "detail": "(401, {'ok': False, 'error': '尝试次数过多，请 5 分钟后再试'})"
+    },
+    {
+      "id": "K11-H07",
+      "name": "可信代理模式：同一 CF-Connecting-IP 5 次失败后同头正确密码 → 被限流",
+      "ok": true,
+      "detail": "([401, 401, 401, 401, 401], 401, {'ok': False, 'error': '尝试次数过多，请 5 分钟后再试'})"
+    },
+    {
+      "id": "K11-H08",
+      "name": "可信代理模式：换一个合法 CF-Connecting-IP + 正确密码 → 200（按代理头分桶）",
+      "ok": true,
+      "detail": "(200, {'ok': True, 'csrf_token': '6C1oCg3R7oyQYKCtJHjKzlX_AhCYzKNUbX4qS4rvUrM'})"
+    },
+    {
+      "id": "K11-H09",
+      "name": "可信代理模式：非法代理头回落直连对端 IP（5 次后无头正确密码被限流）",
+      "ok": true,
+      "detail": "([401, 401, 401, 401, 401], 401, {'ok': False, 'error': '尝试次数过多，请 5 分钟后再试'})"
+    },
+    {
+      "id": "K11-H10",
+      "name": "可信代理模式：回落桶被限流时，换合法代理头仍可正常登录",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "id": "K11-H11",
+      "name": "TRUST 开启但直连对端不在可信列表：仍忽略代理头，按对端 IP 限流",
+      "ok": true,
+      "detail": "([401, 401, 401, 401, 401], 401, {'ok': False, 'error': '尝试次数过多，请 5 分钟后再试'})"
+    },
+    {
+      "id": "K12-H11",
+      "name": "FORCE_SECURE_COOKIE=1 时额外下发 HSTS 且其余安全头齐全",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "K12-H12",
+      "name": "HTTPS 模式登录 Cookie 带 Secure + HttpOnly + SameSite=Lax",
+      "ok": true,
+      "detail": "(200, 'session=AWXmcxZp1tc4L_wWSmAL_IzNI1iUj-nLHBaDnAUI0e0; HttpOnly; Path=/; Max-Age=604800; SameSite=Lax; Secure')"
+    },
+    {
+      "id": "K14-U01",
+      "name": "超过 24h 的旧 tts_*.aiff / tts_*.wav 被删除并统计释放字节",
+      "ok": true,
+      "detail": "{'deleted': 2, 'freed_bytes': 5000, 'skipped': 4, 'errors': 0}"
+    },
+    {
+      "id": "K14-U02",
+      "name": "保留期内（新）的 tts_*.wav 不被删除",
+      "ok": true,
+      "detail": "{'deleted': 2, 'freed_bytes': 5000, 'skipped': 4, 'errors': 0}"
+    },
+    {
+      "id": "K14-U03",
+      "name": "正在使用（active）的旧文件不被删除，计入 skipped",
+      "ok": true,
+      "detail": "{'deleted': 2, 'freed_bytes': 5000, 'skipped': 4, 'errors': 0}"
+    },
+    {
+      "id": "K14-U04",
+      "name": "非 tts 文件 / 非 aiff+wav / 前缀不符的文件不被碰",
+      "ok": true,
+      "detail": "{'deleted': 2, 'freed_bytes': 5000, 'skipped': 4, 'errors': 0}"
+    },
+    {
+      "id": "K14-U05",
+      "name": "符号链接不跟随也不删除（链接与目标都在）",
+      "ok": true,
+      "detail": "{'deleted': 2, 'freed_bytes': 5000, 'skipped': 4, 'errors': 0}"
+    },
+    {
+      "id": "K14-U06",
+      "name": "同名形式的目录不被当成文件删除",
+      "ok": true,
+      "detail": "{'deleted': 2, 'freed_bytes': 5000, 'skipped': 4, 'errors': 0}"
+    },
+    {
+      "id": "K14-U07",
+      "name": "再次清理幂等（没有可删文件，不再变化）",
+      "ok": true,
+      "detail": "{'deleted': 0, 'freed_bytes': 0, 'skipped': 4, 'errors': 0}"
+    },
+    {
+      "id": "K14-U08",
+      "name": "解除 active 标记且超期后可正常清理",
+      "ok": true,
+      "detail": "['tts_link_eeee.aiff', 'notes.txt', 'xtts_old.aiff', 'tts_dir_ffff.aiff', 'tts_keep.mp3', 'other_old.aiff', 'tts_new_cccc.wav']"
+    },
+    {
+      "id": "K14-U09",
+      "name": "空文本合成返回明确错误且不产生文件",
+      "ok": true,
+      "detail": "(None, '文本不能为空', set())"
+    },
+    {
+      "id": "K14-U10",
+      "name": "文本以 '-' 开头不会被 say 当成选项；合成成功且无残留",
+      "ok": true,
+      "detail": "(None, set())"
+    },
+    {
+      "id": "K14-U11",
+      "name": "真实 say 合成返回 data:audio 且读完立即删除 aiff/wav（无本次残留）",
+      "ok": true,
+      "detail": "(None, ['tts_link_eeee.aiff', 'tts_new_cccc.wav'], 128822)"
+    },
+    {
+      "id": "K14-U12",
+      "name": "synthesize() 生成文件；cleanup(0) 可清理该文件",
+      "ok": true,
+      "detail": "(True, None, {'deleted': 2, 'freed_bytes': 70474, 'skipped': 2, 'errors': 0})"
+    },
+    {
+      "id": "K14-U13",
+      "name": "并发：合成/读取进行中 cleanup(-1) 不删除在用文件，合成读到的字节完整",
+      "ok": true,
+      "detail": "(True, True, {'deleted': 0, 'freed_bytes': 0, 'skipped': 1, 'errors': 0}, 270264, None)"
+    },
+    {
+      "id": "K14-U14",
+      "name": "CLI `--cleanup 24` 输出 JSON 统计并清理旧文件、保留新文件",
+      "ok": true,
+      "detail": "(0, '{\"deleted\": 1, \"freed_bytes\": 100, \"skipped\": 1, \"errors\": 0, \"listening\": {\"deleted\": 0, \"freed_bytes\": 0, \"skipped\": 0, \"errors\": 0}}\\n', '')"
+    },
+    {
+      "id": "K14-H00",
+      "name": "临时实例登录成功（TTS 测试前置）",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "id": "K14-H01",
+      "name": "POST /api/dialogue/tts 空文本 → 400 明确中文提示",
+      "ok": true,
+      "detail": "(400, {'error': '文本不能为空'})"
+    },
+    {
+      "id": "K14-H02",
+      "name": "POST /api/dialogue/tts 正常合成 → 200 返回 data:audio 且临时目录无残留",
+      "ok": true,
+      "detail": "(200, None, [], 'data:audio/wav;base64,UklGRlA9AQBXQVZFZm')"
+    },
+    {
+      "id": "K14-H03",
+      "name": "慢速（rate=120）合成成功且无残留",
+      "ok": true,
+      "detail": "(200, None, [])"
+    },
+    {
+      "id": "K14-H04",
+      "name": "rate 越界（1000）→ 400（不触发合成）",
+      "ok": true,
+      "detail": "(400, {'error': 'rate 不能大于 300'})"
+    },
+    {
+      "id": "DATA-01",
+      "name": "测试全程未改动真实 study.db 与知识库 JSON（SHA256 前后一致）",
+      "ok": true,
+      "detail": "{}"
+    }
+  ]
+}

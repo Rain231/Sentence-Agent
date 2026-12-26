@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>项目介绍 · 英语学习 Agent</title>
+<link rel="stylesheet" href="/static/public.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">🎓 英语学习 Agent</div>
+  <nav class="nav">
+    <a href="/">首页</a>
+    <a href="/about" class="active">项目介绍</a>
+    <a href="/features">功能介绍</a>
+    <a href="/method">学习方法</a>
+    <a href="/progress">学习成长</a>
+  </nav>
+  <a href="/login" class="login-btn">登录</a>
+</header>
+
+<div class="container">
+  <section class="card">
+    <h2>关于这个项目</h2>
+    <p>这是一个<strong>个人英语学习系统</strong>，由一位初级英语学习者为自己打造，用来把平时积累的单词、短语、句子和语法，真正转化为能够独立使用的英语表达能力。</p>
+    <p>它不是一个多人 SaaS 产品，而是<strong>「公开展示 + 私人使用」</strong>的单用户系统：任何人都可以浏览这里的学习方法与成长理念，但学习数据和使用功能仅对所有者本人开放。</p>
+  </section>
+
+  <section class="card">
+    <h2>技术架构</h2>
+    <div class="grid">
+      <div class="feature">
+        <div class="icon">🗂️</div>
+        <h3>知识库</h3>
+        <p>结构化 JSON 存储单词、短语、句子、语法、对话，供 AI 检索训练。</p>
+      </div>
+      <div class="feature">
+        <div class="icon">🐍</div>
+        <h3>Python 后端</h3>
+        <p>轻量本地服务，零第三方依赖，AI 评分引擎 + 口语对话封装。</p>
+      </div>
+      <div class="feature">
+        <div class="icon">💾</div>
+        <h3>SQLite 数据库</h3>
+        <p>学习记录、错题、对话本地持久化，数据长期保存在本机。</p>
+      </div>
+      <div class="feature">
+        <div class="icon">🔒</div>
+        <h3>单用户认证</h3>
+        <p>仅所有者账号，关闭注册，服务端身份验证，保护私人数据。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>学习理念</h2>
+    <p>英语学习的核心，不是「认识更多单词」，而是把<strong>被动词汇</strong>（看得懂、听得懂）转化为<strong>主动词汇</strong>（说得出、用得上）。这套系统通过「造句输出 + 口语对话 + 智能复习」的闭环，帮你完成这个转化。</p>
+  </section>
+</div>
+
+<footer class="foot">个人学习系统 · 学习数据仅所有者本人可见</footer>
+</body>
+</html>

@@ -1,0 +1,188 @@
+{
+  "suite": "unit_listening_v11",
+  "time": "2026-12-25 22:23:40",
+  "passed": 30,
+  "total": 30,
+  "cases": [
+    {
+      "id": "LU-01",
+      "name": "五类标签文案精确（不含'语音识别'字样）",
+      "ok": true,
+      "detail": "{'ok': '正确', 'spelling': '拼写错误（规则判断）', 'wrong': '疑似听错（启发式判断）', 'missing': '漏写', 'extra': '多写'}"
+    },
+    {
+      "id": "LU-02",
+      "name": "大小写/句号忽略，全对 100 分",
+      "ok": true,
+      "detail": "{'ok': 7, 'missing': 0, 'wrong': 0, 'spelling': 0, 'extra': 0}"
+    },
+    {
+      "id": "LU-03",
+      "name": "漏写 to：missing=1，得分 86（6/7）",
+      "ok": true,
+      "detail": "{'counts': {'ok': 6, 'missing': 1, 'wrong': 0, 'spelling': 0, 'extra': 0}, 'score': 86, 'items': [('ok', 'i', 'i'), ('ok', 'want', 'want'), ('ok', 'to', 'to'), ('ok', 'go', 'go'), ('missing', 'to', None), ('ok', 'the', 'the'), ('ok', 'store', 'store')]}"
+    },
+    {
+      "id": "LU-04",
+      "name": "sheep/ship 元音不同 → 疑似听错（启发式判断）",
+      "ok": true,
+      "detail": "{'counts': {'ok': 3, 'missing': 0, 'wrong': 1, 'spelling': 0, 'extra': 0}, 'sub': {'type': 'wrong', 'ref': 'sheep', 'hyp': 'ship', 'ref_index': 1, 'hyp_index': 1, 'label': '疑似听错（启发式判断）', 'note': '疑似听错（启发式判断）：元音或近音容易混淆（依据字母规则，不是语音识别）'}}"
+    },
+    {
+      "id": "LU-05",
+      "name": "milk/mikl 字母重排 → 拼写错误（规则判断）",
+      "ok": true,
+      "detail": "{'counts': {'ok': 3, 'missing': 0, 'wrong': 0, 'spelling': 1, 'extra': 0}, 'sub': {'type': 'spelling', 'ref': 'milk', 'hyp': 'mikl', 'ref_index': 3, 'hyp_index': 3, 'label': '拼写错误（规则判断）', 'note': '拼写错误（规则判断）：字母拼写不同，但字母组成骨架一致'}}"
+    },
+    {
+      "id": "LU-06",
+      "name": "多写 ok：extra=1，得分 86（6/7，多写扣分）",
+      "ok": true,
+      "detail": "{'counts': {'ok': 6, 'missing': 0, 'wrong': 0, 'spelling': 0, 'extra': 1}, 'score': 86, 'extra': [{'type': 'extra', 'ref': None, 'hyp': 'ok', 'ref_index': None, 'hyp_index': 6, 'label': '多写', 'note': '多写：原文里没有这个词'}]}"
+    },
+    {
+      "id": "LU-07",
+      "name": "缩写等价：didn't = did not = didnt、I'll = I will，均全对",
+      "ok": true,
+      "detail": "[100, 100, 100, 100]"
+    },
+    {
+      "id": "LU-08",
+      "name": "数字等价：eight thirty = 8:30、six = 6",
+      "ok": true,
+      "detail": "[100, 100, 100]"
+    },
+    {
+      "id": "LU-09",
+      "name": "空答案/纯中文答案被明确拒绝（ValueError 中文提示）",
+      "ok": true,
+      "detail": "empty=True cn=True"
+    },
+    {
+      "id": "LU-10",
+      "name": "混合答案自洽：词数守恒 / 得分公式 / is_perfect",
+      "ok": true,
+      "detail": "{'counts': {'ok': 6, 'missing': 0, 'wrong': 1, 'spelling': 1, 'extra': 1}, 'ref_n': 8, 'hyp_n': 9, 'score': 67, 'calc': 67}"
+    },
+    {
+      "id": "LU-11",
+      "name": "比对结果 items 每项带中文 label，类型均在五类内",
+      "ok": true,
+      "detail": "[('ok', '正确'), ('spelling', '拼写错误（规则判断）'), ('ok', '正确'), ('ok', '正确'), ('ok', '正确'), ('ok', '正确'), ('wrong', '疑似听错（启发式判断）'), ('ok', '正确'), ('extra', '多写')]"
+    },
+    {
+      "id": "LU-12",
+      "name": "题库首期 30 句：弱读/连读/重音各 10 句，字段完整且不重复",
+      "ok": true,
+      "detail": "{'count': 30, 'by_focus': {'weak_form': 10, 'linking': 10, 'stress': 10}, 'required': True, 'ids_unique': True, 'texts_unique': True}"
+    },
+    {
+      "id": "LU-13",
+      "name": "组卷：默认 5 句且不返回原文/翻译/训练点",
+      "ok": true,
+      "detail": "{'focus': 'all', 'focus_zh': '综合', 'count': 5, 'items': [{'id': 'L029', 'focus': 'stress', 'focus_zh': '重音', 'difficulty': 3, 'has_slow': True, 'has_normal': True}, {'id': 'L013', 'focus': 'linking', 'focus_zh': '连读', 'difficulty': 1, 'has_slow': True, 'has_normal': True}, {'id': 'L006', 'focus': 'weak_form', 'focus_zh': '弱读', 'difficulty': 2, 'has_slow': True, 'has_normal': True}, {'id': 'L024', 'focus': 'stress', 'focus_zh': '重音', 'difficulty': 2, 'has_slow': True, 'has_normal': True}, {'id': 'L018', 'focus': 'linking', 'focus_zh': '连读', 'difficulty': 1, 'has_slow': True, 'has_normal': True}], 'fallback': False, 'message': ''}"
+    },
+    {
+      "id": "LU-14",
+      "name": "分方向组卷：weak_form / linking / stress 各 5 句且方向正确",
+      "ok": true,
+      "detail": "[5, 5, 5]"
+    },
+    {
+      "id": "LU-15",
+      "name": "非法 focus / count 被拒绝且为中文错误提示",
+      "ok": true,
+      "detail": "[True, True, True, True]"
+    },
+    {
+      "id": "LU-16",
+      "name": "错题复习无错题时：回退新题 5 句并明确提示",
+      "ok": true,
+      "detail": "暂无待复习的听力错题，已为你安排新题。"
+    },
+    {
+      "id": "LU-17",
+      "name": "听力音频生成 wav：常速 170 与慢速 120，存放在 audio/listening/ 内容寻址命名",
+      "ok": true,
+      "detail": "{'normal': ('/var/folders/gl/sy344m196890ygpbblg4kk3r0000gn/T/ea_unit_listening_6afnvbkp/Sentence_Agent/audio/listening/listen_824d806c351447b6_170.wav', 65878, None), 'slow': ('/var/folders/gl/sy344m196890ygpbblg4kk3r0000gn/T/ea_unit_listening_6afnvbkp/Sentence_Agent/audio/listening/listen_14b7c9fc12145a68_120.wav', 84570, None)}"
+    },
+    {
+      "id": "LU-18",
+      "name": "音频缓存命中：同文本同语速复用同一文件与内容（不重复生成）",
+      "ok": true,
+      "detail": "('/var/folders/gl/sy344m196890ygpbblg4kk3r0000gn/T/ea_unit_listening_6afnvbkp/Sentence_Agent/audio/listening/listen_824d806c351447b6_170.wav', '/var/folders/gl/sy344m196890ygpbblg4kk3r0000gn/T/ea_unit_listening_6afnvbkp/Sentence_Agent/audio/listening/listen_824d806c351447b6_170.wav')"
+    },
+    {
+      "id": "LU-19",
+      "name": "K-14 cleanup_audio 不误删 audio/listening/ 下的听力缓存",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "id": "LU-20",
+      "name": "cleanup_listening_cache 跳过活动文件，同时正常清理过期缓存",
+      "ok": true,
+      "detail": "{'stats': {'deleted': 2, 'freed_bytes': 150448, 'skipped': 1, 'errors': 0}, 'kept': True, 'old_removed': True}"
+    },
+    {
+      "id": "LU-21",
+      "name": "cleanup_listening_cache 解除活动后 TTL=0 正常清理，且无 tmp 残留",
+      "ok": true,
+      "detail": "{'stats': {'deleted': 1, 'freed_bytes': 104, 'skipped': 0, 'errors': 0}, 'leftovers': []}"
+    },
+    {
+      "id": "LU-22",
+      "name": "cleanup_listening_cache 总量上限：超限时按最旧优先删除",
+      "ok": true,
+      "detail": "{'stats': {'deleted': 2, 'freed_bytes': 2097152, 'skipped': 0, 'errors': 0}, 'remain': ['listen_cap_2_170.wav'], 'bytes': 1048576}"
+    },
+    {
+      "id": "LU-23",
+      "name": "cleanup_listening_cache 不递归子目录、不删非 listen_ 文件",
+      "ok": true,
+      "detail": "{'stats': {'deleted': 1, 'freed_bytes': 1048576, 'skipped': 0, 'errors': 0}}"
+    },
+    {
+      "id": "LU-24",
+      "name": "新增两张听力表 listening_records / listening_mistakes 已创建（旧表保留）",
+      "ok": true,
+      "detail": "['dialogue_sessions', 'dialogue_turns', 'error_bank', 'listening_mistakes', 'listening_records', 'practice_records', 'sqlite_sequence', 'weak_points']"
+    },
+    {
+      "id": "LU-25",
+      "name": "同题重复答错：成绩新增 2 条，错题表仅 1 行且 review_count 递增",
+      "ok": true,
+      "detail": "{'rid': 1, 'rid2': 2, 'mid': 1, 'mid2': 1, 'same': 1}"
+    },
+    {
+      "id": "LU-26",
+      "name": "同题答对后：错题自动移出待复习（mastered=1）",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "LU-27",
+      "name": "错题写入异常：整笔事务回滚（无 L002 残留），异常后仍可继续正常写入",
+      "ok": true,
+      "detail": "{'failed': 'TypeError', 'before': 3, 'after_fail': 3, 'after_ok': 4, 'orphan': 0, 'integrity': 'ok'}"
+    },
+    {
+      "id": "LU-28",
+      "name": "Coach 听力评估读取真实 listening_records：样本数/平均分与库一致",
+      "ok": true,
+      "detail": "{'assess': {'sample_count': 4, 'accuracy': 67.8, 'perfect_count': 2, 'perfect_rate': 50.0, 'mistake_counts': {'missing': 3, 'wrong': 0, 'spelling': 0, 'extra': 0}, 'note': '已完成 4 次听写，平均得分 67.8 分（满分 100），全对 2 次。', 'sample_insufficient': False}, 'stats': {'total': 4, 'avg_score': 67.8, 'perfect_count': 2, 'perfect_rate': 50.0}}"
+    },
+    {
+      "id": "LU-29",
+      "name": "Coach 听力评估空库：如实返回样本不足 + 原文案（不虚构数据）",
+      "ok": true,
+      "detail": "{'sample_insufficient': True, 'note': '尚未开展听力训练，暂无听写数据。', 'sample_count': 0}"
+    },
+    {
+      "id": "LU-30",
+      "name": "Coach 复习队列：无待复习听力错题时不出现听力条目",
+      "ok": true,
+      "detail": "[]"
+    }
+  ]
+}

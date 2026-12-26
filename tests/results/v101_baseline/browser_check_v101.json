@@ -1,0 +1,116 @@
+{
+  "time": "2026-12-25T21:23:09",
+  "chrome": "Google Chrome 159 (headless=new, --dump-dom)",
+  "passed": 18,
+  "total": 18,
+  "cases": [
+    {
+      "id": "B-00",
+      "name": "Chrome headless 运行测试页并回传结果",
+      "ok": true,
+      "detail": "rc=0 err=5749:1225/212257.547702:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\nTrying to load the allocator multiple times. This is *not* supported.\n dom_len=2611"
+    },
+    {
+      "id": "B-01",
+      "name": "匿名调 /api/stats → 401",
+      "ok": true,
+      "detail": "{'anon_stats_status': 401, 'bad_login_status': 401, 'login_status': 200, 'login_ok': True, 'cookie_visible_to_js': False, 'newtab_no_token_status': 403, 'newtab_no_token_error': '安全校验失败（CSRF 令牌无效或已过期），请刷新页面后重试', 'csrf_status': 200, 'csrf_len': 43, 'newtab_token_submit_status': 200, 'newtab_token_submit_correct': True, 'refresh_token_submit_status': 200}"
+    },
+    {
+      "id": "B-02",
+      "name": "错误密码登录 → 401",
+      "ok": true,
+      "detail": "{'anon_stats_status': 401, 'bad_login_status': 401, 'login_status': 200, 'login_ok': True, 'cookie_visible_to_js': False, 'newtab_no_token_status': 403, 'newtab_no_token_error': '安全校验失败（CSRF 令牌无效或已过期），请刷新页面后重试', 'csrf_status': 200, 'csrf_len': 43, 'newtab_token_submit_status': 200, 'newtab_token_submit_correct': True, 'refresh_token_submit_status': 200}"
+    },
+    {
+      "id": "B-03",
+      "name": "真实浏览器登录 → 200 且 HttpOnly Cookie 对 JS 不可见",
+      "ok": true,
+      "detail": "{'anon_stats_status': 401, 'bad_login_status': 401, 'login_status': 200, 'login_ok': True, 'cookie_visible_to_js': False, 'newtab_no_token_status': 403, 'newtab_no_token_error': '安全校验失败（CSRF 令牌无效或已过期），请刷新页面后重试', 'csrf_status': 200, 'csrf_len': 43, 'newtab_token_submit_status': 200, 'newtab_token_submit_correct': True, 'refresh_token_submit_status': 200}"
+    },
+    {
+      "id": "K01-B01",
+      "name": "新标签页（无 token）提交 → 403 并返回中文 CSRF 错误提示",
+      "ok": true,
+      "detail": "{'anon_stats_status': 401, 'bad_login_status': 401, 'login_status': 200, 'login_ok': True, 'cookie_visible_to_js': False, 'newtab_no_token_status': 403, 'newtab_no_token_error': '安全校验失败（CSRF 令牌无效或已过期），请刷新页面后重试', 'csrf_status': 200, 'csrf_len': 43, 'newtab_token_submit_status': 200, 'newtab_token_submit_correct': True, 'refresh_token_submit_status': 200}"
+    },
+    {
+      "id": "K01-B02",
+      "name": "新标签页 GET /api/auth/csrf → 200 取回 token",
+      "ok": true,
+      "detail": "{'anon_stats_status': 401, 'bad_login_status': 401, 'login_status': 200, 'login_ok': True, 'cookie_visible_to_js': False, 'newtab_no_token_status': 403, 'newtab_no_token_error': '安全校验失败（CSRF 令牌无效或已过期），请刷新页面后重试', 'csrf_status': 200, 'csrf_len': 43, 'newtab_token_submit_status': 200, 'newtab_token_submit_correct': True, 'refresh_token_submit_status': 200}"
+    },
+    {
+      "id": "K01-B03",
+      "name": "新标签页带 X-CSRF-Token 提交 → 200 判对",
+      "ok": true,
+      "detail": "{'anon_stats_status': 401, 'bad_login_status': 401, 'login_status': 200, 'login_ok': True, 'cookie_visible_to_js': False, 'newtab_no_token_status': 403, 'newtab_no_token_error': '安全校验失败（CSRF 令牌无效或已过期），请刷新页面后重试', 'csrf_status': 200, 'csrf_len': 43, 'newtab_token_submit_status': 200, 'newtab_token_submit_correct': True, 'refresh_token_submit_status': 200}"
+    },
+    {
+      "id": "K01-B04",
+      "name": "刷新页面（从 sessionStorage 读回 token）再次提交 → 200",
+      "ok": true,
+      "detail": "{'anon_stats_status': 401, 'bad_login_status': 401, 'login_status': 200, 'login_ok': True, 'cookie_visible_to_js': False, 'newtab_no_token_status': 403, 'newtab_no_token_error': '安全校验失败（CSRF 令牌无效或已过期），请刷新页面后重试', 'csrf_status': 200, 'csrf_len': 43, 'newtab_token_submit_status': 200, 'newtab_token_submit_correct': True, 'refresh_token_submit_status': 200}"
+    },
+    {
+      "id": "K01-B05",
+      "name": "浏览器重启后（同 profile）访问首页 → 按钮已变为「进入学习区」→ /app",
+      "ok": true,
+      "detail": "len=2175 has进入学习区=True"
+    },
+    {
+      "id": "K01-B06",
+      "name": "浏览器重启后访问 /app → 直接进入造句训练页（未被踢回登录页）",
+      "ok": true,
+      "detail": "len=2293"
+    },
+    {
+      "id": "K01-B07",
+      "name": "浏览器重启后访问 /dialogue → 进入口语陪练页",
+      "ok": true,
+      "detail": "len=3764"
+    },
+    {
+      "id": "K01-B08",
+      "name": "浏览器重启后访问 /coach → 进入学习教练页",
+      "ok": true,
+      "detail": "len=5480"
+    },
+    {
+      "id": "K01-B09",
+      "name": "重启后新标签页 sessionStorage 无 token，但仍为已登录状态",
+      "ok": true,
+      "detail": "{'sessionstorage_token_after_restart': None, 'status_after_restart': True, 'restart_no_token_status': 403, 'restart_csrf_len': 43, 'restart_token_submit_status': 200, 'restart_token_submit_correct': True}"
+    },
+    {
+      "id": "K01-B10",
+      "name": "重启后新标签页无 token 提交 → 403（不静默失败）",
+      "ok": true,
+      "detail": "{'sessionstorage_token_after_restart': None, 'status_after_restart': True, 'restart_no_token_status': 403, 'restart_csrf_len': 43, 'restart_token_submit_status': 200, 'restart_token_submit_correct': True}"
+    },
+    {
+      "id": "K01-B11",
+      "name": "重启后新标签页取 token → 带 token 提交 → 200 判对",
+      "ok": true,
+      "detail": "{'sessionstorage_token_after_restart': None, 'status_after_restart': True, 'restart_no_token_status': 403, 'restart_csrf_len': 43, 'restart_token_submit_status': 200, 'restart_token_submit_correct': True}"
+    },
+    {
+      "id": "P1-B01",
+      "name": "登录页 ?expired=1 显示「登录已过期」明确提示",
+      "ok": true,
+      "detail": "len=930"
+    },
+    {
+      "id": "K04-B01",
+      "name": "全新浏览器（无 Cookie）访问 /app → 自动落到登录页",
+      "ok": true,
+      "detail": "len=912"
+    },
+    {
+      "id": "K03-B01",
+      "name": "未登录访问首页 → 显示登录入口（不是「进入学习区」）",
+      "ok": true,
+      "detail": "len=2174"
+    }
+  ]
+}

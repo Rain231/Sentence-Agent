@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>登录 - 英语学习 Agent</title>
+<link rel="stylesheet" href="/static/login.css">
+</head>
+<body>
+<div class="login-wrap">
+  <div class="login-card">
+    <h1>🔐 英语学习 Agent</h1>
+    <p class="subtitle">个人学习系统 · 仅限所有者登录</p>
+
+    <form id="login-form">
+      <label for="username">用户名</label>
+      <input type="text" id="username" name="username" autocomplete="username" required>
+
+      <label for="password">密码</label>
+      <input type="password" id="password" name="password" autocomplete="current-password" required>
+
+      <button type="submit" id="login-btn" class="btn primary">登录</button>
+      <div id="error" class="error"></div>
+    </form>
+
+    <p class="foot">本系统不开放注册 · 仅限网站所有者本人使用</p>
+  </div>
+</div>
+
+<script src="/static/login.js"></script>
+</body>
+</html>

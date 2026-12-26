@@ -1,0 +1,93 @@
+{
+  "meta": {
+    "category": "Difficult",
+    "source_document": "口语.docx",
+    "total": 7
+  },
+  "items": [
+    {
+      "id": "F001",
+      "title": "want to do vs. let sb. do",
+      "chinese": "want 与 let 后面接动词的区别",
+      "chapter": "语法结构",
+      "issue": "用户明确标注“不理解或不会使用”的重点表达",
+      "suggestion": "want 后接 to do 不定式；let 后接动词原形 do",
+      "reason": "want 是及物动词需 to 标记；let 是使役动词直接跟原形",
+      "original": "Want 是及物动词……后面接动词。而 let 是使役动词……后面应该是可以跟 do 的。",
+      "source": "口语.docx",
+      "mastery": "待确认"
+    },
+    {
+      "id": "F002",
+      "title": "a little / a few / little / few 辨析",
+      "chinese": "数量词的细微差别",
+      "chapter": "表达对食物的看法",
+      "issue": "容易混淆，用户用表格整理对照",
+      "suggestion": "带 a 表示“有一点/几个”（肯定）；不带 a 表示“几乎没有”（否定）；little 接不可数，few 接可数",
+      "reason": "四个词含义相近但肯定/否定、可数/不可数两个维度都要区分",
+      "original": "A little 形容不可数名词，a few 形容可数名词……带上 a 就是有一点点",
+      "source": "口语.docx",
+      "mastery": "待确认"
+    },
+    {
+      "id": "F003",
+      "title": "cake vs. kick",
+      "chinese": "cake 和 kick 拼写易混",
+      "chapter": "办理酒店入住",
+      "issue": "用户把 Her cake is amazing 误译成“他踢得很棒”",
+      "suggestion": "cake = 蛋糕；kick = 踢",
+      "reason": "文档内部已提示：是“蛋糕”不是“踢”，别混",
+      "original": "cake ≠ kick：cake 是蛋糕，kick 才是踢",
+      "source": "口语.docx",
+      "mastery": "待确认"
+    },
+    {
+      "id": "F004",
+      "title": "smell/taste 后接形容词",
+      "chinese": "感官动词用法",
+      "chapter": "点外卖口味过敏",
+      "issue": "易误接副词",
+      "suggestion": "smell/taste 是系动词，后接形容词（smells terrible, tastes great）",
+      "reason": "系动词后接表语形容词，不接副词",
+      "original": "smell / taste 后面跟形容词（结论），不跟副词",
+      "source": "口语.docx",
+      "mastery": "待确认"
+    },
+    {
+      "id": "F005",
+      "title": "反义疑问句",
+      "chinese": "陈述句加简短反问",
+      "chapter": "反义疑问句",
+      "issue": "用户需重点掌握“尾巴”句",
+      "suggestion": "陈述否定则反问肯定（weren't we），陈述肯定则反问否定（isn't it）",
+      "reason": "反义疑问句前后肯否相反",
+      "original": "We weren't in a good mood, were we? / Her cake is amazing, isn't it?",
+      "source": "口语.docx",
+      "mastery": "待确认"
+    },
+    {
+      "id": "F006",
+      "title": "fiancé / fiancée 性别区分",
+      "chinese": "未婚夫/未婚妻",
+      "chapter": "定语从句",
+      "issue": "用户可能混淆 fiancé（未婚夫）与 fiancée（未婚妻）",
+      "suggestion": "fiancé 指未婚夫，fiancée 指未婚妻",
+      "reason": "两个词拼写相近，仅末尾 e 与 é 之分",
+      "original": "What's that singer's fiancé like? 原文译作“未婚妻”",
+      "source": "口语.docx",
+      "mastery": "待确认"
+    },
+    {
+      "id": "F007",
+      "title": "Yao Ming 拼写",
+      "chinese": "姚明的英文名",
+      "chapter": "定语从句",
+      "issue": "原文把姚明写成 Yang Ming",
+      "suggestion": "姚明英文名应为 Yao Ming",
+      "reason": "常见人名，拼音正确写法为 Yao Ming",
+      "original": "Do you know Yang Ming, the former NBA player?",
+      "source": "口语.docx",
+      "mastery": "待确认"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "profile": {
+    "learner": "个人英语学习者",
+    "level_estimate": "A1-B1（初级到初中级）",
+    "learning_source": "多邻国（Duolingo）",
+    "source_document": "口语.docx",
+    "target": "日常口语与场景表达"
+  },
+  "focus_areas": [
+    "want to do vs. let sb. do",
+    "a little / a few / little / few 辨析",
+    "smell / taste 后接形容词",
+    "一般过去时",
+    "日期介词 on / in",
+    "反义疑问句",
+    "定语从句"
+  ],
+  "scenarios": [
+    "办理酒店入住",
+    "观光交通与用餐",
+    "表达对食物的看法",
+    "点外卖口味与过敏"
+  ],
+  "mastery_status_options": ["未评估", "已掌握", "学习中", "易错"],
+  "quality_check": {
+    "suspected_errors": 20,
+    "pending_confirmation": true,
+    "reference": "reports/quality_report.md"
+  },
+  "data_files": {
+    "vocabulary.json": 88,
+    "phrases.json": 16,
+    "sentences.json": 168,
+    "grammar.json": 15,
+    "dialogues.json": 3,
+    "difficult.json": 7
+  },
+  "created_at": "2026-12-25",
+  "version": "1.0.0"
+}

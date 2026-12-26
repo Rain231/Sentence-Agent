@@ -1,0 +1,355 @@
+{
+  "time": "2026-12-25T22:21:13",
+  "passed": 58,
+  "total": 58,
+  "cases": [
+    {
+      "id": "K07-P01",
+      "name": "正确句应判对：She drinks milk every morning.",
+      "ok": true,
+      "detail": "correct=True types=[] expl=完全正确！表达地道。"
+    },
+    {
+      "id": "K07-P02",
+      "name": "正确句应判对：I have a few apples.",
+      "ok": true,
+      "detail": "correct=True types=[] expl=完全正确！表达地道。"
+    },
+    {
+      "id": "K07-P03",
+      "name": "正确句应判对：I want something to drink.",
+      "ok": true,
+      "detail": "correct=True types=[] expl=完全正确！表达地道。"
+    },
+    {
+      "id": "K07-P04",
+      "name": "正确句应判对：Let us go to school.",
+      "ok": true,
+      "detail": "correct=True types=[] expl=完全正确！表达地道。"
+    },
+    {
+      "id": "K07-P05",
+      "name": "正确句应判对：She can drink milk.",
+      "ok": true,
+      "detail": "correct=True types=[] expl=完全正确！表达地道。"
+    },
+    {
+      "id": "K07-P06",
+      "name": "正确句应判对：He is like his father.",
+      "ok": true,
+      "detail": "correct=True types=[] expl=完全正确！表达地道。"
+    },
+    {
+      "id": "K07-P07",
+      "name": "正确句应判对：I like apples.",
+      "ok": true,
+      "detail": "correct=True types=[] expl=完全正确！表达地道。"
+    },
+    {
+      "id": "K07-P08",
+      "name": "正确句应判对：She likes milk.",
+      "ok": true,
+      "detail": "correct=True types=[] expl=完全正确！表达地道。"
+    },
+    {
+      "id": "K07-P09",
+      "name": "正确句应判对：They have a little water.",
+      "ok": true,
+      "detail": "correct=True types=[] expl=完全正确！表达地道。"
+    },
+    {
+      "id": "K07-P10",
+      "name": "正确句应判对：He drinks milk every morning.",
+      "ok": true,
+      "detail": "correct=True types=[] expl=完全正确！表达地道。"
+    },
+    {
+      "id": "K07-P11",
+      "name": "正确句应判对：She is drinking milk now.",
+      "ok": true,
+      "detail": "correct=True types=[] expl=完全正确！表达地道。"
+    },
+    {
+      "id": "K07-P12",
+      "name": "正确句应判对：I go to school every day.",
+      "ok": true,
+      "detail": "correct=True types=[] expl=完全正确！表达地道。"
+    },
+    {
+      "id": "K07-P13",
+      "name": "正确句应判对：He doesn't like apples.",
+      "ok": true,
+      "detail": "correct=True types=[] expl=完全正确！表达地道。"
+    },
+    {
+      "id": "K07-N01",
+      "name": "错句应判错：She drinking milk every morning.",
+      "ok": true,
+      "detail": "correct=False types=['be 动词'] expl=「she drinking」：主语 she 后面不能直接跟 -ing 动词，缺少 be 动词：应说 she is drinking；若是一般现在时，用 she drinks。"
+    },
+    {
+      "id": "K07-N02",
+      "name": "错句应判错：I likes apples.",
+      "ok": true,
+      "detail": "correct=False types=['主谓一致'] expl=「i likes」：主语 i 后面的动词要用原形，如 i like。"
+    },
+    {
+      "id": "K07-N03",
+      "name": "错句应判错：She drinks milks every morning.",
+      "ok": true,
+      "detail": "correct=False types=['可数/不可数'] expl=「milks」：milk 是不可数名词，没有复数形式 milks，应说 milk。"
+    },
+    {
+      "id": "K07-N04",
+      "name": "错句应判错：He don't like apples.",
+      "ok": true,
+      "detail": "correct=False types=['主谓一致'] expl=「he don't」：第三人称单数主语 he 后面要用 doesn't，如 he doesn't like ...。"
+    },
+    {
+      "id": "K07-N05",
+      "name": "错句应判错：He go to school every day.",
+      "ok": true,
+      "detail": "correct=False types=['主谓一致'] expl=「he go」：第三人称单数主语后面的动词要用第三人称单数形式，如 he goes。"
+    },
+    {
+      "id": "K07-N06",
+      "name": "错句应判错：I am agree.",
+      "ok": true,
+      "detail": "correct=False types=['动词形式', 'be 动词'] expl=「i am agree」：agree 是动词，前面不用 am，直接说 I agree。；「am agree」：be 动词后面不能直接跟动词原形，应改为 be + 动词-ing：am"
+    },
+    {
+      "id": "K07-N07",
+      "name": "错句应判错：I very like apples.",
+      "ok": true,
+      "detail": "correct=False types=['漏词'] expl=「缺少词」：可能漏掉了关键词：much"
+    },
+    {
+      "id": "K07-N08",
+      "name": "错句应判错：She is drink milk.",
+      "ok": true,
+      "detail": "correct=False types=['be 动词'] expl=「is drink」：be 动词后面不能直接跟动词原形，应改为 be + 动词-ing：is drinking；或用一般现在时第三人称单数 drinks。"
+    },
+    {
+      "id": "K07-N09",
+      "name": "错句应判错：I want eating apples.",
+      "ok": true,
+      "detail": "correct=False types=['want 用法'] expl=「want eating」：want 后面要接 to do，如 want to eat。"
+    },
+    {
+      "id": "K07-N10",
+      "name": "错句应判错：I goes to school yesterday.",
+      "ok": true,
+      "detail": "correct=False types=['主谓一致'] expl=「i goes」：主语 i 后面的动词要用原形，如 i go。"
+    },
+    {
+      "id": "K07-N11",
+      "name": "错句应判错：She is drinking milk every morning.",
+      "ok": true,
+      "detail": "correct=False types=['表达不地道'] expl=大意对了，但和标准表达有差距。"
+    },
+    {
+      "id": "K07-N12",
+      "name": "语序错句应判错且不产生假词形",
+      "ok": true,
+      "detail": "correct=False types=[] expl=「整体」：与参考答案差异较大，请对照正确答案检查用词和语序"
+    },
+    {
+      "id": "K07-E01",
+      "name": "完全一致判对",
+      "ok": true,
+      "detail": "correct=True types=[]"
+    },
+    {
+      "id": "K06-C01",
+      "name": "纠错：I goes to school yesterday",
+      "ok": true,
+      "detail": "got='I went to school yesterday.' zh='主语 I 后面的动词用原形（goes → go）；有 yesterday 等过去时间标志，动词要用过去式（go → went）。'"
+    },
+    {
+      "id": "K06-C01-idem",
+      "name": "二次纠错应无改动：I went to school yesterday.",
+      "ok": true,
+      "detail": "got=''"
+    },
+    {
+      "id": "K06-C02",
+      "name": "纠错：She drinking milk",
+      "ok": true,
+      "detail": "got='She is drinking milk.' zh='主语 She 后面不能直接跟 -ing 动词，要加 be 动词（She is drinking）；若是一般现在时，用 She drinks。'"
+    },
+    {
+      "id": "K06-C02-idem",
+      "name": "二次纠错应无改动：She is drinking milk.",
+      "ok": true,
+      "detail": "got=''"
+    },
+    {
+      "id": "K06-C03",
+      "name": "纠错：I go to home now",
+      "ok": true,
+      "detail": "got='I go home now.' zh='home 是副词，前面不加 to。'"
+    },
+    {
+      "id": "K06-C03-idem",
+      "name": "二次纠错应无改动：I go home now.",
+      "ok": true,
+      "detail": "got=''"
+    },
+    {
+      "id": "K06-C04",
+      "name": "纠错：He don't like apples",
+      "ok": true,
+      "detail": "got=\"He doesn't like apples.\" zh=\"第三人称单数主语（he/she/it）后面要用 doesn't。\""
+    },
+    {
+      "id": "K06-C04-idem",
+      "name": "二次纠错应无改动：He doesn't like apples.",
+      "ok": true,
+      "detail": "got=''"
+    },
+    {
+      "id": "K06-C05",
+      "name": "纠错：She drinks milks every morning",
+      "ok": true,
+      "detail": "got='She drinks milk every morning.' zh='milk 是不可数名词，没有复数形式 milks。'"
+    },
+    {
+      "id": "K06-C05-idem",
+      "name": "二次纠错应无改动：She drinks milk every morning.",
+      "ok": true,
+      "detail": "got=''"
+    },
+    {
+      "id": "K06-C06",
+      "name": "纠错：I am agree",
+      "ok": true,
+      "detail": "got='I agree.' zh='agree 是动词，前面不用 am。'"
+    },
+    {
+      "id": "K06-C06-idem",
+      "name": "二次纠错应无改动：I agree.",
+      "ok": true,
+      "detail": "got=''"
+    },
+    {
+      "id": "K06-C07",
+      "name": "纠错：I very like apples",
+      "ok": true,
+      "detail": "got='I like apples very much.' zh='very 修饰 like 时，通常说 like ... very much。'"
+    },
+    {
+      "id": "K06-C07-idem",
+      "name": "二次纠错应无改动：I like apples very much.",
+      "ok": true,
+      "detail": "got=''"
+    },
+    {
+      "id": "K06-C08",
+      "name": "纠错：She is drink milk.",
+      "ok": true,
+      "detail": "got='She is drinking milk.' zh='be 动词后不能直接跟动词原形，应改为 is drinking。'"
+    },
+    {
+      "id": "K06-C08-idem",
+      "name": "二次纠错应无改动：She is drinking milk.",
+      "ok": true,
+      "detail": "got=''"
+    },
+    {
+      "id": "K06-C09",
+      "name": "纠错：I want eating apples.",
+      "ok": true,
+      "detail": "got='I want to eat apples.' zh='want 后面要接 to do，如 want to eat。'"
+    },
+    {
+      "id": "K06-C09-idem",
+      "name": "二次纠错应无改动：I want to eat apples.",
+      "ok": true,
+      "detail": "got=''"
+    },
+    {
+      "id": "K06-N01",
+      "name": "无把握不纠错：She every morning drinks milk",
+      "ok": true,
+      "detail": "got='' ''"
+    },
+    {
+      "id": "K06-N02",
+      "name": "无把握不纠错：I like apples.",
+      "ok": true,
+      "detail": "got='' ''"
+    },
+    {
+      "id": "K06-N03",
+      "name": "无把握不纠错：She drinks milk every morning.",
+      "ok": true,
+      "detail": "got='' ''"
+    },
+    {
+      "id": "K05-00",
+      "name": "模板场景数为 8（期望 8）",
+      "ok": true,
+      "detail": "['Greeting', 'Airport', 'Hotel', 'Restaurant', 'Shopping', 'Daily Life', 'Work', 'Travel']"
+    },
+    {
+      "id": "K05-Greeting",
+      "name": "场景 Greeting 模板结构+轮换",
+      "ok": true,
+      "detail": "{'total': 8, 'L1': 5, 'L2': 2, 'L3': 1, 'first8_distinct': 8, 'consecutive_repeats': 0, 'ok': True}"
+    },
+    {
+      "id": "K05-Airport",
+      "name": "场景 Airport 模板结构+轮换",
+      "ok": true,
+      "detail": "{'total': 8, 'L1': 5, 'L2': 2, 'L3': 1, 'first8_distinct': 8, 'consecutive_repeats': 0, 'ok': True}"
+    },
+    {
+      "id": "K05-Hotel",
+      "name": "场景 Hotel 模板结构+轮换",
+      "ok": true,
+      "detail": "{'total': 8, 'L1': 5, 'L2': 2, 'L3': 1, 'first8_distinct': 8, 'consecutive_repeats': 0, 'ok': True}"
+    },
+    {
+      "id": "K05-Restaurant",
+      "name": "场景 Restaurant 模板结构+轮换",
+      "ok": true,
+      "detail": "{'total': 8, 'L1': 5, 'L2': 2, 'L3': 1, 'first8_distinct': 8, 'consecutive_repeats': 0, 'ok': True}"
+    },
+    {
+      "id": "K05-Shopping",
+      "name": "场景 Shopping 模板结构+轮换",
+      "ok": true,
+      "detail": "{'total': 8, 'L1': 5, 'L2': 2, 'L3': 1, 'first8_distinct': 8, 'consecutive_repeats': 0, 'ok': True}"
+    },
+    {
+      "id": "K05-Daily Life",
+      "name": "场景 Daily Life 模板结构+轮换",
+      "ok": true,
+      "detail": "{'total': 8, 'L1': 5, 'L2': 2, 'L3': 1, 'first8_distinct': 8, 'consecutive_repeats': 0, 'ok': True}"
+    },
+    {
+      "id": "K05-Work",
+      "name": "场景 Work 模板结构+轮换",
+      "ok": true,
+      "detail": "{'total': 8, 'L1': 5, 'L2': 2, 'L3': 1, 'first8_distinct': 8, 'consecutive_repeats': 0, 'ok': True}"
+    },
+    {
+      "id": "K05-Travel",
+      "name": "场景 Travel 模板结构+轮换",
+      "ok": true,
+      "detail": "{'total': 8, 'L1': 5, 'L2': 2, 'L3': 1, 'first8_distinct': 8, 'consecutive_repeats': 0, 'ok': True}"
+    },
+    {
+      "id": "K05-OPEN",
+      "name": "开场白后的第一句不与开场白重复",
+      "ok": true,
+      "detail": "open='Hello! How are you today?' next=\"What's your name?\""
+    },
+    {
+      "id": "K05-K06-REPLY",
+      "name": "_local_reply 复用本地纠错且结构不变",
+      "ok": true,
+      "detail": "{'reply_en': 'What did you do today?', 'correction': 'She is drinking milk.', 'used_llm': False}"
+    }
+  ]
+}

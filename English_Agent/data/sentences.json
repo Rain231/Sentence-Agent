@@ -1,0 +1,1521 @@
+{
+  "meta": {
+    "category": "Sentences",
+    "source_document": "口语.docx",
+    "total": 168
+  },
+  "items": [
+    {
+      "id": "S001",
+      "english": "I'd like some cheese.",
+      "chinese": "我想要一些奶酪。",
+      "chapter": "单词",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S002",
+      "english": "I want to write a letter for you.",
+      "chinese": "我想要写一封信给你。",
+      "chapter": "want 结构",
+      "grammar_note": "原文为 I wan to write，应为 want",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S003",
+      "english": "I want this pair of glasses.",
+      "chinese": "我想要这副眼镜。",
+      "chapter": "want 结构",
+      "grammar_note": "原文译作“这幅眼镜”，应为“这副眼镜”",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S004",
+      "english": "I like to make cakes.",
+      "chinese": "我喜欢做蛋糕。",
+      "chapter": "like to do 结构",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S005",
+      "english": "She likes to dance with her grandma.",
+      "chinese": "她喜欢跟她的奶奶一起跳舞。",
+      "chapter": "like to do 结构",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S006",
+      "english": "How much does this book cost? Fifty dollars?",
+      "chinese": "这本书要多少钱？50 美元？",
+      "chapter": "疑问句",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S007",
+      "english": "How much does your new computer cost?",
+      "chinese": "你的新电脑多少钱？",
+      "chapter": "疑问句",
+      "grammar_note": "原文无中文释义，已补",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S008",
+      "english": "How much are your glasses?",
+      "chinese": "你的眼镜多少钱？",
+      "chapter": "疑问句",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S009",
+      "english": "Do you play the guitar every morning?",
+      "chinese": "你每天早上都弹吉他吗？",
+      "chapter": "疑问句",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S010",
+      "english": "Do you like this band?",
+      "chinese": "你喜欢这个乐队吗？",
+      "chapter": "疑问句",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S011",
+      "english": "Who are you looking for?",
+      "chinese": "你找谁？",
+      "chapter": "疑问句",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S012",
+      "english": "What time do you usually go home?",
+      "chinese": "你平时几点回家？",
+      "chapter": "疑问句",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S013",
+      "english": "Is her mom a bus driver?",
+      "chinese": "她的妈妈是一个公交车司机吗？",
+      "chapter": "疑问句",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S014",
+      "english": "Is her family poor?",
+      "chinese": "她的家庭很穷吗？",
+      "chapter": "疑问句",
+      "grammar_note": "原文译作“他的家庭”，主语为 her，应为“她的”",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S015",
+      "english": "Were you in a band?",
+      "chinese": "你以前在一个乐队吗？",
+      "chapter": "疑问句/过去式",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S016",
+      "english": "Were they workers at this company?",
+      "chinese": "他们以前是这家公司的员工吗？",
+      "chapter": "疑问句/过去式",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S017",
+      "english": "Was your friend a server too?",
+      "chinese": "你的朋友以前也是一个服务员吗？",
+      "chapter": "疑问句/过去式",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S018",
+      "english": "Emma is wearing a pair of boots.",
+      "chinese": "艾玛穿着一双靴子。",
+      "chapter": "穿着",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S019",
+      "english": "There is something on your head.",
+      "chinese": "在你的头上有东西。",
+      "chapter": "其他",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S020",
+      "english": "On August third.",
+      "chinese": "在八月三号。",
+      "chapter": "日期表达",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S021",
+      "english": "Miami has beautiful beaches.",
+      "chinese": "迈阿密有美丽的海滩。",
+      "chapter": "其他",
+      "grammar_note": "原文无中文释义，已补",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S022",
+      "english": "The children played a game and then watched a movie.",
+      "chinese": "孩子们玩了一个游戏然后看了一场电影。",
+      "chapter": "其他",
+      "grammar_note": "原文无中文释义，已补",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S023",
+      "english": "I visited a lot of universities in the US last summer.",
+      "chinese": "我去年夏天在美国参观了很多大学。",
+      "chapter": "过去式",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S024",
+      "english": "I called my parents and then walked to the beach.",
+      "chinese": "我给父母打了电话然后走到了海滩。",
+      "chapter": "其他",
+      "grammar_note": "原文无中文释义，已补",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S025",
+      "english": "We were young.",
+      "chinese": "我们以前很年轻。",
+      "chapter": "过去式",
+      "grammar_note": "原文无中文释义，已补",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S026",
+      "english": "They were rich.",
+      "chinese": "他们以前很富有。",
+      "chapter": "过去式",
+      "grammar_note": "原文作 There were rich，应为 They were rich",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S027",
+      "english": "We are in the music business.",
+      "chinese": "我们从事音乐行业。",
+      "chapter": "过去式",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S028",
+      "english": "Was your job boring?",
+      "chinese": "你以前的工作很无聊吗？",
+      "chapter": "过去式",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S029",
+      "english": "My dad wasn't famous.",
+      "chinese": "我爸爸以前不出名。",
+      "chapter": "过去式",
+      "grammar_note": "原文无中文释义，已补",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S030",
+      "english": "They weren't too poor.",
+      "chinese": "他们以前不太穷。",
+      "chapter": "过去式",
+      "grammar_note": "原文无中文释义，已补",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S031",
+      "english": "Ben's parents weren't famous.",
+      "chinese": "本的父母以前不出名。",
+      "chapter": "过去式",
+      "grammar_note": "原文无中文释义，已补",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S032",
+      "english": "How is his life?",
+      "chinese": "他的生活怎么样？",
+      "chapter": "过去式",
+      "grammar_note": "原文句末缺问号",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S033",
+      "english": "How was your trip to New York yesterday?",
+      "chinese": "你昨天去纽约的旅行怎么样？",
+      "chapter": "过去式",
+      "grammar_note": "原文句末缺问号，且无中文释义，已补",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S034",
+      "english": "How was your trip to Beijing last month?",
+      "chinese": "你上个月去北京的旅行怎么样？",
+      "chapter": "过去式",
+      "grammar_note": "原文句末缺问号，且无中文释义，已补",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S035",
+      "english": "Who was in that band?",
+      "chinese": "谁以前在那个乐队里？",
+      "chapter": "过去式",
+      "grammar_note": "原文句末缺问号，且无中文释义，已补",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S036",
+      "english": "When was he born?",
+      "chinese": "他什么时候出生？（询问别人年龄时）",
+      "chapter": "过去式/日期",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S037",
+      "english": "Were both of your parents born in 1958?",
+      "chinese": "你的父母都是在 1958 年出生吗？",
+      "chapter": "过去式/日期",
+      "grammar_note": "时间前用 in",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S038",
+      "english": "Today is December eighth.",
+      "chinese": "今天是十二月八号。",
+      "chapter": "日期表达",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S039",
+      "english": "Who was born in November?",
+      "chinese": "谁是在十一月出生的？",
+      "chapter": "日期表达",
+      "grammar_note": "原文句末缺问号，且无中文释义，已补",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S040",
+      "english": "It's November fifth.",
+      "chinese": "今天是十一月五号。（用于说明今天是几号）",
+      "chapter": "日期表达",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S041",
+      "english": "Ben was born on January fifth.",
+      "chinese": "本是一月五号出生的。",
+      "chapter": "日期表达",
+      "grammar_note": "具体到哪天前用 on；到哪年、哪月用 in",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S042",
+      "english": "Her father was born on March eighth.",
+      "chinese": "她的父亲是三月八号出生的。",
+      "chapter": "日期表达",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S043",
+      "english": "Were you born in that hospital?",
+      "chinese": "你是在那家医院出生的吗？",
+      "chapter": "日期表达",
+      "grammar_note": "原文句末缺问号，且无中文释义，已补",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S044",
+      "english": "When were they born?",
+      "chinese": "他们什么时候出生的？",
+      "chapter": "日期表达",
+      "grammar_note": "原文无中文释义，已补",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S045",
+      "english": "When was your sister born?",
+      "chinese": "你的妹妹/姐姐什么时候出生的？",
+      "chapter": "日期表达",
+      "grammar_note": "原文无中文释义，已补",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S046",
+      "english": "We will be back from our trip to Canada next week.",
+      "chinese": "我们下周会从加拿大旅行回来。",
+      "chapter": "其他",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S047",
+      "english": "We are colleagues.",
+      "chinese": "我们是同事。",
+      "chapter": "其他",
+      "grammar_note": "原文无中文释义，已补",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S048",
+      "english": "Bea is ready to start her new job.",
+      "chinese": "Bea 准备好开始她的新工作了。",
+      "chapter": "其他",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S049",
+      "english": "I will be back on May fifteenth.",
+      "chinese": "我五月十五号回来。",
+      "chapter": "日期表达",
+      "grammar_note": "原文无中文释义，已补",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S050",
+      "english": "We don't have a website.",
+      "chinese": "我们没有网站。",
+      "chapter": "其他",
+      "grammar_note": "原文无中文释义，已补",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S051",
+      "english": "Does your MacBook have a problem?",
+      "chinese": "你的 MacBook 有问题吗？",
+      "chapter": "其他",
+      "grammar_note": "原文作 mac book，建议合并为 MacBook",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S052",
+      "english": "Is there a problem with your laptop?",
+      "chinese": "你的笔记本电脑有问题吗？",
+      "chapter": "其他",
+      "grammar_note": "原文无中文释义，已补",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S053",
+      "english": "She bought a large house last year.",
+      "chinese": "她去年买了一套大房子。",
+      "chapter": "其他",
+      "grammar_note": "原文无中文释义，已补",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S054",
+      "english": "Is this wallet yours or mine?",
+      "chinese": "这个钱包是你的还是我的？",
+      "chapter": "名词性物主代词",
+      "grammar_note": "原文句末缺问号",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S055",
+      "english": "The sweater on the left is mine.",
+      "chinese": "在左边的毛衣是我的。",
+      "chapter": "名词性物主代词",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S056",
+      "english": "The books on this shelf are mine.",
+      "chinese": "在这个书架上的书是我的。",
+      "chapter": "名词性物主代词",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S057",
+      "english": "I will make dessert after dinner.",
+      "chinese": "我会在晚饭后做甜点。",
+      "chapter": "食物",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S058",
+      "english": "I need some salt and pepper for this soup.",
+      "chinese": "我需要一些盐和胡椒来做这个汤。",
+      "chapter": "食物",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S059",
+      "english": "Don't put too much butter on my bread.",
+      "chinese": "不要在我的面包上放太多黄油。",
+      "chapter": "食物",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S060",
+      "english": "A gram of sugar.",
+      "chinese": "一克糖。",
+      "chapter": "食物",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S061",
+      "english": "Is there any grape juice in the fridge?",
+      "chinese": "冰箱里有葡萄汁吗？",
+      "chapter": "食物",
+      "grammar_note": "原文句末缺问号，且无中文释义，已补",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S062",
+      "english": "You can buy tofu at that store.",
+      "chinese": "你可以在那个商店买豆腐。",
+      "chapter": "食物",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S063",
+      "english": "How many pieces of chocolate did she eat?",
+      "chinese": "她吃了多少块巧克力？",
+      "chapter": "食物",
+      "grammar_note": "原文句末缺问号，且无中文释义，已补",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S064",
+      "english": "What's the price of those eggs?",
+      "chinese": "那些鸡蛋的价格是多少？",
+      "chapter": "食物",
+      "grammar_note": "原文译作“哪些鸡蛋”，应为“那些鸡蛋”",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S065",
+      "english": "I like carrots, but I don't like onions.",
+      "chinese": "我喜欢胡萝卜，但是我不喜欢洋葱。",
+      "chapter": "食物",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S066",
+      "english": "He recorded a new album a few months ago.",
+      "chinese": "他几个月前录了一张新专辑。",
+      "chapter": "其他",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S067",
+      "english": "My favorite team is in the first place.",
+      "chinese": "我最喜欢的队是第一名。",
+      "chapter": "其他",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S068",
+      "english": "I know his fiancée, who is a famous singer.",
+      "chinese": "我认识他的未婚妻，是一个有名的歌手。",
+      "chapter": "定语从句",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S069",
+      "english": "When did they get engaged?",
+      "chinese": "他们什么时候订婚？",
+      "chapter": "其他",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S070",
+      "english": "His son, who is very short, has straight hair.",
+      "chinese": "他的儿子非常矮，有着直发。",
+      "chapter": "定语从句",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S071",
+      "english": "They've been together for five years.",
+      "chinese": "他们在一起 5 年了。",
+      "chapter": "现在完成时",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S072",
+      "english": "That movie star got divorced last week.",
+      "chinese": "那个电影明星上周离婚了。",
+      "chapter": "其他",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S073",
+      "english": "Is that man a celebrity?",
+      "chinese": "那个男人是一个名人吗？",
+      "chapter": "其他",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S074",
+      "english": "What's that singer's fiancé like?",
+      "chinese": "那个歌手的未婚夫什么样？",
+      "chapter": "其他",
+      "grammar_note": "原文译作“未婚妻”，但 fiancé 指未婚夫，应为“未婚夫”",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S075",
+      "english": "Her fiancé is from Hong Kong.",
+      "chinese": "她的未婚夫来自香港。",
+      "chapter": "其他",
+      "grammar_note": "原文英文用 Her、中文用“他的”，主语不一致",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S076",
+      "english": "To be honest, her fiancé is really handsome.",
+      "chinese": "老实说，她的未婚夫真的很帅。",
+      "chapter": "其他",
+      "grammar_note": "原文无中文释义，已补",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S077",
+      "english": "Do you know Yao Ming, the former NBA player?",
+      "chinese": "你认识姚明吗？他以前是一个 NBA 运动员。",
+      "chapter": "定语从句",
+      "grammar_note": "原文把姚明写作 Yang Ming，应为 Yao Ming",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S078",
+      "english": "Do you know Yao Ming, who was an NBA player?",
+      "chinese": "你认识姚明吗？他以前是 NBA 球员。",
+      "chapter": "定语从句",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S079",
+      "english": "That actor who comes from Mainland China is very famous.",
+      "chinese": "那个来自中国大陆的演员非常有名。",
+      "chapter": "定语从句",
+      "grammar_note": "原文无中文释义，已补",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S080",
+      "english": "Emma, who is a soul singer, is very famous.",
+      "chinese": "艾玛，一位唱灵魂乐的歌手，非常有名。",
+      "chapter": "定语从句",
+      "grammar_note": "原文为 Who is the soul singer is very famous?，结构有误，建议修正",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S081",
+      "english": "There are days when I can't withdraw cash.",
+      "chinese": "有些日子我取不到现金。",
+      "chapter": "定语从句",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S082",
+      "english": "I need another sheet of paper, please.",
+      "chinese": "请再给我一张纸。",
+      "chapter": "其他",
+      "grammar_note": "原文译作“请带给我”，建议“请再给我”",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S083",
+      "english": "We still need to drive 20 miles east, right?",
+      "chinese": "我们还需要向东开 20 英里，对吧？",
+      "chapter": "其他",
+      "grammar_note": "原文无中文释义，已补",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S084",
+      "english": "It's located downtown.",
+      "chinese": "它位于市中心。",
+      "chapter": "其他",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S085",
+      "english": "Seoul is a great city, right?",
+      "chinese": "首尔是个很棒的城市，对吧？",
+      "chapter": "其他",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S086",
+      "english": "That guy just deposited a million dollars.",
+      "chinese": "那个人刚刚存了 100 万美元。",
+      "chapter": "其他",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S087",
+      "english": "Why is there an extra charge?",
+      "chinese": "为什么有额外收费？",
+      "chapter": "其他",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S088",
+      "english": "My bank, which is downtown, is closed.",
+      "chinese": "我的银行在市中心，关门了。",
+      "chapter": "定语从句",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S089",
+      "english": "Tell us why you are there?",
+      "chinese": "告诉我们你为什么在这里。",
+      "chapter": "宾语从句",
+      "grammar_note": "原文句末用问号，但整句为祈使句，建议句号",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S090",
+      "english": "Tell us the reason why you are here.",
+      "chinese": "告诉我们你在这里的原因。",
+      "chapter": "定语从句",
+      "grammar_note": "原文无中文释义，已补",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S091",
+      "english": "This bank has ATMs all over the city.",
+      "chinese": "这家银行在全市各地都有自动柜员机。",
+      "chapter": "其他",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S092",
+      "english": "I won't share my chips.",
+      "chinese": "我不会分享我的薯条。",
+      "chapter": "其他",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S093",
+      "english": "We are great friends.",
+      "chinese": "我们是很要好的朋友。",
+      "chapter": "其他",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S094",
+      "english": "I'd like to reserve a room for two nights.",
+      "chinese": "我想订一间房住两晚。",
+      "chapter": "办理酒店入住",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S095",
+      "english": "Did you reserve a room?",
+      "chinese": "你预订房间了吗？",
+      "chapter": "办理酒店入住",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S096",
+      "english": "Your name isn't on the hotel guest list. Did you reserve a room?",
+      "chinese": "你的名字不在酒店的住客名单上，你订房了吗？",
+      "chapter": "办理酒店入住",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S097",
+      "english": "I haven't unpacked my suitcase yet.",
+      "chinese": "我还没把我的行李箱里的东西拿出来。",
+      "chapter": "办理酒店入住",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S098",
+      "english": "Did they let you use the gym?",
+      "chinese": "他们让你用健身房了吗？",
+      "chapter": "办理酒店入住",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S099",
+      "english": "Mom doesn't let me wear shoes in the hotel room, but when I travel solo I can do what I want.",
+      "chinese": "妈不许我在宾馆房间里穿鞋，不过我一个人旅行时，我想做什么就做什么。",
+      "chapter": "办理酒店入住",
+      "grammar_note": "let somebody do something",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S100",
+      "english": "I want to reserve a room, but the hotel doesn't let guests reserve rooms online.",
+      "chinese": "我想预订一个房间，但是酒店不让客人在线预订房间。",
+      "chapter": "办理酒店入住",
+      "grammar_note": "want to do something + let somebody do something",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S101",
+      "english": "I unpacked my bags, but I can't find my hat.",
+      "chinese": "我把行李拿出来了，可是我找不到我的帽子。",
+      "chapter": "办理酒店入住",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S102",
+      "english": "I hope they will let us stay until noon.",
+      "chinese": "我希望他们会让我们留到中午。",
+      "chapter": "办理酒店入住",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S103",
+      "english": "I spent extra for a bigger room.",
+      "chinese": "我为了更大的房间多花了钱。",
+      "chapter": "办理酒店入住",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S104",
+      "english": "I just called some friends.",
+      "chinese": "我刚给一些朋友打了电话。",
+      "chapter": "办理酒店入住",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S105",
+      "english": "We weren't in a good mood, were we?",
+      "chinese": "我们当时心情不好，是不是？",
+      "chapter": "反义疑问句",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S106",
+      "english": "Her cake is amazing, isn't it?",
+      "chinese": "她的蛋糕超棒，不是吗？",
+      "chapter": "反义疑问句",
+      "grammar_note": "原文译作“他踢得很棒”，应为“她的蛋糕”",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S107",
+      "english": "Grow up, Tom.",
+      "chinese": "成熟点，汤姆。",
+      "chapter": "办理酒店入住",
+      "grammar_note": "原文译作“成熟的汤姆”，应为祈使句“成熟点”",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S108",
+      "english": "They don't let me change my room.",
+      "chinese": "他们不让我换房间。",
+      "chapter": "办理酒店入住",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S109",
+      "english": "I'm very excited to eat this burger. I haven't had a good meal today. Can you pass me the mustard, please?",
+      "chinese": "我超想吃这个汉堡，今天没吃上一顿好的，能递我芥末酱吗？",
+      "chapter": "办理酒店入住",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S110",
+      "english": "We can use public transportation or rent a car.",
+      "chinese": "我们可以乘坐公共交通或者租车。",
+      "chapter": "观光交通用餐",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S111",
+      "english": "How much is the fare to take a taxi downtown?",
+      "chinese": "打车到市中心需要多少钱？",
+      "chapter": "观光交通用餐",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S112",
+      "english": "Let's eat on the patio.",
+      "chinese": "咱们在露台上吃吧。",
+      "chapter": "观光交通用餐",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S113",
+      "english": "The museum is nearby so we can walk there.",
+      "chinese": "博物馆在附近，所以我们可以走过去。",
+      "chapter": "观光交通用餐",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S114",
+      "english": "Tell us the reason why you are here.",
+      "chinese": "告诉我们你在这里的原因。",
+      "chapter": "观光交通用餐",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S115",
+      "english": "I fell down while I was standing on a chair.",
+      "chinese": "我站在椅子上时摔倒了。",
+      "chapter": "观光交通用餐",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S116",
+      "english": "I'm thinking of getting two degrees.",
+      "chinese": "我在考虑读两个学位。",
+      "chapter": "观光交通用餐",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S117",
+      "english": "The hotel let me change my room yesterday.",
+      "chinese": "酒店昨天让我换了房间。",
+      "chapter": "观光交通用餐",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S118",
+      "english": "OK buddy, we are taking the bus today. This is going to be an adventure.",
+      "chinese": "好嘞伙计，我们今天坐公交车。这会是一次冒险。",
+      "chapter": "观光交通用餐",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S119",
+      "english": "Dad, it's just a bus.",
+      "chinese": "爸，不就是辆公交车嘛。",
+      "chapter": "观光交通用餐",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S120",
+      "english": "I haven't taken public transportation in like 10 years. Do they still take cash?",
+      "chinese": "我大概 10 年没坐过公共交通了。他们还收现金吗？",
+      "chapter": "观光交通用餐",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S121",
+      "english": "You can pay the fare with your phone now.",
+      "chinese": "你现在可以用手机付车费了。",
+      "chapter": "观光交通用餐",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S122",
+      "english": "With my phone? How?",
+      "chinese": "用我手机？怎么付？",
+      "chapter": "观光交通用餐",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S123",
+      "english": "Here, let me do it. I have the app.",
+      "chinese": "来，我来弄。我有这个 app。",
+      "chapter": "观光交通用餐",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S124",
+      "english": "You have a bus app? Why do you have a bus app?",
+      "chinese": "你有公交 app？你为什么会有公交 app？",
+      "chapter": "观光交通用餐",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S125",
+      "english": "I like to be prepared.",
+      "chinese": "我喜欢有备无患。",
+      "chapter": "观光交通用餐",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S126",
+      "english": "Sir, those seats are for seniors and people with disabilities.",
+      "chinese": "先生，那些座位是给老人和残疾人的。",
+      "chapter": "观光交通用餐",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S127",
+      "english": "Oh, sorry, sorry.",
+      "chinese": "哦，抱歉，抱歉。",
+      "chapter": "观光交通用餐",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S128",
+      "english": "Over here, dad.",
+      "chinese": "爸，这边。",
+      "chapter": "观光交通用餐",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S129",
+      "english": "How do you know where to sit?",
+      "chinese": "你怎么知道该坐哪？",
+      "chapter": "观光交通用餐",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S130",
+      "english": "It's not complicated.",
+      "chinese": "这又不复杂。",
+      "chapter": "观光交通用餐",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S131",
+      "english": "You seem really comfortable on this bus, junior. Like, really comfortable.",
+      "chinese": "小子，你在公交车上看起来真的很自在。真的超自在。",
+      "chapter": "观光交通用餐",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S132",
+      "english": "I just pay attention.",
+      "chinese": "我只是用心留意。",
+      "chapter": "观光交通用餐",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S133",
+      "english": "Junior, does that candy store owner know you?",
+      "chinese": "小子，那家糖果店老板认识你吗？",
+      "chapter": "观光交通用餐",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S134",
+      "english": "Oh, maybe.",
+      "chinese": "哦，也许吧。",
+      "chapter": "观光交通用餐",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S135",
+      "english": "Have you been taking the bus by yourself to buy candy?",
+      "chinese": "你一直自己坐公交去买糖吗？",
+      "chapter": "观光交通用餐",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S136",
+      "english": "Dad, you should be proud. I always pay the fine. I never read for free.",
+      "chinese": "爸，你应该为我骄傲。我一直付罚款，从不白看。",
+      "chapter": "观光交通用餐",
+      "grammar_note": "read 疑为 ride 笔误，待确认",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S137",
+      "english": "If we order delivery, when will the food arrive?",
+      "chinese": "如果我们点外卖，食物什么时候能送到？",
+      "chapter": "表达对食物的看法",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S138",
+      "english": "Food delivery usually takes 30 or 40 minutes.",
+      "chinese": "外卖通常要 30 到 40 分钟。",
+      "chapter": "表达对食物的看法",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S139",
+      "english": "This salad smells terrible. Don't eat it.",
+      "chinese": "这道沙拉闻起来很难闻，不要吃它。",
+      "chapter": "表达对食物的看法",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S140",
+      "english": "Ordering delivery is more expensive than cooking.",
+      "chinese": "点外卖比做饭贵。",
+      "chapter": "表达对食物的看法",
+      "grammar_note": "Doing A is more expensive than doing B",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S141",
+      "english": "What payment method do you prefer? Cash or credit card?",
+      "chinese": "你更喜欢哪种支付方式，现金还是信用卡？",
+      "chapter": "表达对食物的看法",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S142",
+      "english": "Their chocolate ice cream tastes great.",
+      "chinese": "他们的巧克力冰淇淋很好吃。",
+      "chapter": "表达对食物的看法",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S143",
+      "english": "We have a little tuna for the salad.",
+      "chinese": "我们有一点金枪鱼拌沙拉。",
+      "chapter": "表达对食物的看法",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S144",
+      "english": "There are a few tomatoes too.",
+      "chinese": "还有几个番茄。",
+      "chapter": "表达对食物的看法",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S145",
+      "english": "We also have a few eggs.",
+      "chinese": "我们还有几个鸡蛋。",
+      "chapter": "表达对食物的看法",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S146",
+      "english": "I don't want the large strawberry. I don't even like fruit.",
+      "chinese": "我不要那个大草莓，我其实不喜欢水果。",
+      "chapter": "表达对食物的看法",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S147",
+      "english": "How long has the chicken been in that container?",
+      "chinese": "那鸡肉在那个容器里放了多久了？",
+      "chapter": "表达对食物的看法",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S148",
+      "english": "What should we have for dinner? There are a few containers of food in the fridge, but I think they are all old.",
+      "chinese": "我们晚饭吃什么？冰箱里有几盒食物，但我觉得都放久了。",
+      "chapter": "表达对食物的看法",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S149",
+      "english": "There isn't much sugar in the container, but there are many cookies.",
+      "chinese": "容器里糖不多，但是饼干很多。",
+      "chapter": "表达对食物的看法",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S150",
+      "english": "It smells terrible in the fridge. Cover your nose.",
+      "chinese": "冰箱里好难闻，捂住你的鼻子。",
+      "chapter": "表达对食物的看法",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S151",
+      "english": "What's inside that plastic container?",
+      "chinese": "那个塑料容器里面是什么？",
+      "chapter": "表达对食物的看法",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S152",
+      "english": "I'm so hungry, but there is nothing to eat in the fridge, only a few old potatoes. I have an idea. Let's order delivery.",
+      "chinese": "我好饿，但冰箱里没东西吃，只有几个老土豆。我有个主意，我们点外卖吧。",
+      "chapter": "表达对食物的看法",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S153",
+      "english": "We have no fish except tuna.",
+      "chinese": "我们除了金枪鱼没有别的鱼。",
+      "chapter": "表达对食物的看法",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S154",
+      "english": "Do we need so many cans of tuna? We don't have much time now. Can we buy them later?",
+      "chinese": "我们要买那么多金枪鱼罐头吗？现在没时间了，能不能回头再买？",
+      "chapter": "表达对食物的看法",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S155",
+      "english": "The strawberry cake is dessert, not dinner.",
+      "chinese": "草莓蛋糕是甜点，不是晚饭。",
+      "chapter": "表达对食物的看法",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S156",
+      "english": "Is your car near the house?",
+      "chinese": "你的车在房子附近吗？",
+      "chapter": "表达对食物的看法",
+      "grammar_note": "原文无中文释义，已补",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S157",
+      "english": "We only have a few hot dogs and some strawberries. Let's order delivery.",
+      "chinese": "我们只剩几个热狗和一点草莓了，点外卖吧。",
+      "chapter": "表达对食物的看法",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S158",
+      "english": "These cans are full of tuna and they are so cheap.",
+      "chinese": "这些罐头装满了金枪鱼，而且超便宜。",
+      "chapter": "表达对食物的看法",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S159",
+      "english": "My mom bakes well.",
+      "chinese": "我妈妈烘焙得很好。",
+      "chapter": "点外卖口味过敏",
+      "grammar_note": "well 是副词修饰动作",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S160",
+      "english": "The pies she makes taste good.",
+      "chinese": "她做的派味道很好。",
+      "chapter": "点外卖口味过敏",
+      "grammar_note": "good 是形容词放在系动词后",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S161",
+      "english": "The chocolate cake tastes good.",
+      "chinese": "巧克力蛋糕味道很好。",
+      "chapter": "点外卖口味过敏",
+      "grammar_note": "原文无中文释义，已补",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S162",
+      "english": "My cat is eating my dinner. I don't have ingredients to make more food.",
+      "chinese": "我的猫在吃我的晚饭，我没有食材再做吃的了。",
+      "chapter": "点外卖口味过敏",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S163",
+      "english": "I'm allergic to fish, so I can't eat tuna.",
+      "chinese": "我对鱼过敏，所以不能吃金枪鱼。",
+      "chapter": "点外卖口味过敏",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S164",
+      "english": "You've ordered their delivery before, right? How was the soup?",
+      "chinese": "你以前点过他们家外卖，对吧？味道怎么样？",
+      "chapter": "点外卖口味过敏",
+      "grammar_note": "原文用 SOAP（肥皂），疑为 soup（汤）笔误，待确认",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S165",
+      "english": "It was a little spicy, but it tasted delicious.",
+      "chinese": "有点辣，但味道很好吃。",
+      "chapter": "点外卖口味过敏",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S166",
+      "english": "This app is the best way to order delivery.",
+      "chinese": "这个 app 是点外卖最好的方式。",
+      "chapter": "点外卖口味过敏",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S167",
+      "english": "I really want a tuna sandwich, but very few restaurants make good sandwiches.",
+      "chinese": "我真的很想要一个金枪鱼三明治，但很少有餐厅做得好三明治。",
+      "chapter": "点外卖口味过敏",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "S168",
+      "english": "Ben is allergic to milk so he can't eat cheese.",
+      "chinese": "Ben 对牛奶过敏，所以不能吃奶酪。",
+      "chapter": "点外卖口味过敏",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    }
+  ]
+}

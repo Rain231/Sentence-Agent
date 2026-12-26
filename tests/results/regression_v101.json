@@ -1,0 +1,745 @@
+{
+  "time": "2026-12-25T22:21:24",
+  "passed": 123,
+  "total": 123,
+  "cases": [
+    {
+      "id": "K02-FI",
+      "name": "数据库故障注入 7 项全部通过",
+      "ok": true,
+      "detail": "passed=7/7"
+    },
+    {
+      "id": "K03-01",
+      "name": "公开首页 GET / → 200",
+      "ok": true,
+      "detail": "status=200 len=2729"
+    },
+    {
+      "id": "K03-02",
+      "name": "登录页 GET /login → 200 且引用 login.js",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "id": "K04-01",
+      "name": "未登录访问 /app → 302 /login?next=%2Fapp（无 expired）",
+      "ok": true,
+      "detail": "status=302 loc='/login?next=%2Fapp'"
+    },
+    {
+      "id": "K04-02",
+      "name": "未登录访问 /dialogue → 302 /login?next=%2Fdialogue",
+      "ok": true,
+      "detail": "status=302 loc='/login?next=%2Fdialogue'"
+    },
+    {
+      "id": "K04-03",
+      "name": "未登录访问 /coach → 302 /login?next=%2Fcoach",
+      "ok": true,
+      "detail": "status=302 loc='/login?next=%2Fcoach'"
+    },
+    {
+      "id": "K04-04",
+      "name": "未登录访问 16 个私人 GET API → 全部 401 JSON",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "K04-05",
+      "name": "未登录 POST /api/submit → 401",
+      "ok": true,
+      "detail": "status=401"
+    },
+    {
+      "id": "PUB-01",
+      "name": "公开 /api/health → 200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "PUB-02",
+      "name": "公开 /api/public/progress → 200 且不含 csrf/题目原文",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "id": "PUB-03",
+      "name": "未登录 /api/auth/status → authenticated=False，无 csrf",
+      "ok": true,
+      "detail": "{\"authenticated\": false, \"username\": null, \"configured\": true}"
+    },
+    {
+      "id": "K01-00",
+      "name": "错误密码登录 → 401 明确提示",
+      "ok": true,
+      "detail": "status=401 body={\"ok\": false, \"error\": \"用户名或密码错误\"}"
+    },
+    {
+      "id": "K01-01",
+      "name": "正确登录 → 200 + csrf_token + 安全 Set-Cookie",
+      "ok": true,
+      "detail": "status=200 cookie_flags='session=5bbDuoAOdQIbfLysm_4O5lBczrncbtMGOaNcLSyHGOE; HttpOnly; Path=/; Max-Age=604800; SameSite=Lax'"
+    },
+    {
+      "id": "K01-02",
+      "name": "CSRF token 与 session cookie 不同值、响应 no-store",
+      "ok": true,
+      "detail": "csrf_len=43"
+    },
+    {
+      "id": "K01-03",
+      "name": "新标签页无 token 提交 → 403 明确错误（不是静默失败）",
+      "ok": true,
+      "detail": "status=403 {\"error\": \"安全校验失败（CSRF 令牌无效或已过期），请刷新页面后重试\"}"
+    },
+    {
+      "id": "K01-04",
+      "name": "新标签页 GET /api/auth/csrf → 取回同一 token，no-store",
+      "ok": true,
+      "detail": "status=200 match=True"
+    },
+    {
+      "id": "K01-05",
+      "name": "新标签页带 X-CSRF-Token 提交造句 → 200 判对并入库",
+      "ok": true,
+      "detail": "status=200 {\"record_id\": 1, \"correct\": true, \"correct_answer\": \"She drinks milk every morning.\", \"errors\": [], \"explanation\": \"完全正确"
+    },
+    {
+      "id": "K01-06",
+      "name": "刷新页面（同 Cookie 同 token）再次提交 → 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "id": "K01-07",
+      "name": "浏览器重启：仅凭持久 Cookie 访问 /app → 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "id": "K01-08",
+      "name": "浏览器重启：/api/auth/status → authenticated=True",
+      "ok": true,
+      "detail": "{'authenticated': True, 'username': 'admin', 'configured': True}"
+    },
+    {
+      "id": "K01-09",
+      "name": "浏览器重启：GET /api/auth/csrf → 200 重新拿到 token",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "id": "K01-10",
+      "name": "浏览器重启：带 token 提交造句 → 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "id": "K01-11",
+      "name": "错误 CSRF token → 403",
+      "ok": true,
+      "detail": "status=403"
+    },
+    {
+      "id": "K01-12",
+      "name": "用其他会话的 CSRF token → 403（会话绑定）",
+      "ok": true,
+      "detail": "status=403"
+    },
+    {
+      "id": "K01-13",
+      "name": "JSON 体 csrf_token（无头部）→ 200（兼容路径）",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "id": "K01-14",
+      "name": "公开 API 不泄露 CSRF token / 会话信息",
+      "ok": true,
+      "detail": "checked"
+    },
+    {
+      "id": "K01-15",
+      "name": "公开页面 HTML 不内嵌 CSRF token",
+      "ok": true,
+      "detail": "checked"
+    },
+    {
+      "id": "K01-16",
+      "name": "未登录 GET /api/auth/csrf → 401",
+      "ok": true,
+      "detail": "status=401"
+    },
+    {
+      "id": "P1-01",
+      "name": "login.js：读取 next/expired、已登录跳转、写 token 后跳目标页",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "id": "P1-02",
+      "name": "login.js：登录过期文案明确",
+      "ok": true,
+      "detail": "checked"
+    },
+    {
+      "id": "P1-03",
+      "name": "auth_helper.js：统一注入 CSRF、403 重取重试、401 跳登录、POST 退出",
+      "ok": true,
+      "detail": "checked"
+    },
+    {
+      "id": "K03-03",
+      "name": "public_home.js：已登录时首页按钮改为「进入学习区」→ /app",
+      "ok": true,
+      "detail": "checked"
+    },
+    {
+      "id": "K08-01",
+      "name": "app.js：切题恢复输入框、提交失败显示明确错误且不丢答案",
+      "ok": true,
+      "detail": "checked"
+    },
+    {
+      "id": "P1-04",
+      "name": "dialogue.js：全局错误条、本地模板提示、失败回填输入框",
+      "ok": true,
+      "detail": "checked"
+    },
+    {
+      "id": "P1-05",
+      "name": "dialogue.html 含 #global-error 与 #mode-note 元素",
+      "ok": true,
+      "detail": "checked"
+    },
+    {
+      "id": "P1-06",
+      "name": "coach.js：加载失败提示、导出失败提示、HTML 转义、提问失败提示",
+      "ok": true,
+      "detail": "checked"
+    },
+    {
+      "id": "P1-07",
+      "name": "coach.html 含 #export-status 元素",
+      "ok": true,
+      "detail": "checked"
+    },
+    {
+      "id": "D-01",
+      "name": "正确造句提交 → 200 / correct=True / mastery=已掌握",
+      "ok": true,
+      "detail": "{\"record_id\": 5, \"correct\": true, \"correct_answer\": \"She drinks milk every morning.\", \"errors\": [], \"explanation\": \"完全正确！表达地道。\", \"similar_se"
+    },
+    {
+      "id": "K07-HTTP-01",
+      "name": "错句提交 → 200 / correct=False / 命中 be 动词 规则",
+      "ok": true,
+      "detail": "{\"record_id\": 6, \"correct\": false, \"correct_answer\": \"She drinks milk every morning.\", \"errors\": [[\"she drinking\", \"主语 she 后面不能直接跟 -ing 动词，缺少 be 动词：应说 she is dr"
+    },
+    {
+      "id": "K07-HTTP-02",
+      "name": "I goes to school yesterday → 判错且指出主谓一致+过去式",
+      "ok": true,
+      "detail": "{\"record_id\": 7, \"correct\": false, \"correct_answer\": \"I went to school yesterday.\", \"errors\": [[\"i goes\", \"主语 i 后面的动词要用原形，如 i go。\"]], \"explanation\": \"「i goes」：主语 i 后面的动词要用原形，如 i go。\", \"similar_sentenc"
+    },
+    {
+      "id": "D-02",
+      "name": "学习统计：total +3，error_bank +2，正确率同步",
+      "ok": true,
+      "detail": "total 4->7, eb 0->2"
+    },
+    {
+      "id": "D-03",
+      "name": "错题列表返回 2 条，字段完整（question/reference/error_reason/review_count）",
+      "ok": true,
+      "detail": "n=2 keys=['id', 'date', 'question', 'reference', 'user_answer', 'correct_answer', 'error_types', 'error_reason', 'mastery', 'review_count', 'last_reviewed']"
+    },
+    {
+      "id": "D-04",
+      "name": "错题复习出题 GET /api/question?mode=review → 带 error_id",
+      "ok": true,
+      "detail": "{\"mode\": \"review\", \"question\": \"她每天早上喝牛奶。\", \"reference\": \"She drinks milk every morning.\", \"user_answer\": \"She drinking milk every morning.\""
+    },
+    {
+      "id": "D-05",
+      "name": "mark_reviewed 正常 → 200 ok，review_count 变 1",
+      "ok": true,
+      "detail": "200 {\"ok\": true}"
+    },
+    {
+      "id": "D-06",
+      "name": "复习计数持久化 review_count == 1",
+      "ok": true,
+      "detail": "[1]"
+    },
+    {
+      "id": "D-07",
+      "name": "再次复习 → review_count == 2",
+      "ok": true,
+      "detail": "[2]"
+    },
+    {
+      "id": "D-08",
+      "name": "不存在的 error_id → 404 明确提示",
+      "ok": true,
+      "detail": "404 {\"error\": \"错题不存在或已被删除\"}"
+    },
+    {
+      "id": "K10-01",
+      "name": "非法 JSON → 400「请求格式错误」",
+      "ok": true,
+      "detail": "400 {\"error\": \"请求格式错误：请求体不是合法的 JSON\"}"
+    },
+    {
+      "id": "K10-02",
+      "name": "空请求体 → 400 字段校验提示（不写垃圾记录）",
+      "ok": true,
+      "detail": "400 {\"error\": \"题目内容不能为空（question）\"}"
+    },
+    {
+      "id": "K10-03",
+      "name": "非 UTF-8 请求体 → 400",
+      "ok": true,
+      "detail": "400 {\"error\": \"请求体必须是 UTF-8 编码的 JSON\"}"
+    },
+    {
+      "id": "K10-04",
+      "name": "submit mode=None → 400",
+      "ok": true,
+      "detail": "400 {\"error\": \"mode 参数不合法（可选：sentence / word / translation / grammar）\"}"
+    },
+    {
+      "id": "K10-05",
+      "name": "submit mode=hack → 400",
+      "ok": true,
+      "detail": "400 {\"error\": \"mode 参数不合法（可选：sentence / word / translation / grammar）\"}"
+    },
+    {
+      "id": "K10-06",
+      "name": "submit answer=123(数字) → 400",
+      "ok": true,
+      "detail": "400 {\"error\": \"字段 answer 必须是字符串\"}"
+    },
+    {
+      "id": "K10-07",
+      "name": "submit answer 全空格 → 400",
+      "ok": true,
+      "detail": "400 {\"error\": \"请先输入你的英文回答\"}"
+    },
+    {
+      "id": "K10-08",
+      "name": "submit question 缺失 → 400",
+      "ok": true,
+      "detail": "400 {\"error\": \"题目内容不能为空（question）\"}"
+    },
+    {
+      "id": "K10-09",
+      "name": "submit independent='yes'(非布尔) → 400",
+      "ok": true,
+      "detail": "400 {\"error\": \"independent 必须是布尔值（true/false）\"}"
+    },
+    {
+      "id": "K10-10",
+      "name": "submit reference 超长(3000字) → 400",
+      "ok": true,
+      "detail": "400 {\"error\": \"字段 reference 过长（最多 2000 个字符）\"}"
+    },
+    {
+      "id": "K10-11",
+      "name": "submit answer 超长(3000字) → 400",
+      "ok": true,
+      "detail": "400 {\"error\": \"字段 answer 过长（最多 2000 个字符）\"}"
+    },
+    {
+      "id": "K10-12",
+      "name": "请求体 >1MB → 413",
+      "ok": true,
+      "detail": "HTTP/1.0 413 Content Too Large\r\nServer: BaseHTTP/0.6 Python/3.14.7\r\nDate: Fri, 2"
+    },
+    {
+      "id": "K10-13a",
+      "name": "dialogue/start 未知场景 → 400",
+      "ok": true,
+      "detail": "400"
+    },
+    {
+      "id": "K10-13b",
+      "name": "dialogue/start level=99 → 400",
+      "ok": true,
+      "detail": "400"
+    },
+    {
+      "id": "K10-13c",
+      "name": "dialogue/start level='x' → 400",
+      "ok": true,
+      "detail": "400"
+    },
+    {
+      "id": "K10-14a",
+      "name": "dialogue/message session_id='abc' → 400",
+      "ok": true,
+      "detail": "400 {\"error\": \"session_id 必须是整数\"}"
+    },
+    {
+      "id": "K10-14b",
+      "name": "dialogue/message 会话不存在 → 404",
+      "ok": true,
+      "detail": "404 {\"error\": \"会话不存在，请重新开始对话\"}"
+    },
+    {
+      "id": "K10-14c",
+      "name": "dialogue/message 空文本 → 400",
+      "ok": true,
+      "detail": "400"
+    },
+    {
+      "id": "K10-14d",
+      "name": "dialogue/message text=数字 → 400",
+      "ok": true,
+      "detail": "400"
+    },
+    {
+      "id": "K10-14e",
+      "name": "dialogue/message signals 非对象 → 400",
+      "ok": true,
+      "detail": "400"
+    },
+    {
+      "id": "K10-15",
+      "name": "dialogue/end 不存在会话 → 404",
+      "ok": true,
+      "detail": "404"
+    },
+    {
+      "id": "K10-16a",
+      "name": "tts 空文本 → 400（不再调用合成）",
+      "ok": true,
+      "detail": "400"
+    },
+    {
+      "id": "K10-16b",
+      "name": "tts 文本超长 → 400",
+      "ok": true,
+      "detail": "400"
+    },
+    {
+      "id": "K10-16c",
+      "name": "tts rate 越界 → 400",
+      "ok": true,
+      "detail": "400"
+    },
+    {
+      "id": "K10-17-负数",
+      "name": "plan minutes=-5 → 400",
+      "ok": true,
+      "detail": "400 {\"error\": \"minutes 必须在 5–240 之间\"}"
+    },
+    {
+      "id": "K10-17-非数字",
+      "name": "plan minutes=abc → 400",
+      "ok": true,
+      "detail": "400 {\"error\": \"minutes 必须是 5–240 之间的整数\"}"
+    },
+    {
+      "id": "K10-17-过大",
+      "name": "plan minutes=999 → 400",
+      "ok": true,
+      "detail": "400 {\"error\": \"minutes 必须在 5–240 之间\"}"
+    },
+    {
+      "id": "K10-17-过小",
+      "name": "plan minutes=1 → 400",
+      "ok": true,
+      "detail": "400 {\"error\": \"minutes 必须在 5–240 之间\"}"
+    },
+    {
+      "id": "K10-18a",
+      "name": "mark_reviewed error_id='1 OR 1=1' → 400（不是 500/断连）",
+      "ok": true,
+      "detail": "400 {\"error\": \"error_id 必须是整数\"}"
+    },
+    {
+      "id": "K10-18b",
+      "name": "mark_reviewed error_id=0 → 400",
+      "ok": true,
+      "detail": "400"
+    },
+    {
+      "id": "K10-19a",
+      "name": "coach/advice question 非字符串 → 400",
+      "ok": true,
+      "detail": "400"
+    },
+    {
+      "id": "K10-19b",
+      "name": "coach/advice 问题超长 → 400",
+      "ok": true,
+      "detail": "400"
+    },
+    {
+      "id": "K10-20a",
+      "name": "未知 GET API → 404 JSON",
+      "ok": true,
+      "detail": "404"
+    },
+    {
+      "id": "K10-20b",
+      "name": "未知 POST API（带 CSRF）→ 404 JSON",
+      "ok": true,
+      "detail": "404"
+    },
+    {
+      "id": "K10-21",
+      "name": "全部非法输入之后：练习记录数不变、无垃圾数据",
+      "ok": true,
+      "detail": "total 7->7, eb 2->2"
+    },
+    {
+      "id": "K10-22",
+      "name": "内部异常 → 500 统一文案，不泄露堆栈/异常类名",
+      "ok": true,
+      "detail": "500 {\"error\": \"服务器内部错误，请稍后重试\"}"
+    },
+    {
+      "id": "K02-01",
+      "name": "500 异常后立即正常提交 → 200 且 <1 秒（连接已回滚关闭，不锁库）",
+      "ok": true,
+      "detail": "status=200 elapsed=0.001s total=8"
+    },
+    {
+      "id": "K10-23",
+      "name": "异常堆栈只写服务端日志，不出现在响应中",
+      "ok": true,
+      "detail": "log checked"
+    },
+    {
+      "id": "K05-01",
+      "name": "开始口语对话 → 200 / session_id / 开场白 / 本地模板 used_llm=False",
+      "ok": true,
+      "detail": "{\"session_id\": 1, \"scene\": \"Daily Life\", \"level\": 1, \"ai_question\": \"What did you do today?\", \"new_words\": [], \"used_llm\": false}"
+    },
+    {
+      "id": "K06-HTTP-01",
+      "name": "8 轮口语消息中纠错 5 例全部正确，正确句/听不懂不误纠",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "K05-02",
+      "name": "9 句 AI 提问（开场+8轮）前 8 句互不重复、全程无连续重复",
+      "ok": true,
+      "detail": "首8不重复=8/8 consecutive=0 total_distinct=8"
+    },
+    {
+      "id": "K05-03",
+      "name": "轮换回绕后仍不连续重复上一句",
+      "ok": true,
+      "detail": "prev='What did you do today?' now='Do you like coffee or tea?'"
+    },
+    {
+      "id": "P1-08",
+      "name": "薄弱点标签干净（来自纠错说明映射，不是乱码片段）",
+      "ok": true,
+      "detail": "points=['be 动词', '主谓一致', '介词', '可数/不可数', '时态']"
+    },
+    {
+      "id": "F-01",
+      "name": "结束对话生成报告 → 200：total_turns/correction_count/suggestion",
+      "ok": true,
+      "detail": "{'total_turns': 10, 'correction_count': 5, 'not_understood_count': 1, 'suggestion': '本次「日常生活」场景共练习 5 处需要改进的地方。；重点复习：She is drinking milk every morning.；有 1 次没听懂，建议下次把语速放慢，多听几遍。；新词：coffee, music, tired, usually, weekends, favorite；当前难度 Level 1，坚持每天练习即可逐步提升。'}"
+    },
+    {
+      "id": "F-02",
+      "name": "会话已标记结束 ended=1 并保存建议",
+      "ok": true,
+      "detail": "[{'id': 1, 'date': '2026-12-25T22:21:13', 'scene': 'Daily Life', 'level': 1, 'ended': 1, 'suggestion': '本次「日常生活」场景共练习 5 处需要改进的地方。；重点复习：She is drinking milk every morning.；有 1 次没听懂，建议下次把语速放慢，多听几遍。；新词：coffee, music, tired, usually, weekends, favorite；当前难度 Level 1，坚持每天练习即可逐步提升。'}]"
+    },
+    {
+      "id": "G-01",
+      "name": "/api/coach/summary → 200 JSON",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "id": "G-02",
+      "name": "/api/coach/abilities → 200 JSON",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "id": "G-03",
+      "name": "/api/coach/review → 200 JSON",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "id": "G-04",
+      "name": "/api/coach/weekly → 200 JSON",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "id": "G-05",
+      "name": "默认计划 20 分钟且各任务分钟之和 == total_minutes",
+      "ok": true,
+      "detail": "total=20 sum=20"
+    },
+    {
+      "id": "K10-24",
+      "name": "plan?minutes=30 → 200 且 total_minutes == 30",
+      "ok": true,
+      "detail": "total=30"
+    },
+    {
+      "id": "K09-01",
+      "name": "导出报告为纯文字 Markdown（无原始 JSON/花括号），结构完整",
+      "ok": true,
+      "detail": "len=747 no_json=True has_parts=True"
+    },
+    {
+      "id": "K09-02",
+      "name": "导出报告含「本周报告」文字行与环比（完成题目/正确率/口语次数）",
+      "ok": true,
+      "detail": "## 三、本周报告\n- 完成题目：8 题\n- 造句正确率：75.0%\n- 口语训练：1 次（10 轮）\n- 估算练习时长：13 分钟（按造句每题约 1 分钟、口语每轮约 0.5 分钟估算）\n周环比：完成题目 新增｜正确率 新增｜口语次数 新增｜估算时长 新增\n高频错误：be 动词（1 次）、主谓一致（1 次）\n\n## 四、待复习\n- [错题] 她每天早上喝牛奶。（答错 1 次）\n- [错题] 我昨天去上学了。（答错 1 次）\n- [语法] be 动词（出现 1 次语法错误）\n- [语法] 主谓一致（出现 1 次语法"
+    },
+    {
+      "id": "G-06",
+      "name": "AI 顾问提问 → 200 且给文字回答",
+      "ok": true,
+      "detail": "根据你的真实训练记录：\n· 造句训练共 8 次，正确率 75.0%。\n· 口语对话 1 次（10 轮），纠正 5 次。"
+    },
+    {
+      "id": "K02-02",
+      "name": "6 线程×5 并发提交全部 200，记录数准确，无锁超时",
+      "ok": true,
+      "detail": "ok=30/30 耗时=0.03s bad=[]"
+    },
+    {
+      "id": "K02-03",
+      "name": "服务端空闲时 lsof 无残留 study.db 打开句柄",
+      "ok": true,
+      "detail": "handles=0"
+    },
+    {
+      "id": "K01-17",
+      "name": "GET /api/auth/logout → 405（退出必须 POST + CSRF）",
+      "ok": true,
+      "detail": "405 {\"error\": \"请使用 POST 方式退出登录\"}"
+    },
+    {
+      "id": "K01-18",
+      "name": "无 CSRF 的 POST logout → 403，会话仍有效",
+      "ok": true,
+      "detail": "403 {\"error\": \"安全校验失败（CSRF 令牌无效或已过期），请刷新页面后重试\"}"
+    },
+    {
+      "id": "K01-19",
+      "name": "带 CSRF 退出 → 200 + 清除 Cookie（Max-Age=0）",
+      "ok": true,
+      "detail": "200 set-cookie='session=; HttpOnly; Path=/; Max-Age=0; SameSite=Lax'"
+    },
+    {
+      "id": "K01-20",
+      "name": "退出后旧 Cookie 访问 /app → 302 登录页并提示过期",
+      "ok": true,
+      "detail": "302 loc='/login?next=%2Fapp&expired=1'"
+    },
+    {
+      "id": "K01-21",
+      "name": "退出后旧 Cookie 取 token → 401",
+      "ok": true,
+      "detail": "401"
+    },
+    {
+      "id": "K01-22",
+      "name": "退出后 /api/auth/status → authenticated=False",
+      "ok": true,
+      "detail": "{'authenticated': False, 'username': None, 'configured': True}"
+    },
+    {
+      "id": "K01-23",
+      "name": "退出后重新登录 → 200 且拿到新会话与新 token",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "id": "K01-24",
+      "name": "重新登录后提交造句 → 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "id": "K01-25",
+      "name": "服务重启后 /api/health → 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "id": "K01-26",
+      "name": "重启后旧 Cookie 访问 /app → 302 /login?next=%2Fapp&expired=1",
+      "ok": true,
+      "detail": "302 loc='/login?next=%2Fapp&expired=1'"
+    },
+    {
+      "id": "K01-27",
+      "name": "重启后旧 Cookie 调私人 API → 401 JSON",
+      "ok": true,
+      "detail": "401 {\"error\": \"unauthorized\", \"message\": \"未登录或登录已过期，请重新登录\", \"redirect\": \"/login\"}"
+    },
+    {
+      "id": "K01-28",
+      "name": "重启后旧 Cookie 取 token → 401",
+      "ok": true,
+      "detail": "401"
+    },
+    {
+      "id": "K01-29",
+      "name": "重启后 /api/auth/status → authenticated=False",
+      "ok": true,
+      "detail": "{'authenticated': False, 'username': None, 'configured': True}"
+    },
+    {
+      "id": "K01-30",
+      "name": "重启后重新登录 → /app 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "id": "K01-31",
+      "name": "重启后重新登录 → 提交造句 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "id": "K01-32",
+      "name": "登录限流：同一用户名连续失败 5 次后第 6 次被拒绝并提示稍后再试",
+      "ok": true,
+      "detail": "(401, '尝试次数过多，请 5 分钟后再试')"
+    },
+    {
+      "id": "K02-04",
+      "name": "全部测试结束时服务端 lsof 无残留 study.db 打开句柄",
+      "ok": true,
+      "detail": "handles=0"
+    },
+    {
+      "id": "J-01",
+      "name": "临时库 integrity_check=ok，practice_records 计数与服务端统计一致",
+      "ok": true,
+      "detail": "integrity=ok counts={'practice_records': 40, 'error_bank': 2, 'dialogue_sessions': 1, 'dialogue_turns': 10, 'weak_points': 5} expected=40"
+    },
+    {
+      "id": "J-02",
+      "name": "临时库：error_bank=2 且 review_count 最大为 2（复习记录保留）",
+      "ok": true,
+      "detail": "error_bank=2 max_review=2"
+    },
+    {
+      "id": "J-03",
+      "name": "临时库：口语 1 次会话 / 10 轮对话 / 薄弱点 >=4 类",
+      "ok": true,
+      "detail": "{'practice_records': 40, 'error_bank': 2, 'dialogue_sessions': 1, 'dialogue_turns': 10, 'weak_points': 5}"
+    }
+  ]
+}

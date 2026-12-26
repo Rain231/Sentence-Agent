@@ -1,0 +1,112 @@
+:root {
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --primary: #4f46e5;
+  --primary-soft: #eef2ff;
+  --border: #e5e7eb;
+  --good: #059669;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+/* 顶栏 */
+.topbar {
+  background: var(--card);
+  padding: 14px 28px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.brand { font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.nav { display: flex; gap: 18px; margin-left: auto; }
+.nav a { color: var(--muted); text-decoration: none; font-size: 14px; }
+.nav a:hover, .nav a.active { color: var(--primary); font-weight: 600; }
+.login-btn {
+  background: var(--primary);
+  color: #fff !important;
+  padding: 7px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+/* 内容容器 */
+.container { max-width: 960px; margin: 0 auto; padding: 32px 20px 60px; }
+
+/* Hero */
+.hero {
+  text-align: center;
+  padding: 40px 20px 24px;
+}
+.hero h1 { font-size: 34px; margin: 0 0 12px; }
+.hero .tagline { font-size: 17px; color: var(--muted); margin: 0 0 24px; }
+.hero .cta { display: flex; gap: 12px; justify-content: center; }
+
+.btn {
+  display: inline-block;
+  padding: 11px 24px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 15px;
+  border: 1px solid var(--border);
+}
+.btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+.btn.ghost { background: #fff; color: var(--primary); }
+
+/* 卡片 */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  margin-top: 24px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.card h2 { margin: 0 0 14px; font-size: 20px; }
+
+/* 特性网格 */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.feature { padding: 18px; border: 1px solid var(--border); border-radius: 12px; }
+.feature .icon { font-size: 26px; }
+.feature h3 { margin: 10px 0 6px; font-size: 16px; }
+.feature p { margin: 0; font-size: 13px; color: var(--muted); }
+
+/* 成长数据 */
+.stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+.stat { text-align: center; padding: 16px; background: var(--primary-soft); border-radius: 12px; }
+.stat .num { font-size: 28px; font-weight: 700; color: var(--primary); }
+.stat .lbl { font-size: 13px; color: var(--muted); }
+
+/* 方法步骤 */
+.steps { counter-reset: step; }
+.step { display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.step:last-child { border-bottom: none; }
+.step .no {
+  counter-increment: step;
+  min-width: 32px; height: 32px;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+}
+.step .no::before { content: counter(step); }
+.step h3 { margin: 0 0 4px; font-size: 16px; }
+.step p { margin: 0; font-size: 14px; color: var(--muted); }
+
+.foot { text-align: center; color: var(--muted); font-size: 13px; padding: 30px 20px; }

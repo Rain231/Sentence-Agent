@@ -1,0 +1,153 @@
+{
+  "meta": {
+    "category": "Phrases",
+    "source_document": "口语.docx",
+    "total": 16
+  },
+  "items": [
+    {
+      "id": "P001",
+      "english": "want sth. / want to do sth.",
+      "chinese": "想要某物 / 想要做某事",
+      "chapter": "语法结构",
+      "grammar_note": "want 是及物动词，后接 to do 不定式",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "P002",
+      "english": "like to do",
+      "chinese": "喜欢做某事",
+      "chapter": "语法结构",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "P003",
+      "english": "take a shower",
+      "chinese": "冲澡",
+      "chapter": "单词",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "P004",
+      "english": "quarter to",
+      "chinese": "差一刻（整点前 15 分钟）",
+      "chapter": "其他",
+      "grammar_note": "原文译作“差一课”，疑为“差一刻”笔误",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "P005",
+      "english": "first of all",
+      "chinese": "首先",
+      "chapter": "办理酒店入住",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "P006",
+      "english": "good job",
+      "chinese": "干得好",
+      "chapter": "办理酒店入住",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "P007",
+      "english": "let sb. do sth.",
+      "chinese": "让某人做某事",
+      "chapter": "语法结构",
+      "grammar_note": "let 是使役动词，后接动词原形",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "P008",
+      "english": "to be honest",
+      "chinese": "老实说",
+      "chapter": "其他",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "P009",
+      "english": "to be fair",
+      "chinese": "公平地说",
+      "chapter": "其他",
+      "grammar_note": "原文译作“老实说”，实际应为“公平地说”",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "P010",
+      "english": "a little",
+      "chinese": "有一点（修饰不可数名词）",
+      "chapter": "语法结构",
+      "grammar_note": "表示肯定，有一些",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "P011",
+      "english": "a few",
+      "chinese": "有几个（修饰可数名词）",
+      "chapter": "语法结构",
+      "grammar_note": "表示肯定，有一些",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "P012",
+      "english": "little",
+      "chinese": "几乎没有（修饰不可数名词）",
+      "chapter": "语法结构",
+      "grammar_note": "不带 a，表示否定，很少",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "P013",
+      "english": "few",
+      "chinese": "几乎没有（修饰可数名词）",
+      "chapter": "语法结构",
+      "grammar_note": "不带 a，表示否定，很少",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "P014",
+      "english": "a gram of",
+      "chinese": "一克……",
+      "chapter": "单词",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "P015",
+      "english": "a sheet of",
+      "chinese": "一张……",
+      "chapter": "单词",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    },
+    {
+      "id": "P016",
+      "english": "a pair of",
+      "chinese": "一双 / 一副……",
+      "chapter": "单词",
+      "grammar_note": "",
+      "source": "口语.docx",
+      "mastery": "未评估"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "time": "2026-12-25T21:21:08",
+  "temp_db": "/var/folders/gl/sy344m196890ygpbblg4kk3r0000gn/T/ea_v101_test_jc5wdxuf/fault_only/Sentence_Agent/study.db",
+  "passed": 7,
+  "total": 7,
+  "cases": [
+    {
+      "id": "F1",
+      "name": "异常写入(mode=None)抛错后立即正常写入成功",
+      "ok": true,
+      "detail": "raised=True(IntegrityError, 0.001s), normal_ok=True (0.001s) "
+    },
+    {
+      "id": "F2",
+      "name": "25 轮异常+正常交替写入全部成功",
+      "ok": true,
+      "detail": "ok=25/25, 新增记录=25, 总耗时=0.029s "
+    },
+    {
+      "id": "F3",
+      "name": "with connection(): 写入后抛异常自动回滚",
+      "ok": true,
+      "detail": "propagated=True, 记录数 26->26"
+    },
+    {
+      "id": "F4",
+      "name": "同一事务两条 INSERT 第二条失败 → 第一条一起回滚",
+      "ok": true,
+      "detail": "failed=True, practice 26->26, error_bank 0->0"
+    },
+    {
+      "id": "F5",
+      "name": "并发写入 8 线程×10 条 + 并发异常注入",
+      "ok": true,
+      "detail": "ok=80, locked=0, 新增=80, 耗时=0.033s, errors=[]"
+    },
+    {
+      "id": "F6",
+      "name": "无残留 study.db 打开句柄",
+      "ok": true,
+      "detail": "lsof 句柄数=0; 残留 WAL 文件=[]"
+    },
+    {
+      "id": "F7",
+      "name": "PRAGMA integrity_check = ok",
+      "ok": true,
+      "detail": "integrity=ok, practice_records=106, error_bank=0, base=0"
+    }
+  ]
+}

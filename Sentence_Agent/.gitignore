@@ -1,0 +1,12 @@
+# 敏感文件 - 禁止提交到版本库
+.env
+study.db
+backups/
+api_usage.json
+audio/
+*.db
+*.sqlite
+
+# Python
+__pycache__/
+*.pyc

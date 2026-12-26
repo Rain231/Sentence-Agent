@@ -1,0 +1,278 @@
+{
+  "suite": "listening_v11_e2e",
+  "time": "2026-12-25 22:24:00",
+  "passed": 37,
+  "total": 37,
+  "cases": [
+    {
+      "id": "E2E-01",
+      "name": "未登录访问 /listening → 302 登录页（带 next），听力 API → 401",
+      "ok": true,
+      "detail": "{'page': 302, 'loc': '/login?next=%2Flistening', 'api': 401}"
+    },
+    {
+      "id": "E2E-02",
+      "name": "全部听力私人 API 未登录均 401（含音频/历史/错题/提交/复习）",
+      "ok": true,
+      "detail": "[('/api/listening/audio?qid=L001&rate=normal', 401, '未登录或登录已过期，请重新登录'), ('/api/listening/history', 401, '未登录或登录已过期，请重新登录'), ('/api/listening/mistakes', 401, '未登录或登录已过期，请重新登录'), ('/api/listening/submit', 401, '未登录或登录已过期，请重新登录'), ('/api/listening/review', 401, '未登录或登录已过期，请重新登录')]"
+    },
+    {
+      "id": "E2E-03",
+      "name": "登录成功并拿到 session + csrf",
+      "ok": true,
+      "detail": "(200, True, True)"
+    },
+    {
+      "id": "E2E-04",
+      "name": "登录后 /listening 返回 200 HTML，无内联脚本/内联事件（CSP 合规）",
+      "ok": true,
+      "detail": "{'status': 200, 'no_inline_script': True, 'no_inline_handler': True}"
+    },
+    {
+      "id": "E2E-05",
+      "name": "登录后 /api/auth/status authenticated=true",
+      "ok": true,
+      "detail": "{'authenticated': True, 'username': 'admin', 'configured': True}"
+    },
+    {
+      "id": "E2E-06",
+      "name": "静态资源 listening.js / listening.css 200 且类型正确",
+      "ok": true,
+      "detail": "{'js': 200, 'css': 200}"
+    },
+    {
+      "id": "E2E-07",
+      "name": "造句/口语/教练三个页面导航均新增「听力训练」入口且保留退出登录",
+      "ok": true,
+      "detail": "[True, True, True]"
+    },
+    {
+      "id": "E2E-08",
+      "name": "默认组卷：5 句综合题，不返回原文/翻译/训练点",
+      "ok": true,
+      "detail": "{'status': 200, 'count': 5, 'keys': [['difficulty', 'focus', 'focus_zh', 'has_normal', 'has_slow', 'id']]}"
+    },
+    {
+      "id": "E2E-09",
+      "name": "分方向组卷：弱读/连读/重音各 5 句且方向正确；count=3 生效",
+      "ok": true,
+      "detail": "{'weak_form': {'status': 200, 'count': 5, 'focuses': ['weak_form']}, 'linking': {'status': 200, 'count': 5, 'focuses': ['linking']}, 'stress': {'status': 200, 'count': 5, 'focuses': ['stress']}}"
+    },
+    {
+      "id": "E2E-10",
+      "name": "组卷非法参数：全部 400 且中文错误提示",
+      "ok": true,
+      "detail": "[('focus=bogus', 400, 'focus 参数不合法（可选：all / weak_form / linking / stress / review）', True), ('focus=all&count=0', 400, 'count 必须是 1 到 10 之间的整数', True), ('focus=all&count=11', 400, 'count 必须是 1 到 10 之间的整数', True), ('focus=all&count=-1', 400, 'count 必须是 1 到 10 之间的整数', True), ('focus=all&count=abc', 400, 'count 必须是 1 到 10 之间的整数', True), ('focus=all&count=1.5', 400, 'count 必须是 1 到 10 之间的整数', True)]"
+    },
+    {
+      "id": "E2E-11",
+      "name": "错题复习（暂无错题）：回退 5 句新题并明确提示",
+      "ok": true,
+      "detail": "{'message': '暂无待复习的听力错题，已为你安排新题。'}"
+    },
+    {
+      "id": "E2E-12",
+      "name": "常速音频 L001：200 audio/wav，RIFF 头，安全响应头齐全",
+      "ok": true,
+      "detail": "{'status': 200, 'size': 65878, 'ctype': 'audio/wav'}"
+    },
+    {
+      "id": "E2E-13",
+      "name": "慢速音频 120 可播放且比常速长；缓存 2 个文件，重复请求命中缓存",
+      "ok": true,
+      "detail": "{'sizes': [65878, 84570], 'cache': ['listen_14b7c9fc12145a68_120.wav', 'listen_824d806c351447b6_170.wav']}"
+    },
+    {
+      "id": "E2E-14",
+      "name": "音频参数校验：未知题 404 / 非法 rate 400 / 缺 qid 400 / 路径穿越 404，均中文提示且无垃圾文件",
+      "ok": true,
+      "detail": "{'results': [('qid=ZZZ&rate=normal', 404, 404, '听力题目不存在', True), ('qid=L001&rate=fast', 400, 400, 'rate 参数不合法（可选：normal / slow）', True), ('qid=L001', 200, 200, '', True), ('rate=normal', 400, 400, '缺少 qid 参数（听力题目编号）', True), ('qid=..%2F..%2Fetc%2Fpasswd&rate=normal', 404, 404, '听力题目不存在', True)], 'files': ['listen_14b7c9fc12145a68_120.wav', 'listen_824d806c351447b6_170.wav'], 'tmp': []}"
+    },
+    {
+      "id": "E2E-15",
+      "name": "全对提交 L001：100 分、is_perfect、五类标签文案精确、不加入错题",
+      "ok": true,
+      "detail": "{'status': 200, 'score': 100, 'counts': {'ok': 7, 'missing': 0, 'wrong': 0, 'spelling': 0, 'extra': 0}, 'labels': {'ok': '正确', 'spelling': '拼写错误（规则判断）', 'wrong': '疑似听错（启发式判断）', 'missing': '漏写', 'extra': '多写'}, 'review': False}"
+    },
+    {
+      "id": "E2E-16",
+      "name": "漏写 to 提交：86 分、missing=1、标签「漏写」、自动加入复习队列",
+      "ok": true,
+      "detail": "{'score': 86, 'counts': {'ok': 6, 'missing': 1, 'wrong': 0, 'spelling': 0, 'extra': 0}, 'missing_item': [('missing', 'to', None, '漏写')]}"
+    },
+    {
+      "id": "E2E-17",
+      "name": "疑似听错（启发式判断）：can→ken 归入 wrong，83 分，不冒充分数识别",
+      "ok": true,
+      "detail": "{'counts': {'ok': 5, 'missing': 0, 'wrong': 1, 'spelling': 0, 'extra': 0}, 'score': 83, 'wrong': [{'type': 'wrong', 'ref': 'can', 'hyp': 'ken', 'ref_index': 1, 'hyp_index': 1, 'label': '疑似听错（启发式判断）', 'note': '疑似听错（启发式判断）：与原文单词不同（依据文本比对，不是语音识别）'}]}"
+    },
+    {
+      "id": "E2E-18",
+      "name": "拼写错误（规则判断）：six→sixx 归入 spelling，86 分",
+      "ok": true,
+      "detail": "{'counts': {'ok': 6, 'missing': 0, 'wrong': 0, 'spelling': 1, 'extra': 0}, 'spelling': [{'type': 'spelling', 'ref': 'six', 'hyp': 'sixx', 'ref_index': 6, 'hyp_index': 6, 'label': '拼写错误（规则判断）', 'note': '拼写错误（规则判断）：只差一个字母且首字母相同'}]}"
+    },
+    {
+      "id": "E2E-19",
+      "name": "多写 now：extra=1、88 分（7/8，多写扣分）、标签「多写」",
+      "ok": true,
+      "detail": "{'counts': {'ok': 7, 'missing': 0, 'wrong': 0, 'spelling': 0, 'extra': 1}, 'score': 88, 'extra': [{'type': 'extra', 'ref': None, 'hyp': 'now', 'ref_index': None, 'hyp_index': 7, 'label': '多写', 'note': '多写：原文里没有这个词'}]}"
+    },
+    {
+      "id": "E2E-20",
+      "name": "提交非法字段/非法输入全部明确中文错误（400/404），数据库无新增记录",
+      "ok": true,
+      "detail": "{'results': [('empty', 400, 400, '请先输入你听到的内容', True), ('spaces', 400, 400, '请先输入你听到的内容', True), ('chinese', 400, 400, '答案里没有可识别的英文单词，请用英文听写', True), ('too_long', 400, 400, '字段 answer 过长（最多 1000 个字符）', True), ('missing_qid', 400, 400, '字段 question_id 不能为空', True), ('unknown_qid', 404, 404, '听力题目不存在', True), ('bad_rate', 400, 400, 'rate 参数不合法（可选：normal / slow / mixed）', True), ('plays_neg', 400, 400, 'plays 不能小于 0', True), ('plays_high', 400, 400, 'plays 不能大于 999', True), ('plays_str', 400, 400, 'plays 必须是整数', True), ('plays_bool', 400, 400, 'plays 必须是整数', True), ('non_dict', 400, 400, '请求体必须是 JSON 对象', True)], 'before': 5, 'after': 5}"
+    },
+    {
+      "id": "E2E-21",
+      "name": "CSRF 拦截：无令牌 / 伪造令牌提交听力答案均 403，不写库",
+      "ok": true,
+      "detail": "{'no_token': 403, 'forged': 403, 'records': 5}"
+    },
+    {
+      "id": "E2E-22",
+      "name": "同题再答错累加复习次数；答对后自动移出待复习；错题表仍只 1 行",
+      "ok": true,
+      "detail": "{'mid': 1, 'pending': ['L005', 'L003', 'L002'], 'counts': {'practice_records': 0, 'error_bank': 0, 'dialogue_sessions': 0, 'dialogue_turns': 0, 'weak_points': 0, 'listening_records': 7, 'listening_mistakes': 4}}"
+    },
+    {
+      "id": "E2E-23",
+      "name": "标记已掌握：L002 移出待复习；非法 mistake_id 400/404；无 CSRF 403",
+      "ok": true,
+      "detail": "{'mark': 200, 'pending': ['L005', 'L003'], 'bad': [({'mistake_id': 0}, 400, 400, 'mistake_id 不能小于 1'), ({'mistake_id': 'abc'}, 400, 400, 'mistake_id 必须是整数'), ({'mistake_id': 999999}, 404, 404, '错题记录不存在'), ({}, 400, 400, 'mistake_id 必须是整数')], 'nocsrf': 403}"
+    },
+    {
+      "id": "E2E-24",
+      "name": "错题复习接口校验：非法 body 400/404 中文提示，无 CSRF 403",
+      "ok": true,
+      "detail": "{'bad': [({'mistake_id': 0}, 400, 400, 'mistake_id 不能小于 1'), ({'mistake_id': 'abc'}, 400, 400, 'mistake_id 必须是整数'), ({'mistake_id': 999999}, 404, 404, '错题记录不存在'), ({}, 400, 400, 'mistake_id 必须是整数')], 'nocsrf': 403}"
+    },
+    {
+      "id": "E2E-25",
+      "name": "历史记录：倒序、条数与统计（total/avg_score/perfect_count）与数据库一致",
+      "ok": true,
+      "detail": "{'stats': {'total': 7, 'avg_score': 89.9, 'perfect_count': 2, 'perfect_rate': 28.6}, 'db': {'c': 7, 'avg': 89.9, 'p': 2}, 'first': {'id': 7, 'date': '2026-12-25T22:23:48', 'question_id': 'L001', 'focus': 'weak_form', 'ref_text': 'I want to go to the store.', 'user_text': 'I want to go to the store.', 'score': 100, 'is_perfect': 1, 'missing_count': 0, 'wrong_count': 0, 'spelling_count': 0, 'extra_count': 0, 'rate': 'normal', 'plays': 1}}"
+    },
+    {
+      "id": "E2E-26",
+      "name": "错题本：只列待复习、JSON 字段已解析，错因含五类精确标签",
+      "ok": true,
+      "detail": "{'items': [('L005', ['extra'], 1), ('L003', ['spelling'], 1)]}"
+    },
+    {
+      "id": "E2E-27",
+      "name": "历史/错题 limit 非法 → 400 中文提示",
+      "ok": true,
+      "detail": "[('/api/listening/history?limit=0', 400, 'limit 必须是 1 到 100 之间的整数', True), ('/api/listening/history?limit=101', 400, 'limit 必须是 1 到 100 之间的整数', True), ('/api/listening/history?limit=abc', 400, 'limit 必须是 1 到 100 之间的整数', True), ('/api/listening/mistakes?limit=0', 400, 'limit 必须是 1 到 200 之间的整数', True), ('/api/listening/mistakes?limit=201', 400, 'limit 必须是 1 到 200 之间的整数', True), ('/api/listening/mistakes?limit=x', 400, 'limit 必须是 1 到 200 之间的整数', True)]"
+    },
+    {
+      "id": "E2E-28",
+      "name": "Coach 听力能力：读取真实 listening_records（样本 7、平均分、全对次数）",
+      "ok": true,
+      "detail": "{'sample_count': 7, 'accuracy': 89.9, 'perfect_count': 2, 'perfect_rate': 28.6, 'mistake_counts': {'missing': 2, 'wrong': 1, 'spelling': 1, 'extra': 1}, 'note': '已完成 7 次听写，平均得分 89.9 分（满分 100），全对 2 次。', 'sample_insufficient': False}"
+    },
+    {
+      "id": "E2E-29",
+      "name": "Coach 复习队列接入听力错题：包含 L003/L005 原文与精确错因标签",
+      "ok": true,
+      "detail": "{'count': 2, 'reasons': '听写答错：多写 | 听写答错：拼写错误（规则判断）', 'contents': ['Do you want a cup of tea?', 'I have to get up at six.']}"
+    },
+    {
+      "id": "E2E-30",
+      "name": "Coach summary/weekly/export 正常 200，导出报告包含听力评估（真实数据）",
+      "ok": true,
+      "detail": "{'summary': 200, 'weekly': 200, 'export': 200}"
+    },
+    {
+      "id": "E2E-31",
+      "name": "并发 6 次提交全部 200 且无锁死；并发 4 次合成同一音频只生成 1 个缓存文件",
+      "ok": true,
+      "detail": "{'conc_records': [7, 13], 'statuses': [200, 200, 200, 200], 'new_audio_files': ['listen_75dcc90bda9ad640_170.wav'], 'tmp': [], 'integrity': 'ok'}"
+    },
+    {
+      "id": "E2E-32",
+      "name": "数据库故障注入：约束错误/事务中途异常均回滚+连接关闭，随后可立即写入且无残留",
+      "ok": true,
+      "detail": "{'before': 13, 'err1': 'IntegrityError', 'mid1': 13, 'err2': 'TypeError', 'mid2': 13, 'orphan': 0, 'orphan_m': 0, 'lock_err': 'none', 'rid': 14, 'after': 14, 'integrity': 'ok'}"
+    },
+    {
+      "id": "E2E-33",
+      "name": "故障注入后通过 API 继续正常写入（L006 全对 100 分）",
+      "ok": true,
+      "detail": "{'status': 200, 'score': 100}"
+    },
+    {
+      "id": "E2E-34",
+      "name": "服务重启后重新登录：听力历史统计与记录持久化，/listening 仍可访问",
+      "ok": true,
+      "detail": "{'stats': {'total': 15, 'avg_score': 95.3, 'perfect_count': 10, 'perfect_rate': 66.7}, 'db': {'practice_records': 0, 'error_bank': 0, 'dialogue_sessions': 0, 'dialogue_turns': 0, 'weak_points': 0, 'listening_records': 15, 'listening_mistakes': 4}}"
+    },
+    {
+      "id": "E2E-35",
+      "name": "退出登录后 /listening → 302、API → 401；重新登录后组卷恢复 200",
+      "ok": true,
+      "detail": "{'logout': 200, 'page': 302, 'api': 401, 'relogin_quiz': 200}"
+    },
+    {
+      "id": "E2E-36",
+      "name": "临时库最终：听力记录 15 条 / 错题表 4 行 / integrity ok，旧表保持 0 条",
+      "ok": true,
+      "detail": "{'counts': {'practice_records': 0, 'error_bank': 0, 'dialogue_sessions': 0, 'dialogue_turns': 0, 'weak_points': 0, 'listening_records': 15, 'listening_mistakes': 4}, 'integrity': 'ok'}"
+    },
+    {
+      "id": "E2E-37",
+      "name": "真实数据隔离：测试前后真实 study.db 与 6 个知识库 JSON 哈希完全一致，audio 文件未变",
+      "ok": true,
+      "detail": "{'db_same': True, 'kb_same': True, 'audio_same': True, 'kb_files': ['dialogues.json', 'difficult.json', 'grammar.json', 'listening.json', 'phrases.json', 'sentences.json', 'vocabulary.json']}"
+    }
+  ],
+  "real_before": {
+    "db_sha": "a900a8f8b9e76d5c8c0e95f86265a9c02bc05579e4445fd0eebcfa20128a8850",
+    "kb": {
+      "dialogues.json": "cdb061f20580d7e19faac251c8e67500e194745bf2dbf492997b2a054e3c8df5",
+      "difficult.json": "0c56302133ff48769da2a154559d88c26c70f27eece0b98f8cc719ed3d0e580b",
+      "grammar.json": "47a11c21960affb3c8b1d9ba16dbf27f6f7047ac41ab94a0411e0e88aa211d02",
+      "listening.json": "5629a20178c5a36af46d753f572fcffcb01cb76b27e9289315a3450f5a31e990",
+      "phrases.json": "daeacd84c4f636ae89a023667e4cf9a5c6e3859e43f06b8b52745e745bf78e01",
+      "sentences.json": "6e7561c161ba5aa392de0125526956bb72bd9f076aaa1790928e40fc51848e83",
+      "vocabulary.json": "d7a6d8bebf22dff87653431623e6431ffabf991bdc75685c45a7dd67572cfe07"
+    },
+    "audio": [
+      "tts_29b22b2699.aiff",
+      "tts_29b22b2699.wav",
+      "tts_ad0c70e13a.aiff",
+      "tts_ad0c70e13a.wav",
+      "tts_e65d60dfa4.aiff",
+      "tts_e65d60dfa4.wav",
+      "tts_f3a0c5a240.aiff",
+      "tts_f3a0c5a240.wav",
+      "tts_f9a75862be.aiff",
+      "tts_f9a75862be.wav"
+    ]
+  },
+  "real_after": {
+    "db_sha": "a900a8f8b9e76d5c8c0e95f86265a9c02bc05579e4445fd0eebcfa20128a8850",
+    "kb": {
+      "dialogues.json": "cdb061f20580d7e19faac251c8e67500e194745bf2dbf492997b2a054e3c8df5",
+      "difficult.json": "0c56302133ff48769da2a154559d88c26c70f27eece0b98f8cc719ed3d0e580b",
+      "grammar.json": "47a11c21960affb3c8b1d9ba16dbf27f6f7047ac41ab94a0411e0e88aa211d02",
+      "listening.json": "5629a20178c5a36af46d753f572fcffcb01cb76b27e9289315a3450f5a31e990",
+      "phrases.json": "daeacd84c4f636ae89a023667e4cf9a5c6e3859e43f06b8b52745e745bf78e01",
+      "sentences.json": "6e7561c161ba5aa392de0125526956bb72bd9f076aaa1790928e40fc51848e83",
+      "vocabulary.json": "d7a6d8bebf22dff87653431623e6431ffabf991bdc75685c45a7dd67572cfe07"
+    },
+    "audio": [
+      "tts_29b22b2699.aiff",
+      "tts_29b22b2699.wav",
+      "tts_ad0c70e13a.aiff",
+      "tts_ad0c70e13a.wav",
+      "tts_e65d60dfa4.aiff",
+      "tts_e65d60dfa4.wav",
+      "tts_f3a0c5a240.aiff",
+      "tts_f3a0c5a240.wav",
+      "tts_f9a75862be.aiff",
+      "tts_f9a75862be.wav"
+    ]
+  }
+}

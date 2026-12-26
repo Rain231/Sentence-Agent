@@ -1,0 +1,32 @@
+[PASS] LU-01 五类标签文案精确（不含'语音识别'字样）
+[PASS] LU-02 大小写/句号忽略，全对 100 分
+[PASS] LU-03 漏写 to：missing=1，得分 86（6/7）
+[PASS] LU-04 sheep/ship 元音不同 → 疑似听错（启发式判断）
+[PASS] LU-05 milk/mikl 字母重排 → 拼写错误（规则判断）
+[PASS] LU-06 多写 ok：extra=1，得分 86（6/7，多写扣分）
+[PASS] LU-07 缩写等价：didn't = did not = didnt、I'll = I will，均全对
+[PASS] LU-08 数字等价：eight thirty = 8:30、six = 6
+[PASS] LU-09 空答案/纯中文答案被明确拒绝（ValueError 中文提示）
+[PASS] LU-10 混合答案自洽：词数守恒 / 得分公式 / is_perfect
+[PASS] LU-11 比对结果 items 每项带中文 label，类型均在五类内
+[PASS] LU-12 题库首期 30 句：弱读/连读/重音各 10 句，字段完整且不重复
+[PASS] LU-13 组卷：默认 5 句且不返回原文/翻译/训练点
+[PASS] LU-14 分方向组卷：weak_form / linking / stress 各 5 句且方向正确
+[PASS] LU-15 非法 focus / count 被拒绝且为中文错误提示
+[PASS] LU-16 错题复习无错题时：回退新题 5 句并明确提示
+[PASS] LU-17 听力音频生成 wav：常速 170 与慢速 120，存放在 audio/listening/ 内容寻址命名
+[PASS] LU-18 音频缓存命中：同文本同语速复用同一文件与内容（不重复生成）
+[PASS] LU-19 K-14 cleanup_audio 不误删 audio/listening/ 下的听力缓存
+[PASS] LU-20 cleanup_listening_cache 跳过活动文件，同时正常清理过期缓存
+[PASS] LU-21 cleanup_listening_cache 解除活动后 TTL=0 正常清理，且无 tmp 残留
+[PASS] LU-22 cleanup_listening_cache 总量上限：超限时按最旧优先删除
+[PASS] LU-23 cleanup_listening_cache 不递归子目录、不删非 listen_ 文件
+[PASS] LU-24 新增两张听力表 listening_records / listening_mistakes 已创建（旧表保留）
+[PASS] LU-25 同题重复答错：成绩新增 2 条，错题表仅 1 行且 review_count 递增
+[PASS] LU-26 同题答对后：错题自动移出待复习（mastered=1）
+[PASS] LU-27 错题写入异常：整笔事务回滚（无 L002 残留），异常后仍可继续正常写入
+[PASS] LU-28 Coach 听力评估读取真实 listening_records：样本数/平均分与库一致
+[PASS] LU-29 Coach 听力评估空库：如实返回样本不足 + 原文案（不虚构数据）
+[PASS] LU-30 Coach 复习队列：无待复习听力错题时不出现听力条目
+
+单元测试结果：30/30 通过
