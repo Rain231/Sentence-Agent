@@ -12,6 +12,8 @@
 
   let currentQuestion = null; // 当前题目数据
   let answered = false;       // 当前题是否已作答
+  let reviewQueue = [];       // 统一复习队列
+  let reviewIndex = 0;        // 当前复习到第几题
 
   // ---------- 工具 ----------
   function $(sel) { return document.querySelector(sel); }
@@ -53,9 +55,28 @@
   function onTabChange(key) {
     if (key === 'stats') { loadStats(); return; }
     if (key === 'review') { loadReview(); return; }
+    reviewQueue = [];
+    reviewIndex = 0;
     // 训练类 tab：加载一道新题
     const mode = MODE_MAP[key];
     loadQuestion(mode);
+  }
+
+  // ---------- 今日训练目标 ----------
+  async function loadTodayGoal() {
+    const goalEl = $('#today-goal');
+    const plan = await api('/api/coach/plan');
+    if (plan.error) {
+      goalEl.textContent = '今日目标加载失败';
+      return;
+    }
+    const sentenceTask = (plan.tasks || []).find(t => t.key === 'sentence');
+    if (!sentenceTask) {
+      goalEl.textContent = '今日造句目标暂不可用';
+      return;
+    }
+    const minutes = Math.max(1, Number(sentenceTask.minutes) || 0);
+    goalEl.textContent = '今日句子目标：' + minutes + ' 句（约 ' + minutes + ' 分钟）';
   }
 
   // ---------- 出题 ----------
@@ -267,6 +288,7 @@
     }
 
     let html = '<div class="section-title">错题复习（点击一道题开始重新练习）</div>';
+    html += '<div class="review-actions"><button id="review-all-btn" class="btn primary">📚 统一复习所有错题</button></div>';
     items.forEach((e, i) => {
       html += '<div class="err-card">';
       html += '<div class="err-q">' + (i + 1) + '. ' + escapeHtml(e.question) + '</div>';
@@ -281,21 +303,41 @@
 
     panel.innerHTML = html;
 
-    // 绑定重新练习
-    $$('#panel-review .btn.primary').forEach(btn => {
+    const allBtn = $('#review-all-btn');
+    if (allBtn) {
+      allBtn.addEventListener('click', () => startReview(items));
+    }
+
+    // 绑定单题重新练习
+    $$('#panel-review .btn.primary[data-review-id]').forEach(btn => {
       btn.addEventListener('click', () => {
-        currentQuestion = {
-          mode: 'review',
+        startReview([{
+          id: parseInt(btn.dataset.reviewId, 10),
           question: btn.dataset.question,
           reference: btn.dataset.ref,
           correct_answer: btn.dataset.ref,
-          error_id: parseInt(btn.dataset.reviewId, 10),
-        };
-        // 切换到今日训练面板展示该题
-        switchToTab('train');
-        renderReviewQuestion(currentQuestion);
+        }]);
       });
     });
+  }
+
+  function startReview(items) {
+    if (!items.length) return;
+    reviewQueue = items;
+    reviewIndex = 0;
+    switchToTab('train');
+    showReviewItem(reviewQueue[0]);
+  }
+
+  function showReviewItem(item) {
+    currentQuestion = {
+      mode: 'review',
+      question: item.question,
+      reference: item.correct_answer || item.reference || '',
+      correct_answer: item.correct_answer || '',
+      error_id: item.id,
+    };
+    renderReviewQuestion(currentQuestion);
   }
 
   function switchToTab(key) {
@@ -312,15 +354,30 @@
     $('#answer').value = '';
     $('#submit-btn').disabled = false;
     $('#show-btn').style.display = 'none';
-    $('#tag').textContent = '错题复习';
+    const total = reviewQueue.length;
+    $('#tag').textContent = '错题复习' + (total > 0 ? '（第 ' + (reviewIndex + 1) + ' / ' + total + ' 题）' : '');
     $('#question').textContent = data.question;
-    $('#hint').textContent = '上次你答错了，再试一次吧';
+    $('#hint').textContent = total > 0
+      ? '统一复习模式：答对后点「下一题」继续'
+      : '上次你答错了，再试一次吧';
   }
 
   // ---------- 事件绑定 ----------
   function bindEvents() {
     $('#submit-btn').addEventListener('click', submit);
     $('#next-btn').addEventListener('click', () => {
+      if (currentQuestion && currentQuestion.mode === 'review' && reviewQueue.length) {
+        if (reviewIndex + 1 < reviewQueue.length) {
+          reviewIndex += 1;
+          showReviewItem(reviewQueue[reviewIndex]);
+        } else {
+          reviewQueue = [];
+          reviewIndex = 0;
+          switchToTab('review');
+          loadReview();
+        }
+        return;
+      }
       const activeTab = document.querySelector('.tab.active').dataset.tab;
       const mode = MODE_MAP[activeTab] || 'sentence';
       if (activeTab === 'stats') { loadStats(); return; }
@@ -345,6 +402,7 @@
     if (health.status === 'ok') {
       console.log('知识库统计：', health.kb);
     }
+    loadTodayGoal();
     // 默认加载今日训练
     loadQuestion('sentence');
   }

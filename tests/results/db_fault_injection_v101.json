@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-25T22:23:36",
-  "temp_db": "/var/folders/gl/sy344m196890ygpbblg4kk3r0000gn/T/ea_dbfault_standalone_3ml2xfgo/Sentence_Agent/study.db",
+  "time": "2026-12-28T20:48:55",
+  "temp_db": "/var/folders/gl/sy344m196890ygpbblg4kk3r0000gn/T/ea_v101_test_p_zwali9/fault_only/Sentence_Agent/study.db",
   "passed": 7,
   "total": 7,
   "cases": [
@@ -8,13 +8,13 @@
       "id": "F1",
       "name": "异常写入(mode=None)抛错后立即正常写入成功",
       "ok": true,
-      "detail": "raised=True(IntegrityError, 0.002s), normal_ok=True (0.003s) "
+      "detail": "raised=True(IntegrityError, 0.001s), normal_ok=True (0.002s) "
     },
     {
       "id": "F2",
       "name": "25 轮异常+正常交替写入全部成功",
       "ok": true,
-      "detail": "ok=25/25, 新增记录=25, 总耗时=0.085s "
+      "detail": "ok=25/25, 新增记录=25, 总耗时=0.051s "
     },
     {
       "id": "F3",
@@ -32,13 +32,13 @@
       "id": "F5",
       "name": "并发写入 8 线程×10 条 + 并发异常注入",
       "ok": true,
-      "detail": "ok=80, locked=0, 新增=80, 耗时=0.062s, errors=[]"
+      "detail": "ok=80, locked=0, 新增=80, 耗时=0.039s, errors=[]"
     },
     {
       "id": "F6",
       "name": "无残留 study.db 打开句柄",
       "ok": true,
-      "detail": "lsof 句柄数=0; 残留 WAL 文件=[]"
+      "detail": "lsof 句柄数=0; 残留 WAL 文件=['study.db-wal', 'study.db-shm']"
     },
     {
       "id": "F7",

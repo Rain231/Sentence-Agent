@@ -495,12 +495,29 @@ def main():
         check("D-05", "mark_reviewed 正常 → 200 ok，review_count 变 1",
               r.status == 200 and (r.json() or {}).get("ok") is True, f"{r.status} {r.text[:100]}")
         items2 = (alice.req("GET", "/api/errors").json() or {}).get("items", [])
-        rc = [it["review_count"] for it in items2 if it["id"] == eid]
-        check("D-06", "复习计数持久化 review_count == 1", rc == [1], rc)
+        db_path = os.path.join(tmp, "Sentence_Agent", "study.db")
+        con = sqlite3.connect(db_path)
+        con.row_factory = sqlite3.Row
+        row = con.execute(
+            "SELECT review_count, mastered FROM error_bank WHERE id=?", (eid,)).fetchone()
+        con.close()
+        check("D-06", "复习后从待复习列表移除，且历史记录标记为已掌握",
+              all(it["id"] != eid for it in items2)
+              and row is not None and row["review_count"] == 1 and row["mastered"] == 1,
+              {"remaining": [it["id"] for it in items2],
+               "review_count": None if row is None else row["review_count"],
+               "mastered": None if row is None else row["mastered"]})
         r = alice.post("/api/mark_reviewed", {"error_id": eid})
-        items3 = (alice.req("GET", "/api/errors").json() or {}).get("items", [])
-        rc2 = [it["review_count"] for it in items3 if it["id"] == eid]
-        check("D-07", "再次复习 → review_count == 2", r.status == 200 and rc2 == [2], rc2)
+        con = sqlite3.connect(db_path)
+        con.row_factory = sqlite3.Row
+        row2 = con.execute(
+            "SELECT review_count, mastered FROM error_bank WHERE id=?", (eid,)).fetchone()
+        con.close()
+        check("D-07", "再次标记已掌握 → 历史计数累计为 2",
+              r.status == 200 and row2 is not None
+              and row2["review_count"] == 2 and row2["mastered"] == 1,
+              {"review_count": None if row2 is None else row2["review_count"],
+               "mastered": None if row2 is None else row2["mastered"]})
         r = alice.post("/api/mark_reviewed", {"error_id": 999999})
         check("D-08", "不存在的 error_id → 404 明确提示",
               r.status == 404 and (r.json() or {}).get("error"), f"{r.status} {r.text[:100]}")

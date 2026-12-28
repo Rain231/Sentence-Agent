@@ -122,9 +122,16 @@ def _init_schema(conn):
             error_reason TEXT,
             mastery TEXT,
             review_count INTEGER DEFAULT 0,
+            mastered INTEGER DEFAULT 0,
             last_reviewed TEXT
         )
     """)
+    # V1.x 迁移：旧库的 error_bank 没有 mastered 字段；补一列并默认当作待复习。
+    try:
+        conn.execute("ALTER TABLE error_bank ADD COLUMN mastered INTEGER DEFAULT 0")
+    except sqlite3.OperationalError as e:
+        if "duplicate column name" not in str(e).lower():
+            raise
     # 口语陪练对话会话表
     conn.execute("""
         CREATE TABLE IF NOT EXISTS dialogue_sessions (
@@ -253,17 +260,20 @@ def get_records(limit=100):
 def get_error_bank(limit=100):
     with connection() as conn:
         rows = conn.execute(
-            "SELECT * FROM error_bank ORDER BY id DESC LIMIT ?", (limit,)
+            "SELECT * FROM error_bank WHERE mastered=0 ORDER BY id DESC LIMIT ?", (limit,)
         ).fetchall()
     return [dict(r) for r in rows]
 
 
 def mark_reviewed(error_id):
-    """标记错题已复习，返回是否命中该错题。"""
+    """标记错题已掌握，返回是否命中该错题。
+
+    标记后该错题不再出现在「错题复习」列表，但仍保留在 error_bank 中作为历史。
+    """
     with connection() as conn:
         cur = conn.execute(
             "UPDATE error_bank SET review_count = review_count + 1, "
-            "last_reviewed = ? WHERE id = ?",
+            "last_reviewed = ?, mastered = 1 WHERE id = ?",
             (datetime.now().isoformat(timespec="seconds"), error_id))
         return cur.rowcount > 0
 

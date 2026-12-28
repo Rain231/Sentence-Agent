@@ -73,6 +73,12 @@ main {
 }
 
 .question-card { text-align: center; }
+.today-goal {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--green);
+  margin-bottom: 10px;
+}
 .tag {
   display: inline-block;
   font-size: 12px;
@@ -149,6 +155,7 @@ textarea:focus { border-color: var(--primary); }
 .stat .num.red { color: var(--red); }
 .stat .lbl { color: var(--muted); font-size: 13px; margin-top: 4px; }
 .section-title { font-size: 16px; font-weight: 600; margin: 18px 0 10px; }
+.review-actions { margin: 0 0 12px; }
 
 .dist-row { display: flex; justify-content: space-between; padding: 8px 4px; border-bottom: 1px dashed var(--border); font-size: 14px; }
 

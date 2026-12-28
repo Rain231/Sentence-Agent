@@ -191,7 +191,7 @@ def build_review_queue():
     with db.connection() as conn:
         rows = conn.execute("""
             SELECT question, reference, COUNT(*) c, MAX(date) last_date
-            FROM error_bank GROUP BY question
+            FROM error_bank WHERE mastered=0 GROUP BY question
             HAVING c >= 1 ORDER BY c DESC, last_date DESC LIMIT 15
         """).fetchall()
     for r in rows:

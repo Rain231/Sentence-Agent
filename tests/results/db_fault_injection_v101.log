@@ -1,4 +1,4 @@
-临时库路径: /var/folders/gl/sy344m196890ygpbblg4kk3r0000gn/T/ea_v101_test_21mwdnfd/fault_only/Sentence_Agent/study.db
+临时库路径: /var/folders/gl/sy344m196890ygpbblg4kk3r0000gn/T/ea_v101_test_p_zwali9/fault_only/Sentence_Agent/study.db
 数据库文件大小: 不存在
 初始记录数: 0
 [PASS] F1 异常写入(mode=None)抛错后立即正常写入成功
