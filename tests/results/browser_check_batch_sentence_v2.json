@@ -1,0 +1,32 @@
+{
+  "suite": "browser_check_batch_sentence_v2",
+  "time": "2026-12-28 22:20:59",
+  "passed": 4,
+  "total": 4,
+  "cases": [
+    {
+      "id": "BATCH-B01",
+      "name": "真实浏览器登录成功",
+      "ok": true,
+      "detail": "{'status': 200, 'ok': True}"
+    },
+    {
+      "id": "BATCH-B02",
+      "name": "今日训练一次展示 5 道不重复题目和 5 个独立输入框",
+      "ok": true,
+      "detail": "{'row_count': 5, 'input_count': 5, 'unique_questions': 5, 'progress_after_input': '5', 'feedback_count': 5, 'submit_disabled': True, 'submit_text': '✓已提交 5 道题可以重新生成下一组', 'layout': 'grid', 'count_badge': '5 道题'}"
+    },
+    {
+      "id": "BATCH-B03",
+      "name": "输入 5 题后进度变为 5/5，布局为行式网格",
+      "ok": true,
+      "detail": "{'row_count': 5, 'input_count': 5, 'unique_questions': 5, 'progress_after_input': '5', 'feedback_count': 5, 'submit_disabled': True, 'submit_text': '✓已提交 5 道题可以重新生成下一组', 'layout': 'grid', 'count_badge': '5 道题'}"
+    },
+    {
+      "id": "BATCH-B04",
+      "name": "统一提交后 5 行均显示批改结果，按钮进入已提交状态",
+      "ok": true,
+      "detail": "{'row_count': 5, 'input_count': 5, 'unique_questions': 5, 'progress_after_input': '5', 'feedback_count': 5, 'submit_disabled': True, 'submit_text': '✓已提交 5 道题可以重新生成下一组', 'layout': 'grid', 'count_badge': '5 道题'}"
+    }
+  ]
+}

@@ -522,6 +522,19 @@ def main():
         check("D-08", "不存在的 error_id → 404 明确提示",
               r.status == 404 and (r.json() or {}).get("error"), f"{r.status} {r.text[:100]}")
 
+        remaining = (alice.req("GET", "/api/errors").json() or {}).get("items", [])
+        ignore_target = remaining[0] if remaining else None
+        r = alice.post("/api/ignore_error", {
+            "error_id": ignore_target["id"] if ignore_target else 0,
+            "item_id": ignore_target.get("sentence_id", "") if ignore_target else "",
+        })
+        after_ignore = (alice.req("GET", "/api/errors").json() or {}).get("items", [])
+        check("D-09", "不用学 → 错题从列表移除并返回 ignored=True",
+              ignore_target is not None and r.status == 200
+              and (r.json() or {}).get("ignored") is True
+              and all(it["id"] != ignore_target["id"] for it in after_ignore),
+              {"status": r.status, "remaining": [it["id"] for it in after_ignore]})
+
         # =====================================================================
         # E. K-10 异常输入与参数校验
         # =====================================================================

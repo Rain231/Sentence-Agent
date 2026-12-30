@@ -1,7 +1,7 @@
 {
-  "time": "2026-12-28T20:48:56",
-  "passed": 123,
-  "total": 123,
+  "time": "2026-12-28T22:21:56",
+  "passed": 124,
+  "total": 124,
   "cases": [
     {
       "id": "K02-FI",
@@ -79,7 +79,7 @@
       "id": "K01-01",
       "name": "正确登录 → 200 + csrf_token + 安全 Set-Cookie",
       "ok": true,
-      "detail": "status=200 cookie_flags='session=5ZSDoetYx8jdH8GHocwdo8mzBwzOg16vttulzjr79kA; HttpOnly; Path=/; Max-Age=604800; SameSite=Lax'"
+      "detail": "status=200 cookie_flags='session=VHUzcrtzv5AjCGftecPELXnEusU5H6NJpc5FI_xSHHE; HttpOnly; Path=/; Max-Age=604800; SameSite=Lax'"
     },
     {
       "id": "K01-02",
@@ -253,7 +253,7 @@
       "id": "D-03",
       "name": "错题列表返回 2 条，字段完整（question/reference/error_reason/review_count）",
       "ok": true,
-      "detail": "n=2 keys=['id', 'date', 'question', 'reference', 'user_answer', 'correct_answer', 'error_types', 'error_reason', 'mastery', 'review_count', 'mastered', 'last_reviewed']"
+      "detail": "n=2 keys=['id', 'date', 'question', 'reference', 'user_answer', 'correct_answer', 'error_types', 'error_reason', 'mastery', 'review_count', 'mastered', 'last_reviewed', 'sentence_id']"
     },
     {
       "id": "D-04",
@@ -284,6 +284,12 @@
       "name": "不存在的 error_id → 404 明确提示",
       "ok": true,
       "detail": "404 {\"error\": \"错题不存在或已被删除\"}"
+    },
+    {
+      "id": "D-09",
+      "name": "不用学 → 错题从列表移除并返回 ignored=True",
+      "ok": true,
+      "detail": "{'status': 200, 'remaining': []}"
     },
     {
       "id": "K10-01",
@@ -505,7 +511,7 @@
       "id": "K02-01",
       "name": "500 异常后立即正常提交 → 200 且 <1 秒（连接已回滚关闭，不锁库）",
       "ok": true,
-      "detail": "status=200 elapsed=0.003s total=8"
+      "detail": "status=200 elapsed=0.009s total=8"
     },
     {
       "id": "K10-23",
@@ -553,7 +559,7 @@
       "id": "F-02",
       "name": "会话已标记结束 ended=1 并保存建议",
       "ok": true,
-      "detail": "[{'id': 1, 'date': '2026-12-28T20:48:55', 'scene': 'Daily Life', 'level': 1, 'ended': 1, 'suggestion': '本次「日常生活」场景共练习 5 处需要改进的地方。；重点复习：She is drinking milk every morning.；有 1 次没听懂，建议下次把语速放慢，多听几遍。；新词：coffee, music, tired, usually, weekends, favorite；当前难度 Level 1，坚持每天练习即可逐步提升。'}]"
+      "detail": "[{'id': 1, 'date': '2026-12-28T22:21:56', 'scene': 'Daily Life', 'level': 1, 'ended': 1, 'suggestion': '本次「日常生活」场景共练习 5 处需要改进的地方。；重点复习：She is drinking milk every morning.；有 1 次没听懂，建议下次把语速放慢，多听几遍。；新词：coffee, music, tired, usually, weekends, favorite；当前难度 Level 1，坚持每天练习即可逐步提升。'}]"
     },
     {
       "id": "G-01",
@@ -595,13 +601,13 @@
       "id": "K09-01",
       "name": "导出报告为纯文字 Markdown（无原始 JSON/花括号），结构完整",
       "ok": true,
-      "detail": "len=723 no_json=True has_parts=True"
+      "detail": "len=698 no_json=True has_parts=True"
     },
     {
       "id": "K09-02",
       "name": "导出报告含「本周报告」文字行与环比（完成题目/正确率/口语次数）",
       "ok": true,
-      "detail": "## 三、本周报告\n- 完成题目：8 题\n- 造句正确率：75.0%\n- 口语训练：1 次（10 轮）\n- 估算练习时长：13 分钟（按造句每题约 1 分钟、口语每轮约 0.5 分钟估算）\n周环比：完成题目 新增｜正确率 新增｜口语次数 新增｜估算时长 新增\n高频错误：be 动词（1 次）、主谓一致（1 次）\n\n## 四、待复习\n- [错题] 她每天早上喝牛奶。（答错 1 次）\n- [语法] be 动词（出现 1 次语法错误）\n- [语法] 主谓一致（出现 1 次语法错误）\n- [听不懂] What is your"
+      "detail": "## 三、本周报告\n- 完成题目：8 题\n- 造句正确率：75.0%\n- 口语训练：1 次（10 轮）\n- 估算练习时长：13 分钟（按造句每题约 1 分钟、口语每轮约 0.5 分钟估算）\n周环比：完成题目 新增｜正确率 新增｜口语次数 新增｜估算时长 新增\n高频错误：be 动词（1 次）、主谓一致（1 次）\n\n## 四、待复习\n- [语法] be 动词（出现 1 次语法错误）\n- [语法] 主谓一致（出现 1 次语法错误）\n- [听不懂] What is your favorite food?（口语对话中表示听不"
     },
     {
       "id": "G-06",
@@ -613,7 +619,7 @@
       "id": "K02-02",
       "name": "6 线程×5 并发提交全部 200，记录数准确，无锁超时",
       "ok": true,
-      "detail": "ok=30/30 耗时=0.01s bad=[]"
+      "detail": "ok=30/30 耗时=0.03s bad=[]"
     },
     {
       "id": "K02-03",

@@ -12,6 +12,7 @@
   POST /api/submit              — 提交答案，返回评分
   GET  /api/stats               — 学习统计
   GET  /api/errors              — 错题列表
+  POST /api/ignore_error        — 标记错题为“不用学”，以后不再抽取
   GET  /api/auth/csrf           — 凭有效会话取回 CSRF token（V1.0.1 K-01）
   POST /api/auth/logout         — 退出登录（需登录 + CSRF，并清除 Cookie）
   GET  /                        — 公开首页
@@ -196,6 +197,16 @@ def handle_submit(payload):
     user_answer = _get_str(payload, "answer", max_len=2000).strip()
     word = _get_str(payload, "word", max_len=100)
     chapter = _get_str(payload, "chapter", max_len=200)
+    raw_item_id = payload.get("sentence_id") or payload.get("item_key") or ""
+    item_id = _get_str({"item_id": raw_item_id}, "item_id", max_len=80) if raw_item_id else ""
+    if not item_id and reference:
+        for s in kb.sentences:
+            if (s.get("english") or "").strip() == reference.strip():
+                item_id = s.get("id", "")
+                break
+    hint_used = payload.get("hint_used", False)
+    if not isinstance(hint_used, bool):
+        raise ApiError("hint_used 必须是布尔值（true/false）")
 
     independent = payload.get("independent", True)
     if not isinstance(independent, bool):
@@ -232,6 +243,8 @@ def handle_submit(payload):
         independent=independent,
         mastery=mastery,
         detail={"similar_sentence": result.similar_sentence},
+        item_id=item_id or None,
+        hint_used=hint_used,
     )
 
     return {
@@ -249,11 +262,14 @@ def handle_submit(payload):
 def handle_question(mode):
     """获取一道题。review 模式从错题库出题。"""
     if mode == "review":
-        errs = db.get_error_bank(limit=100)
+        errs = db.get_error_bank_unique(limit=100)
         if not errs:
             return {"error": "暂无错题，先去练习吧！"}
         import random
         e = random.choice(errs)
+        sentence_id = _sentence_id_for_reference(
+            e.get("reference") or e.get("correct_answer") or ""
+        )
         return {
             "mode": "review",
             "question": e["question"],
@@ -262,8 +278,20 @@ def handle_question(mode):
             "correct_answer": e["correct_answer"],
             "error_reason": e["error_reason"],
             "error_id": e["id"],
+            "sentence_id": sentence_id,
         }
     return selector.select(mode)
+
+
+def _sentence_id_for_reference(reference):
+    target = " ".join((reference or "").strip().lower().split())
+    if not target:
+        return ""
+    for sentence in kb.sentences:
+        current = " ".join((sentence.get("english") or "").strip().lower().split())
+        if current == target:
+            return sentence.get("id", "")
+    return ""
 
 
 def handle_public_progress():
@@ -540,7 +568,12 @@ class Handler(BaseHTTPRequestHandler):
                 self._send_json(db.get_stats())
                 return
             if path == "/api/errors":
-                self._send_json({"items": db.get_error_bank(200)})
+                items = db.get_error_bank_unique(200)
+                for item in items:
+                    item["sentence_id"] = _sentence_id_for_reference(
+                        item.get("reference") or item.get("correct_answer") or ""
+                    )
+                self._send_json({"items": items})
                 return
             # ---------- 口语陪练 ----------
             if path == "/api/dialogue/scenes":
@@ -755,6 +788,17 @@ class Handler(BaseHTTPRequestHandler):
             if not db.mark_reviewed(eid):
                 raise ApiError("错题不存在或已被删除", 404)
             self._send_json({"ok": True})
+            return
+
+        if path == "/api/ignore_error":
+            _require_dict(payload)
+            eid = _to_int(payload.get("error_id"), "error_id", minimum=1)
+            item_id = payload.get("item_id", "")
+            if not isinstance(item_id, str) or len(item_id) > 128:
+                raise ApiError("item_id 必须是长度不超过 128 的字符串")
+            if not db.ignore_error(eid, item_id=item_id.strip() or None):
+                raise ApiError("错题不存在或已被删除", 404)
+            self._send_json({"ok": True, "ignored": True})
             return
 
         # ---------- 口语陪练 ----------

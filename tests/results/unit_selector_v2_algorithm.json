@@ -1,0 +1,104 @@
+{
+  "suite": "unit_selector_v2_algorithm",
+  "time": "2026-12-28 22:03:47",
+  "passed": 16,
+  "total": 16,
+  "cases": [
+    {
+      "id": "A2-01",
+      "name": "五类初始权重集中配置且总和为 1",
+      "ok": true,
+      "detail": "{'review': 0.35, 'consolidation': 0.25, 'new': 0.2, 'transfer': 0.15, 'challenge': 0.05}"
+    },
+    {
+      "id": "A2-02",
+      "name": "1000 次固定种子抽样近似符合 35/25/20/15/5 比例",
+      "ok": true,
+      "detail": "{'counts': {'consolidation': 250, 'review': 362, 'new': 190, 'transfer': 155, 'challenge': 43}, 'ratios': {'review': 0.362, 'consolidation': 0.25, 'new': 0.19, 'transfer': 0.155, 'challenge': 0.043}}"
+    },
+    {
+      "id": "A2-03",
+      "name": "候选充足时最近 10 题窗口无重复，已掌握错题不进入复习",
+      "ok": true,
+      "detail": "{'window_duplicates': 0, 'mastered_selected': False, 'dedup_fallbacks': 0}"
+    },
+    {
+      "id": "A2-04",
+      "name": "空候选类型的权重按比例转给可用类型",
+      "ok": true,
+      "detail": "{'selected': 'new', 'effective': {'new': 0.8, 'challenge': 0.2}, 'transferred': ['review', 'consolidation', 'transfer']}"
+    },
+    {
+      "id": "A2-05",
+      "name": "所选类型全部命中最近窗口时允许回退并标记 dedup_fallback",
+      "ok": true,
+      "detail": "{'picked': 'X2', 'dedup_fallback': True}"
+    },
+    {
+      "id": "A2-06",
+      "name": "0～1 次记录进入新句型，2 次及已掌握进入巩固",
+      "ok": true,
+      "detail": "{'new': {'U1', 'U0'}, 'consolidation': {'U2', 'U3'}}"
+    },
+    {
+      "id": "A2-16",
+      "name": "迁移题使用 sentence_id 也能匹配自己的 learning_state",
+      "ok": true,
+      "detail": "{'attempt_count': 5, 'correct_count': 4, 'hint_used_count': 0, 'consecutive_correct': 4, 'last_result': 'correct', 'last_hint_used': 0, 'last_attempt_at': '2026-12-26T10:00:00', 'mastered': 0, 'manual_mastered': 0, 'status': 'learning'}"
+    },
+    {
+      "id": "A2-07",
+      "name": "mastered=1 或 manual_mastered=1 的题不进入复习候选",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "A2-08",
+      "name": "低历史正确率与使用提示会提高复习巩固优先级",
+      "ok": true,
+      "detail": "{'low': 55.12, 'high': 29.12, 'factors': ['chapter_balance', 'days_since_practice', 'difficulty_fit', 'hint_used', 'historical_accuracy']}"
+    },
+    {
+      "id": "A2-09",
+      "name": "评分奖励难度接近目标与未集中章节，惩罚热门章节",
+      "ok": true,
+      "detail": "{'close': 28.0, 'far': 5.5, 'close_factors': ['chapter_balance', 'difficulty_fit', 'new_item_observation', 'no_practice_timestamp'], 'far_factors': ['chapter_concentration', 'difficulty_fit', 'new_item_observation', 'no_practice_timestamp']}"
+    },
+    {
+      "id": "A2-10",
+      "name": "I need 不误判为过去式；真实过去式 I visited 可安全迁移",
+      "ok": true,
+      "detail": "{'unsafe': None, 'safe': {'mode': 'sentence', 'sentence_id': 'V2:variant:She', 'question': '她参观了一个博物馆。', 'reference': 'She visited a museum.', 'chapter': '测试', 'tag': '句型迁移'}}"
+    },
+    {
+      "id": "A2-11",
+      "name": "单句一般疑问迁移正确处理第三人称与中文“吗”",
+      "ok": true,
+      "detail": "{'mode': 'sentence', 'sentence_id': 'V3:variant:yesno', 'question': '她喜欢茶吗？', 'reference': 'Does she like tea?', 'chapter': '测试', 'tag': '句型迁移'}"
+    },
+    {
+      "id": "A2-12",
+      "name": "be 动词否定迁移同步英文与中文",
+      "ok": true,
+      "detail": "{'mode': 'sentence', 'sentence_id': 'V4:variant:be-negative', 'question': '我们不是朋友。', 'reference': 'We are not friends.', 'chapter': '测试', 'tag': '句型迁移'}"
+    },
+    {
+      "id": "A2-13",
+      "name": "多句不生成跨句疑问；场景只做不破坏时态的安全替换",
+      "ok": true,
+      "detail": "{'multi_rules': [], 'scene': [({'mode': 'sentence', 'sentence_id': 'V6:variant:She', 'question': '她去年夏天在美国参观大学。', 'reference': 'She visited universities in the US last summer.', 'chapter': '测试', 'tag': '句型迁移'}, 'subject'), ({'mode': 'sentence', 'sentence_id': 'V6:variant:scene:0', 'question': '我去年夏天在中国参观大学。', 'reference': 'I visited universities in China last summer.', 'chapter': '测试', 'tag': '句型迁移'}, 'scene:in the US->in China')]}"
+    },
+    {
+      "id": "A2-14",
+      "name": "有效 difficult 优先；语法说明不会冒充英文句子并回退主库复杂句",
+      "ok": true,
+      "detail": "{'valid': {'source': 'difficult_json', 'fallback_used': False, 'difficult_valid': 1, 'difficult_rejected': 0}, 'fallback': {'source': 'sentence_complexity_fallback', 'fallback_used': True, 'difficult_valid': 0, 'difficult_rejected': 1}}"
+    },
+    {
+      "id": "A2-15",
+      "name": "选题元数据字段完整，普通响应不泄漏内部调试键",
+      "ok": true,
+      "detail": "{'meta_keys': ['candidate_count', 'candidate_counts', 'candidate_source', 'challenge', 'configured_weights', 'dedup_fallback', 'effective_weights', 'item_id', 'quota_transfer', 'quota_transferred_from', 'score', 'score_reasons', 'training_label', 'training_type'], 'public_keys': ['chapter', 'mode', 'question', 'reference', 'sentence_id', 'tag']}"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "suite": "browser_check_error_table_v2",
+  "time": "2026-12-28 22:22:30",
+  "passed": 3,
+  "total": 3,
+  "cases": [
+    {
+      "id": "ET-B01",
+      "name": "临时库制造 3 条同句重复错题后接口只返回 2 条",
+      "ok": true,
+      "detail": "{'login_status': 200, 'unique_count': 2}"
+    },
+    {
+      "id": "ET-B02",
+      "name": "真实浏览器错题页显示三列内容表格，不再渲染旧卡片",
+      "ok": true,
+      "detail": "{'headers': ['错误句型', '正确句型', '意思', '操作'], 'before_rows': 2, 'after_rows': 1, 'ignore_buttons': 2, 'old_cards': 0, 'table_border_collapse': 'collapse'}"
+    },
+    {
+      "id": "ET-B03",
+      "name": "表格去重后显示 2 行，点击“不用学”后减少为 1 行",
+      "ok": true,
+      "detail": "{'headers': ['错误句型', '正确句型', '意思', '操作'], 'before_rows': 2, 'after_rows': 1, 'ignore_buttons': 2, 'old_cards': 0, 'table_border_collapse': 'collapse'}"
+    }
+  ]
+}

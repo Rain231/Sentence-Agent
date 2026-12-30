@@ -14,6 +14,12 @@
   let answered = false;       // 当前题是否已作答
   let reviewQueue = [];       // 统一复习队列
   let reviewIndex = 0;        // 当前复习到第几题
+  let batchQuestions = [];    // 今日训练 5 题
+  let batchAnswers = [];      // 5 题输入
+  let batchResults = [];      // 5 题批改结果
+  let batchLoading = false;
+  let batchSubmitting = false;
+  let batchError = '';
 
   // ---------- 工具 ----------
   function $(sel) { return document.querySelector(sel); }
@@ -37,7 +43,30 @@
     return data;
   }
 
+  function normalizeErrorKeyPart(value) {
+    return String(value || '').trim().toLowerCase().replace(/\s+/g, ' ');
+  }
+
+  function dedupeErrors(items) {
+    const seen = new Set();
+    return (items || []).filter(item => {
+      const correct = normalizeErrorKeyPart(item.correct_answer || item.reference);
+      const meaning = normalizeErrorKeyPart(item.question);
+      const key = correct + '\u0000' + meaning;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }
+
   // ---------- Tab 切换 ----------
+  function panelIdForTab(key) {
+    if (key === 'train') return 'panel-train';
+    if (key === 'review') return 'panel-review';
+    if (key === 'stats') return 'panel-stats';
+    return 'panel-single';
+  }
+
   function setupTabs() {
     $$('.tab').forEach(tab => {
       tab.addEventListener('click', () => {
@@ -45,7 +74,7 @@
         tab.classList.add('active');
         const key = tab.dataset.tab;
         $$('.panel').forEach(p => p.classList.remove('active'));
-        const panel = $('#panel-' + key);
+        const panel = $('#' + panelIdForTab(key));
         panel.classList.add('active');
         onTabChange(key);
       });
@@ -55,6 +84,11 @@
   function onTabChange(key) {
     if (key === 'stats') { loadStats(); return; }
     if (key === 'review') { loadReview(); return; }
+    if (key === 'train') {
+      if (!batchQuestions.length) loadBatchQuestions();
+      else renderBatch();
+      return;
+    }
     reviewQueue = [];
     reviewIndex = 0;
     // 训练类 tab：加载一道新题
@@ -77,6 +111,207 @@
     }
     const minutes = Math.max(1, Number(sentenceTask.minutes) || 0);
     goalEl.textContent = '今日句子目标：' + minutes + ' 句（约 ' + minutes + ' 分钟）';
+  }
+
+  // ---------- 今日训练：5 题批量 ----------
+  function batchTagClass(tag) {
+    const text = String(tag || '');
+    if (text.includes('新句')) return 'batch-tag-new';
+    if (text.includes('迁移')) return 'batch-tag-transfer';
+    if (text.includes('复习')) return 'batch-tag-review';
+    if (text.includes('挑战')) return 'batch-tag-challenge';
+    return 'batch-tag-consolidate';
+  }
+
+  function renderBatchFeedback(result) {
+    if (!result) return '';
+    if (result.error) {
+      return '<div class="batch-result-status fail">⚠️ 提交失败</div>' +
+        '<div class="batch-result-note">' + escapeHtml(result.error) + '</div>';
+    }
+    const autoAnalysis = $('#batch-auto-analysis') && $('#batch-auto-analysis').checked;
+    let html = '<div class="batch-result-status ' + (result.correct ? 'ok' : 'bad') + '">' +
+      (result.correct ? '✅ 回答正确' : '❌ 需要改进') + '</div>';
+    html += '<div class="batch-result-answer"><b>正确答案：</b>' +
+      escapeHtml(result.correct_answer || '') + '</div>';
+    if (autoAnalysis && result.explanation) {
+      html += '<div class="batch-result-note">' + escapeHtml(result.explanation) + '</div>';
+    }
+    return html;
+  }
+
+  function renderBatch() {
+    const list = $('#batch-list');
+    if (!list) return;
+    if (batchLoading) {
+      list.innerHTML = '<div class="batch-loading">正在生成 5 道句子…</div>';
+      updateBatchButtons();
+      return;
+    }
+    if (batchError) {
+      list.innerHTML = '<div class="batch-loading batch-error">⚠️ ' +
+        escapeHtml(batchError) + '<br><span>可点击左下角“重新生成”重试。</span></div>';
+      updateBatchProgress();
+      updateBatchButtons();
+      return;
+    }
+    if (!batchQuestions.length) {
+      list.innerHTML = '<div class="batch-loading">还没有题目，点击“重新生成”开始。</div>';
+      updateBatchProgress();
+      updateBatchButtons();
+      return;
+    }
+
+    const topic = batchQuestions[0] && batchQuestions[0].chapter
+      ? batchQuestions[0].chapter : '综合训练';
+    const topicEl = $('#batch-topic');
+    if (topicEl) topicEl.textContent = topic;
+
+    let html = '';
+    batchQuestions.forEach((question, index) => {
+      const result = batchResults[index];
+      const completed = result && !result.error;
+      const answer = batchAnswers[index] || '';
+      const rowClass = completed
+        ? (result.correct ? ' batch-row-correct' : ' batch-row-wrong')
+        : '';
+      const disabled = batchSubmitting || completed ? ' disabled' : '';
+      const tag = question.tag || '今日训练';
+      html += '<div class="batch-row' + rowClass + '" data-batch-row="' + index + '">';
+      html += '<div class="batch-number">' + (index + 1) + '</div>';
+      html += '<div class="batch-tag ' + batchTagClass(tag) + '">' + escapeHtml(tag) + '</div>';
+      html += '<div class="batch-question">' +
+        escapeHtml(question.question || question.title || question.word || '') + '</div>';
+      html += '<div class="batch-answer-box">';
+      html += '<input id="batch-answer-' + index + '" class="batch-answer-input" ' +
+        'data-batch-answer="' + index + '" type="text" autocomplete="off" ' +
+        'placeholder="请输入你的英文答案..." value="' + escapeHtml(answer) + '"' + disabled + '>';
+      html += '<span class="batch-keyboard" aria-hidden="true">⌨</span>';
+      html += '</div>';
+      html += '<div id="batch-feedback-' + index + '" class="batch-feedback">' +
+        renderBatchFeedback(result) + '</div>';
+      html += '</div>';
+    });
+    list.innerHTML = html;
+    updateBatchProgress();
+    updateBatchButtons();
+  }
+
+  async function loadBatchQuestions() {
+    if (batchLoading || batchSubmitting) return;
+    batchLoading = true;
+    batchError = '';
+    batchQuestions = [];
+    batchAnswers = Array(5).fill('');
+    batchResults = Array(5).fill(null);
+    renderBatch();
+
+    for (let index = 0; index < 5; index += 1) {
+      const data = await api('/api/question?mode=sentence');
+      if (data.error) {
+        batchError = data.error;
+        batchQuestions = [];
+        break;
+      }
+      batchQuestions.push(data);
+    }
+    batchLoading = false;
+    renderBatch();
+  }
+
+  function updateBatchProgress() {
+    const doneEl = $('#batch-done');
+    const barEl = $('#batch-progress-bar');
+    if (!doneEl || !barEl) return;
+    const completed = batchAnswers.filter(answer => String(answer || '').trim()).length;
+    doneEl.textContent = String(completed);
+    barEl.style.width = Math.min(100, completed / 5 * 100) + '%';
+  }
+
+  function updateBatchButtons() {
+    const submitBtn = $('#batch-submit');
+    const regenerateBtn = $('#batch-regenerate');
+    if (!submitBtn || !regenerateBtn) return;
+    const completed = batchResults.filter(result => result && !result.error).length;
+    const allDone = completed === 5 && batchQuestions.length === 5;
+    submitBtn.disabled = batchLoading || batchSubmitting || !batchQuestions.length || allDone;
+    regenerateBtn.disabled = batchLoading || batchSubmitting;
+    if (allDone) {
+      submitBtn.innerHTML = '<span class="batch-btn-icon">✓</span><span>已提交 5 道题<small>可以重新生成下一组</small></span>';
+    } else if (completed > 0) {
+      submitBtn.innerHTML = '<span class="batch-btn-icon">✈</span><span>提交剩余 ' + (5 - completed) +
+        ' 道题<small>继续完成批改</small></span>';
+    } else {
+      submitBtn.innerHTML = '<span class="batch-btn-icon">✈</span><span>提交 5 道题<small>让 AI 为你批改</small></span>';
+    }
+  }
+
+  async function submitBatch() {
+    if (batchLoading || batchSubmitting || !batchQuestions.length) return;
+    const pending = batchQuestions.map((_, index) => index).filter(index => {
+      const result = batchResults[index];
+      return !(result && !result.error);
+    });
+    for (const index of pending) {
+      if (!String(batchAnswers[index] || '').trim()) {
+        alert('请先完成第 ' + (index + 1) + ' 题');
+        const input = $('#batch-answer-' + index);
+        if (input) input.focus();
+        return;
+      }
+    }
+
+    batchSubmitting = true;
+    renderBatch();
+    for (const index of pending) {
+      const question = batchQuestions[index];
+      const result = await api('/api/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          mode: 'sentence',
+          question: question.question || question.title || '',
+          reference: question.reference || question.correct_answer || '',
+          answer: String(batchAnswers[index] || '').trim(),
+          chapter: question.chapter || '',
+          independent: true,
+          item_key: question.sentence_id || '',
+        }),
+      });
+      batchResults[index] = result.error ? { error: result.error } : result;
+      renderBatch();
+    }
+    batchSubmitting = false;
+    renderBatch();
+  }
+
+  function regenerateBatch() {
+    if (batchLoading || batchSubmitting) return;
+    const hasWork = batchAnswers.some(answer => String(answer || '').trim())
+      || batchResults.some(Boolean);
+    if (hasWork && !window.confirm('重新生成会清空当前 5 题和输入，确定继续吗？')) return;
+    loadBatchQuestions();
+  }
+
+  function bindBatchEvents() {
+    const submitBtn = $('#batch-submit');
+    const regenerateBtn = $('#batch-regenerate');
+    const list = $('#batch-list');
+    const autoAnalysis = $('#batch-auto-analysis');
+    if (submitBtn) submitBtn.addEventListener('click', submitBatch);
+    if (regenerateBtn) regenerateBtn.addEventListener('click', regenerateBatch);
+    if (list) {
+      list.addEventListener('input', event => {
+        const target = event.target;
+        if (!target || !target.matches('[data-batch-answer]')) return;
+        const index = parseInt(target.dataset.batchAnswer, 10);
+        if (Number.isInteger(index)) {
+          batchAnswers[index] = target.value;
+          updateBatchProgress();
+        }
+      });
+    }
+    if (autoAnalysis) autoAnalysis.addEventListener('change', renderBatch);
   }
 
   // ---------- 出题 ----------
@@ -142,6 +377,8 @@
       word: currentQuestion.word || '',
       chapter: currentQuestion.chapter || '',
       independent: independent,
+      item_key: currentQuestion.sentence_id || currentQuestion.grammar_id
+        || currentQuestion.word_id || '',
     };
 
     $('#submit-btn').disabled = true;
@@ -280,26 +517,33 @@
       panel.innerHTML = '<div class="empty">⚠️ ' + escapeHtml(data.error) + '</div>';
       return;
     }
-    const items = data.items || [];
+    const items = dedupeErrors(data.items || []);
 
     if (!items.length) {
       panel.innerHTML = '<div class="empty">🎉 太棒了，还没有错题！<br><span style="font-size:13px;color:#6b7280">切回「今日训练」等标签即可继续练习。</span></div>';
       return;
     }
 
-    let html = '<div class="section-title">错题复习（点击一道题开始重新练习）</div>';
-    html += '<div class="review-actions"><button id="review-all-btn" class="btn primary">📚 统一复习所有错题</button></div>';
-    items.forEach((e, i) => {
-      html += '<div class="err-card">';
-      html += '<div class="err-q">' + (i + 1) + '. ' + escapeHtml(e.question) + '</div>';
-      html += '<div class="err-a err-ans-wrong">你的回答：' + escapeHtml(e.user_answer) + '</div>';
-      html += '<div class="err-a err-ans-right">正确答案：' + escapeHtml(e.correct_answer) + '</div>';
-      if (e.error_reason) {
-        html += '<div class="err-a">错误原因：' + escapeHtml(e.error_reason) + '</div>';
-      }
-      html += '<button class="btn primary" data-review-id="' + e.id + '" data-question="' + escapeHtml(e.question) + '" data-ref="' + escapeHtml(e.correct_answer) + '">重新练习</button>';
-      html += '</div>';
+    let html = '<div class="section-title">错题复习</div>';
+    html += '<div class="review-actions">';
+    html += '<button id="review-all-btn" class="btn primary">📚 统一复习所有错题</button>';
+    html += '<span class="review-summary">共 ' + items.length + ' 条，重复内容已合并</span>';
+    html += '</div>';
+    html += '<div class="error-table-wrap"><table class="error-table">';
+    html += '<thead><tr><th>错误句型</th><th>正确句型</th><th>意思</th><th>操作</th></tr></thead><tbody>';
+    items.forEach(e => {
+      const wrong = e.user_answer || '（未作答）';
+      const correct = e.correct_answer || e.reference || '';
+      html += '<tr>';
+      html += '<td class="error-wrong">' + escapeHtml(wrong) + '</td>';
+      html += '<td class="error-correct">' + escapeHtml(correct) + '</td>';
+      html += '<td class="error-meaning">' + escapeHtml(e.question || '') + '</td>';
+      html += '<td><div class="error-row-actions">';
+      html += '<button class="btn primary btn-sm" data-review-id="' + e.id + '" data-question="' + escapeHtml(e.question) + '" data-ref="' + escapeHtml(correct) + '" data-sentence-id="' + escapeHtml(e.sentence_id || '') + '">重新练习</button>';
+      html += '<button class="btn btn-sm btn-ignore" data-ignore-id="' + e.id + '" data-item-id="' + escapeHtml(e.sentence_id || '') + '">不用学</button>';
+      html += '</div></td></tr>';
     });
+    html += '</tbody></table></div>';
 
     panel.innerHTML = html;
 
@@ -316,7 +560,29 @@
           question: btn.dataset.question,
           reference: btn.dataset.ref,
           correct_answer: btn.dataset.ref,
+          sentence_id: btn.dataset.sentenceId || '',
         }]);
+      });
+    });
+
+    $$('#panel-review .btn-ignore[data-ignore-id]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        if (!window.confirm('标记为“不用学”后，这类句子不会再出现在错题和训练中。确定吗？')) return;
+        btn.disabled = true;
+        const result = await api('/api/ignore_error', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            error_id: parseInt(btn.dataset.ignoreId, 10),
+            item_id: btn.dataset.itemId || '',
+          }),
+        });
+        if (result.error) {
+          btn.disabled = false;
+          alert('标记失败：' + result.error);
+          return;
+        }
+        await loadReview();
       });
     });
   }
@@ -325,7 +591,8 @@
     if (!items.length) return;
     reviewQueue = items;
     reviewIndex = 0;
-    switchToTab('train');
+    $$('.panel').forEach(panel => panel.classList.remove('active'));
+    $('#panel-single').classList.add('active');
     showReviewItem(reviewQueue[0]);
   }
 
@@ -336,6 +603,7 @@
       reference: item.correct_answer || item.reference || '',
       correct_answer: item.correct_answer || '',
       error_id: item.id,
+      sentence_id: item.sentence_id || '',
     };
     renderReviewQuestion(currentQuestion);
   }
@@ -344,7 +612,7 @@
     $$('.tab').forEach(t => t.classList.remove('active'));
     $$('.tab').forEach(t => { if (t.dataset.tab === key) t.classList.add('active'); });
     $$('.panel').forEach(p => p.classList.remove('active'));
-    $('#panel-' + key).classList.add('active');
+    $('#' + panelIdForTab(key)).classList.add('active');
   }
 
   function renderReviewQuestion(data) {
@@ -397,6 +665,7 @@
   async function init() {
     setupTabs();
     bindEvents();
+    bindBatchEvents();
     // 健康检查 + 知识库统计展示
     const health = await api('/api/health');
     if (health.status === 'ok') {
@@ -404,7 +673,7 @@
     }
     loadTodayGoal();
     // 默认加载今日训练
-    loadQuestion('sentence');
+    loadBatchQuestions();
   }
 
   document.addEventListener('DOMContentLoaded', init);

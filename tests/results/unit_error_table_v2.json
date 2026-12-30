@@ -1,0 +1,56 @@
+{
+  "suite": "unit_error_table_v2",
+  "time": "2026-12-28 22:03:20",
+  "passed": 8,
+  "total": 8,
+  "cases": [
+    {
+      "id": "ET-01",
+      "name": "重复错题合并为一条展示，原始历史仍保留",
+      "ok": true,
+      "detail": "{'raw': 4, 'unique': 2}"
+    },
+    {
+      "id": "ET-02",
+      "name": "合并后保留最新错误回答作为表格操作代表",
+      "ok": true,
+      "detail": "She like teas."
+    },
+    {
+      "id": "ET-03",
+      "name": "复习一次会同时清除同组重复错题，避免复习后再次出现",
+      "ok": true,
+      "detail": "[{'review_count': 1, 'mastered': 1}, {'review_count': 1, 'mastered': 1}, {'review_count': 1, 'mastered': 1}]"
+    },
+    {
+      "id": "ET-04",
+      "name": "“不用学”会持久化并清除同组重复错题",
+      "ok": true,
+      "detail": "{'ignored': [{'item_key': 'S200', 'mode': 'sentence', 'question': '她喜欢咖啡。', 'reference': 'She likes coffee.', 'created_at': '2026-12-28T22:03:19'}], 'pending': []}"
+    },
+    {
+      "id": "ET-05",
+      "name": "已标记不用学的句子以后再次答错也不会回到待复习列表",
+      "ok": true,
+      "detail": "{'latest_mastered': 1, 'pending': []}"
+    },
+    {
+      "id": "ET-06",
+      "name": "选句引擎不会再次抽取标记为不用学的句子",
+      "ok": true,
+      "detail": "['S300', 'S300', 'S300', 'S300', 'S300', 'S300', 'S300', 'S300', 'S300', 'S300', 'S300', 'S300']"
+    },
+    {
+      "id": "ET-07",
+      "name": "错题页改为错误句型/正确句型/意思表格，不再使用逐题卡片",
+      "ok": true,
+      "detail": "missing table markup or old err-card remains"
+    },
+    {
+      "id": "ET-08",
+      "name": "表格操作接入“不用学”接口并在成功后刷新列表",
+      "ok": true,
+      "detail": "ignore action not wired"
+    }
+  ]
+}

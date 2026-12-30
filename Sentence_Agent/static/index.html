@@ -21,7 +21,7 @@
 </header>
 
 <nav class="tabs">
-  <button class="tab active" data-tab="train">今日训练</button>
+  <button class="tab active" data-tab="train">⚡ 今日训练</button>
   <button class="tab" data-tab="word">单词造句</button>
   <button class="tab" data-tab="translation">中文翻译</button>
   <button class="tab" data-tab="grammar">语法专项</button>
@@ -30,10 +30,61 @@
 </nav>
 
 <main>
-  <!-- 通用训练面板 -->
+  <!-- 今日训练：5 题批量模式 -->
   <section id="panel-train" class="panel active">
+    <div class="batch-shell">
+      <div class="batch-head">
+        <div>
+          <div class="batch-title-row">
+            <h2>🎯 今日训练</h2>
+            <span class="batch-count-badge">5 道题</span>
+          </div>
+          <p class="batch-subtitle">
+            <span id="today-goal" class="batch-goal">今日目标加载中…</span>
+            · 请根据中文提示，用英文表达出来。尽量完整、准确哦！
+          </p>
+        </div>
+        <div class="batch-meta">
+          <strong>⏱ 预计 5–8 分钟</strong>
+          <span id="batch-topic">综合训练</span>
+        </div>
+      </div>
+
+      <div class="batch-progress">
+        <div class="batch-progress-copy">
+          <strong id="batch-done">0</strong>
+          <span>/ 5</span>
+          <small>已完成题目</small>
+        </div>
+        <div class="batch-progress-track">
+          <div id="batch-progress-bar" class="batch-progress-bar"></div>
+        </div>
+      </div>
+
+      <div id="batch-list" class="batch-list">
+        <div class="batch-loading">正在生成 5 道句子…</div>
+      </div>
+
+      <div class="batch-footer">
+        <button id="batch-regenerate" class="btn batch-regenerate">
+          <span class="batch-btn-icon">↻</span>
+          <span>重新生成<small>更换 5 道题</small></span>
+        </button>
+        <button id="batch-submit" class="btn primary batch-submit">
+          <span class="batch-btn-icon">✈</span>
+          <span>提交 5 道题<small>让 AI 为你批改</small></span>
+        </button>
+        <label class="batch-auto">
+          <input type="checkbox" id="batch-auto-analysis" checked>
+          答题后自动查看解析
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <!-- 单题训练：用于其他训练模式与错题复习 -->
+  <section id="panel-single" class="panel">
     <div class="card question-card">
-      <div class="today-goal" id="today-goal">今日目标加载中…</div>
       <div class="tag" id="tag"></div>
       <h2 class="question" id="question">点击下方按钮开始训练</h2>
       <div class="hint" id="hint"></div>

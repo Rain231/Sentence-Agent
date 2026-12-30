@@ -1,20 +1,20 @@
-✅ 英语学习 Agent 已启动：http://127.0.0.1:58331
+✅ 英语学习 Agent 已启动：http://127.0.0.1:61159
    知识库统计：{'vocabulary': 88, 'phrases': 16, 'sentences': 168, 'grammar': 15, 'difficult': 7}
    AI 对话：未配置 DEEPSEEK_API_KEY，使用本地模板
    语音合成：macOS say 可用
    身份认证：已启用（所有者账号 admin，单用户模式）
    按 Ctrl+C 停止
 Traceback (most recent call last):
-  File "/private/var/folders/gl/sy344m196890ygpbblg4kk3r0000gn/T/ea_v101_test_p_zwali9/Sentence_Agent/server.py", line 692, in do_POST
+  File "/private/var/folders/gl/sy344m196890ygpbblg4kk3r0000gn/T/ea_v101_test_e_2ljhlb/Sentence_Agent/server.py", line 725, in do_POST
     self._route_post(path, payload)
-  File "/private/var/folders/gl/sy344m196890ygpbblg4kk3r0000gn/T/ea_v101_test_p_zwali9/Sentence_Agent/server.py", line 749, in _route_post
+  File "/private/var/folders/gl/sy344m196890ygpbblg4kk3r0000gn/T/ea_v101_test_e_2ljhlb/Sentence_Agent/server.py", line 782, in _route_post
     self._send_json(handle_submit(payload))
-  File "/private/var/folders/gl/sy344m196890ygpbblg4kk3r0000gn/T/ea_v101_test_p_zwali9/Sentence_Agent/server.py", line 223, in handle_submit
+  File "/private/var/folders/gl/sy344m196890ygpbblg4kk3r0000gn/T/ea_v101_test_e_2ljhlb/Sentence_Agent/server.py", line 234, in handle_submit
     record_id = db.add_record(
-  File "/private/var/folders/gl/sy344m196890ygpbblg4kk3r0000gn/T/ea_v101_test_p_zwali9/Sentence_Agent/database.py", line 224, in add_record
+  File "/private/var/folders/gl/sy344m196890ygpbblg4kk3r0000gn/T/ea_v101_test_e_2ljhlb/Sentence_Agent/database.py", line 548, in add_record
     cur = conn.execute("""
 UnicodeEncodeError: 'utf-8' codec can't encode character '\ud800' in position 16: surrogates not allowed
-✅ 英语学习 Agent 已启动：http://127.0.0.1:58331
+✅ 英语学习 Agent 已启动：http://127.0.0.1:61159
    知识库统计：{'vocabulary': 88, 'phrases': 16, 'sentences': 168, 'grammar': 15, 'difficult': 7}
    AI 对话：未配置 DEEPSEEK_API_KEY，使用本地模板
    语音合成：macOS say 可用

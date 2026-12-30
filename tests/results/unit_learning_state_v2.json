@@ -1,0 +1,68 @@
+{
+  "suite": "unit_learning_state_v2",
+  "time": "2026-12-28 22:03:39",
+  "passed": 10,
+  "total": 10,
+  "cases": [
+    {
+      "id": "LS-01",
+      "name": "旧库自动创建 learning_state 与 schema_migrations 并幂等回填",
+      "ok": true,
+      "detail": "{'text:4c14f7b50ed72318': {'item_key': 'text:4c14f7b50ed72318', 'mode': 'sentence', 'attempt_count': 1, 'correct_count': 1, 'consecutive_correct': 1, 'hint_used_count': 0, 'last_result': 'correct', 'last_independent': 1, 'last_hint_used': 0, 'last_attempt_at': '2026-12-20T10:00:00', 'mastered': 0, 'manual_mastered': 0, 'updated_at': '2026-12-20T10:00:00', 'status': 'learning'}, 'text:d8537ff7ef656f7b': {'item_key': 'text:d8537ff7ef656f7b', 'mode': 'sentence', 'attempt_count': 1, 'correct_count': 0, 'consecutive_correct': 0, 'hint_used_count': 0, 'last_result': 'wrong', 'last_independent': 1, 'last_hint_used': 0, 'last_attempt_at': '2026-12-21T10:00:00', 'mastered': 0, 'manual_mastered': 0, '"
+    },
+    {
+      "id": "LS-02",
+      "name": "迁移具备幂等性，重复初始化不重复累加历史计数",
+      "ok": true,
+      "detail": "{'text:4c14f7b50ed72318': {'item_key': 'text:4c14f7b50ed72318', 'mode': 'sentence', 'attempt_count': 1, 'correct_count': 1, 'consecutive_correct': 1, 'hint_used_count': 0, 'last_result': 'correct', 'last_independent': 1, 'last_hint_used': 0, 'last_attempt_at': '2026-12-20T10:00:00', 'mastered': 0, 'manual_mastered': 0, 'updated_at': '2026-12-20T10:00:00', 'status': 'learning'}, 'text:d8537ff7ef656f7b': {'item_key': 'text:d8537ff7ef656f7b', 'mode': 'sentence', 'attempt_count': 1, 'correct_count': 0, 'consecutive_correct': 0, 'hint_used_count': 0, 'last_result': 'wrong', 'last_independent': 1, 'last_hint_used': 0, 'last_attempt_at': '2026-12-21T10:00:00', 'mastered': 0, 'manual_mastered': 0, '"
+    },
+    {
+      "id": "LS-03",
+      "name": "无记录题推导为 unseen（未学习）",
+      "ok": true,
+      "detail": "unseen"
+    },
+    {
+      "id": "LS-04",
+      "name": "首次独立答对仅进入 learning，不直接标记 mastered",
+      "ok": true,
+      "detail": "{'item_key': 'S100', 'mode': 'sentence', 'attempt_count': 1, 'correct_count': 1, 'consecutive_correct': 1, 'hint_used_count': 0, 'last_result': 'correct', 'last_independent': 1, 'last_hint_used': 0, 'last_attempt_at': '2026-12-28T22:03:39', 'mastered': 0, 'manual_mastered': 0, 'updated_at': '2026-12-28T22:03:39', 'status': 'learning'}"
+    },
+    {
+      "id": "LS-05",
+      "name": "使用提示后答对计入正确次数，但不推进连续掌握",
+      "ok": true,
+      "detail": "{'item_key': 'S100', 'mode': 'sentence', 'attempt_count': 2, 'correct_count': 2, 'consecutive_correct': 0, 'hint_used_count': 1, 'last_result': 'correct', 'last_independent': 1, 'last_hint_used': 1, 'last_attempt_at': '2026-12-28T22:03:39', 'mastered': 0, 'manual_mastered': 0, 'updated_at': '2026-12-28T22:03:39', 'status': 'learning'}"
+    },
+    {
+      "id": "LS-06",
+      "name": "连续 2 次独立无提示答对进入 mastered",
+      "ok": true,
+      "detail": "{'item_key': 'S100', 'mode': 'sentence', 'attempt_count': 4, 'correct_count': 4, 'consecutive_correct': 2, 'hint_used_count': 1, 'last_result': 'correct', 'last_independent': 1, 'last_hint_used': 0, 'last_attempt_at': '2026-12-28T22:03:39', 'mastered': 1, 'manual_mastered': 0, 'updated_at': '2026-12-28T22:03:39', 'status': 'mastered'}"
+    },
+    {
+      "id": "LS-07",
+      "name": "已掌握题超过 14 天未复习重新进入 review",
+      "ok": true,
+      "detail": "review"
+    },
+    {
+      "id": "LS-08",
+      "name": "答错后 consecutive_correct 归零并重新进入 review",
+      "ok": true,
+      "detail": "{'item_key': 'S100', 'mode': 'sentence', 'attempt_count': 5, 'correct_count': 4, 'consecutive_correct': 0, 'hint_used_count': 1, 'last_result': 'wrong', 'last_independent': 1, 'last_hint_used': 0, 'last_attempt_at': '2026-12-28T22:03:39', 'mastered': 0, 'manual_mastered': 0, 'updated_at': '2026-12-28T22:03:39', 'status': 'review'}"
+    },
+    {
+      "id": "LS-09",
+      "name": "手动 mark_reviewed 同步 learning_state 为 mastered 且保留历史",
+      "ok": true,
+      "detail": "{'item_key': 'text:d8537ff7ef656f7b', 'mode': 'sentence', 'attempt_count': 2, 'correct_count': 1, 'consecutive_correct': 1, 'hint_used_count': 0, 'last_result': 'correct', 'last_independent': 1, 'last_hint_used': 0, 'last_attempt_at': '2026-12-28T22:03:39', 'mastered': 1, 'manual_mastered': 1, 'updated_at': '2026-12-28T22:03:39', 'status': 'mastered'}"
+    },
+    {
+      "id": "LS-10",
+      "name": "practice_records 保持原有 13 列零改动且 integrity_check=ok",
+      "ok": true,
+      "detail": "{'cols': ['id', 'date', 'mode', 'question', 'reference', 'user_answer', 'correct_answer', 'is_correct', 'error_types', 'error_reason', 'independent', 'mastery', 'detail'], 'integrity': 'ok'}"
+    }
+  ]
+}
